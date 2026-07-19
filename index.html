@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus IDE — AI-Native Integrated Development Environment</title>
+  
+  <!-- Font and Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-dark-matter">
+  <!-- Decorative background elements for Glassmorphism themes -->
+  <div class="bg-blur-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Window Chrome (Top Header) -->
+    <header class="window-chrome">
+      <div class="chrome-left">
+        <div class="window-dots">
+          <span class="dot close" title="Close"></span>
+          <span class="dot minimize" title="Minimize"></span>
+          <span class="dot maximize" title="Maximize"></span>
+        </div>
+        <div class="app-logo">
+          <div class="logo-icon">N</div>
+          <span class="logo-text">NEXUS <span class="logo-subtext">ID</span></span>
+        </div>
+      </div>
+      
+      <div class="chrome-center">
+        <div class="search-bar-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="global-search" placeholder="Search files, actions, or ask Nexus (Cmd+P)..." readonly>
+          <span class="shortcut-pill">⌘P</span>
+        </div>
+      </div>
+
+      <div class="chrome-right">
+        <div class="project-selector">
+          <i data-lucide="folder-git" class="proj-icon"></i>
+          <span class="current-project" id="project-name">nexus-core-backend</span>
+          <i data-lucide="chevron-down" class="dropdown-arrow"></i>
+          
+          <div class="project-dropdown" id="project-dropdown-list">
+            <div class="dropdown-item active" data-proj="backend">nexus-core-backend (Rust/Axum)</div>
+            <div class="dropdown-item" data-proj="frontend">nexus-dashboard (TypeScript/Vite)</div>
+            <div class="dropdown-item" data-proj="mobile">nexus-mobile-app (Flutter/Dart)</div>
+          </div>
+        </div>
+        
+        <button class="voice-btn" id="header-voice-btn" title="Toggle Voice Conversation (Hands-Free)">
+          <i data-lucide="mic" class="mic-icon"></i>
+          <span class="voice-badge">AI Online</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <div class="main-content">
+      <!-- Activity Bar (Far Left Side) -->
+      <nav class="activity-bar">
+        <div class="activity-top">
+          <div class="activity-btn active" data-tab="explorer" title="Explorer">
+            <i data-lucide="files"></i>
+            <span class="badge"></span>
+          </div>
+          <div class="activity-btn" data-tab="search" title="Search Code">
+            <i data-lucide="search"></i>
+          </div>
+          <div class="activity-btn" data-tab="git" title="Source Control">
+            <i data-lucide="git-branch"></i>
+            <span class="badge-count">3</span>
+          </div>
+          <div class="activity-btn" data-tab="extensions" title="Plugin Marketplace">
+            <i data-lucide="blocks"></i>
+          </div>
+        </div>
+        <div class="activity-bottom">
+          <div class="activity-btn" id="voice-sidebar-btn" title="Voice & Speech Settings">
+            <i data-lucide="volume-2"></i>
+          </div>
+          <div class="activity-btn" data-tab="settings" title="Settings">
+            <i data-lucide="settings"></i>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Sidebar (Collapsible Panel) -->
+      <aside class="sidebar" id="sidebar-panel">
+        <div class="sidebar-header">
+          <h3 id="sidebar-title">Explorer</h3>
+          <div class="sidebar-actions">
+            <button id="new-file-btn" title="New File"><i data-lucide="file-plus"></i></button>
+            <button id="new-folder-btn" title="New Folder"><i data-lucide="folder-plus"></i></button>
+            <button id="collapse-all-btn" title="Collapse Folders"><i data-lucide="minimize-2"></i></button>
+          </div>
+        </div>
+
+        <div class="sidebar-body">
+          <!-- File Explorer Section -->
+          <div class="sidebar-content active" id="content-explorer">
+            <div class="file-tree" id="file-tree-container">
+              <!-- Dynamically populated via app.js -->
+            </div>
+          </div>
+
+          <!-- Search Section -->
+          <div class="sidebar-content" id="content-search">
+            <div class="search-panel">
+              <div class="input-group">
+                <input type="text" id="search-query" placeholder="Search query...">
+                <button id="exec-search-btn">Search</button>
+              </div>
+              <div class="search-options">
+                <label><input type="checkbox" id="search-case"> Match Case</label>
+                <label><input type="checkbox" id="search-regex"> Regex</label>
+              </div>
+              <div class="search-results" id="search-results-list">
+                <div class="empty-state">Enter a search query to scan the workspace...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Git Version Control Section -->
+          <div class="sidebar-content" id="content-git">
+            <div class="git-panel">
+              <div class="git-section-header">
+                <span>Changes</span>
+                <span class="changes-count">3 files</span>
+              </div>
+              <div class="git-changes-list">
+                <div class="git-file-item">
+                  <i data-lucide="file" class="git-icon modified"></i>
+                  <span class="file-path">src/main.rs</span>
+                  <span class="git-badge modified">M</span>
+                </div>
+                <div class="git-file-item">
+                  <i data-lucide="file" class="git-icon added"></i>
+                  <span class="file-path">src/auth/jwt.rs</span>
+                  <span class="git-badge added">A</span>
+                </div>
+                <div class="git-file-item">
+                  <i data-lucide="file" class="git-icon deleted"></i>
+                  <span class="file-path">tests/old_auth_test.rs</span>
+                  <span class="git-badge deleted">D</span>
+                </div>
+              </div>
+              <div class="git-commit-box">
+                <textarea id="commit-message" placeholder="Commit message (e.g. impl JWT validation)..."></textarea>
+                <div class="git-commit-actions">
+                  <button id="git-commit-btn" class="btn-primary">Commit & Push</button>
+                  <button id="git-sync-btn" class="btn-secondary" title="Sync with Github"><i data-lucide="refresh-cw"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plugins & Extension Section -->
+          <div class="sidebar-content" id="content-extensions">
+            <div class="extensions-panel">
+              <div class="extension-search">
+                <input type="text" placeholder="Search marketplace...">
+              </div>
+              <div class="extensions-list">
+                <div class="extension-card">
+                  <div class="ext-details">
+                    <h4>Rust Analyzer</h4>
+                    <p>Rust language support for Nexus IDE</p>
+                    <small>v2.4.1 • Installed</small>
+                  </div>
+                  <button class="ext-action disabled">Installed</button>
+                </div>
+                <div class="extension-card">
+                  <div class="ext-details">
+                    <h4>Copilot Duo</h4>
+                    <p>Enhanced multi-agent auto-coder</p>
+                    <small>v1.2.0 • Installed</small>
+                  </div>
+                  <button class="ext-action disabled">Installed</button>
+                </div>
+                <div class="extension-card">
+                  <div class="ext-details">
+                    <h4>Flutter Tools</h4>
+                    <p>Widget builders, debugger, simulator integrations</p>
+                    <small>v4.0.2</small>
+                  </div>
+                  <button class="ext-action btn-primary-sm">Install</button>
+                </div>
+                <div class="extension-card">
+                  <div class="ext-details">
+                    <h4>Cyberpunk Synthwave</h4>
+                    <p>High-contrast glowing editor theme</p>
+                    <small>v0.8.9</small>
+                  </div>
+                  <button class="ext-action btn-primary-sm">Install</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Section -->
+          <div class="sidebar-content" id="content-settings">
+            <div class="settings-panel">
+              <div class="settings-group">
+                <h3>Theme Engine</h3>
+                <div class="theme-options">
+                  <button class="theme-select active" data-theme="dark-matter">Dark Matter</button>
+                  <button class="theme-select" data-theme="cyberpunk">Cyberpunk Neon</button>
+                  <button class="theme-select" data-theme="glassmorphism">Arctic Frost</button>
+                  <button class="theme-select" data-theme="material-slate">Material Slate</button>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <h3>Editor Configurations</h3>
+                <label class="setting-item">
+                  <span>Font Size</span>
+                  <select id="editor-font-size">
+                    <option value="12">12px</option>
+                    <option value="14" selected>14px</option>
+                    <option value="16">16px</option>
+                    <option value="18">18px</option>
+                  </select>
+                </label>
+                <label class="setting-item">
+                  <span>Tab Size</span>
+                  <select id="editor-tab-size">
+                    <option value="2">2 spaces</option>
+                    <option value="4" selected>4 spaces</option>
+                  </select>
+                </label>
+                <label class="setting-item checkbox">
+                  <input type="checkbox" id="editor-minimap" checked>
+                  <span>Show Minimap</span>
+                </label>
+                <label class="setting-item checkbox">
+                  <input type="checkbox" id="editor-wordwrap" checked>
+                  <span>Word Wrap</span>
+                </label>
+              </div>
+
+              <div class="settings-group">
+                <h3>Voice Engine Settings</h3>
+                <label class="setting-item checkbox">
+                  <input type="checkbox" id="voice-handsfree" checked>
+                  <span>Wake-Word ("Hey Nexus")</span>
+                </label>
+                <label class="setting-item checkbox">
+                  <input type="checkbox" id="voice-feedback" checked>
+                  <span>Text-To-Speech Voice Reply</span>
+                </label>
+              </div>
+
+              <div class="settings-group">
+                <h3>AI Engine Configuration</h3>
+                <label class="setting-item">
+                  <span>API Provider</span>
+                  <select id="ai-provider">
+                    <option value="mock" selected>Simulated (Offline)</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="openai">OpenAI</option>
+                  </select>
+                </label>
+                <div class="setting-item-column" id="ai-key-wrapper" style="display: none; margin-top: 8px;">
+                  <span style="font-size: 12px; display: block; margin-bottom: 4px;">API Credentials Key</span>
+                  <input type="password" id="ai-key" placeholder="Enter API key..." style="width: 100%; background: var(--bg-app); border: 1px solid var(--border-color); color: var(--text-bright); padding: 5px 8px; border-radius: 4px; outline: none; font-size: 11px;">
+                </div>
+                <button id="save-ai-settings-btn" class="btn-primary" style="margin-top: 10px; width: 100%; padding: 6px;">Save Credentials</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Editing Space -->
+      <section class="editor-workspace">
+        <div class="editor-tabs-bar" id="editor-tabs-container">
+          <!-- Dynamic tabs go here -->
+        </div>
+
+        <div class="editor-breadcrumbs" id="breadcrumbs-bar">
+          <span class="bc-item">workspace</span>
+          <span class="bc-sep">/</span>
+          <span class="bc-item active" id="breadcrumbs-filename">main.rs</span>
+        </div>
+
+        <!-- The Monaco Editor Target -->
+        <div class="editor-frame">
+          <div id="monaco-editor-container"></div>
+        </div>
+
+        <!-- Bottom Panel (Terminal / Console) -->
+        <div class="bottom-panel" id="terminal-panel">
+          <div class="panel-tabs">
+            <div class="panel-tab-btn active" data-panel="terminal">Terminal</div>
+            <div class="panel-tab-btn" data-panel="output">Output</div>
+            <div class="panel-tab-btn" data-panel="debug">Debug Console</div>
+            <div class="panel-tab-btn" data-panel="problems">Problems <span class="problem-badge">2</span></div>
+            
+            <div class="panel-actions">
+              <button id="clear-terminal-btn" title="Clear Panel"><i data-lucide="trash-2"></i></button>
+              <button id="split-terminal-btn" title="Split Terminal"><i data-lucide="columns"></i></button>
+              <button id="toggle-panel-btn" title="Collapse Panel"><i data-lucide="chevron-down"></i></button>
+            </div>
+          </div>
+          
+          <div class="panel-content-area">
+            <!-- Terminal Console -->
+            <div class="panel-section active" id="panel-terminal">
+              <div class="terminal-body" id="terminal-output-container">
+                <div class="terminal-line system">Nexus Local CLI. Type 'help' to get started.</div>
+                <div class="terminal-line system">Connecting to background Rust daemon (axum v0.7.2)... Ready.</div>
+                <div class="terminal-line system">AI core agent loaded: ollama::deepseek-coder:14b</div>
+                <div class="terminal-line command-row">
+                  <span class="terminal-prompt">nexus-ide:~/workspace$</span>
+                  <input type="text" id="terminal-input" autocomplete="off" autofocus>
+                </div>
+              </div>
+            </div>
+
+            <!-- Build/Dev Server Output -->
+            <div class="panel-section" id="panel-output">
+              <div class="output-console" id="output-console-container">
+                <div class="log-line info">[14:30:11] Starting development server...</div>
+                <div class="log-line info">[14:30:12] [axum] Listening on http://127.0.0.1:8080</div>
+                <div class="log-line info">[14:30:15] [webpack] compiling...</div>
+                <div class="log-line success">[14:30:17] [webpack] compiled successfully in 1.4s</div>
+              </div>
+            </div>
+
+            <!-- Debug Console -->
+            <div class="panel-section" id="panel-debug">
+              <div class="debug-console" id="debug-console-container">
+                <div class="debug-line">[db] Connection pool initialized. Max: 20 connections</div>
+                <div class="debug-line">[router] GET /api/v1/auth/session - 200 OK - 4.2ms</div>
+                <div class="debug-line error">[auth] JWT token verification failed: TokenExpired</div>
+                <div class="debug-line">[router] GET /api/v1/auth/login - 200 OK - 12.8ms</div>
+              </div>
+            </div>
+
+            <!-- Problems Console -->
+            <div class="panel-section" id="panel-problems">
+              <div class="problems-list">
+                <div class="problem-item error">
+                  <i data-lucide="alert-circle" class="prob-err-icon"></i>
+                  <span class="prob-message">Unresolved dependency 'jsonwebtoken' in Cargo.toml</span>
+                  <span class="prob-loc">Cargo.toml:18</span>
+                </div>
+                <div class="problem-item warning">
+                  <i data-lucide="alert-triangle" class="prob-warn-icon"></i>
+                  <span class="prob-message">Variable 'user_credentials' is declared but never read</span>
+                  <span class="prob-loc">src/auth/jwt.rs:43</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel (AI Partner, Voice Controller & Multi-Agent) -->
+      <aside class="panel-right" id="ai-partner-panel">
+        <!-- Section: AI Partner Header -->
+        <div class="ai-header">
+          <div class="ai-title">
+            <div class="ai-indicator pulsing"></div>
+            <span>Nexus AI Partner</span>
+          </div>
+          <div class="ai-layout-tabs">
+            <button class="ai-tab-btn active" data-aitab="chat">Chat Partner</button>
+            <button class="ai-tab-btn" data-aitab="agents">Orchestrator</button>
+          </div>
+        </div>
+
+        <div class="ai-body-wrapper">
+          <!-- Sub-tab: AI Chat & Voice -->
+          <div class="ai-tab-content active" id="aitab-chat">
+            <!-- Voice wave visualizer container -->
+            <div class="voice-card">
+              <div class="voice-info">
+                <span class="voice-status" id="voice-status-text">Voice Partner Standing By</span>
+                <span class="voice-mode">Natural Voice Interaction</span>
+              </div>
+              <div class="voice-visualizer">
+                <div class="wave-bar bar-1"></div>
+                <div class="wave-bar bar-2"></div>
+                <div class="wave-bar bar-3"></div>
+                <div class="wave-bar bar-4"></div>
+                <div class="wave-bar bar-5"></div>
+                <div class="wave-bar bar-6"></div>
+                <div class="wave-bar bar-7"></div>
+                <div class="wave-bar bar-8"></div>
+                <div class="wave-bar bar-9"></div>
+                <div class="wave-bar bar-10"></div>
+              </div>
+              <div class="voice-controls">
+                <button class="voice-ctrl-btn" id="voice-trigger-btn" title="Press to Speak">
+                  <i data-lucide="mic"></i>
+                </button>
+                <div class="voice-hints">Say "Hey Nexus, optimize my code"</div>
+              </div>
+            </div>
+
+            <!-- Chat message logs -->
+            <div class="chat-container" id="chat-messages-box">
+              <div class="chat-msg system">
+                <div class="chat-sender">Nexus Partner</div>
+                <div class="chat-content">
+                  Hello! I'm your Nexus Engineering Partner. I can review architecture, fix bugs, optimize database queries, or write scripts. 
+                  <br><br>
+                  What project file or service would you like to inspect?
+                </div>
+                <div class="chat-time">Just Now</div>
+              </div>
+            </div>
+
+            <!-- Input area -->
+            <div class="chat-input-box">
+              <textarea id="ai-chat-input" placeholder="Ask Nexus to write, debug, or refactor (e.g. 'Add a token validation method')..."></textarea>
+              <div class="chat-input-actions">
+                <button class="chat-action-btn" id="ai-btn-explain" title="Explain selected code"><i data-lucide="help-circle"></i> Explain</button>
+                <button class="chat-action-btn" id="ai-btn-refactor" title="Refactor code"><i data-lucide="wand-2"></i> Refactor</button>
+                <button class="chat-send-btn" id="send-chat-btn"><i data-lucide="send"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab: Agent Orchestrator -->
+          <div class="ai-tab-content" id="aitab-agents">
+            <div class="orchestrator-intro">
+              <h3>Multi-Agent System</h3>
+              <p>Nexus orchestrates specialized autonomous agents to collaboratively resolve complex tasks.</p>
+            </div>
+            
+            <div class="agents-board">
+              <!-- Principal Architect -->
+              <div class="agent-card status-idle" id="agent-architect">
+                <div class="agent-avatar">PA</div>
+                <div class="agent-info">
+                  <h4>Principal Architect</h4>
+                  <p class="agent-desc">System design, API structures, data schemas</p>
+                  <span class="agent-status-label">Standing By</span>
+                </div>
+                <div class="agent-status-dot"></div>
+              </div>
+
+              <!-- Backend Engineer -->
+              <div class="agent-card status-idle" id="agent-backend">
+                <div class="agent-avatar">BE</div>
+                <div class="agent-info">
+                  <h4>Backend Engineer</h4>
+                  <p class="agent-desc">Rust, Python APIs, optimization, server logic</p>
+                  <span class="agent-status-label">Standing By</span>
+                </div>
+                <div class="agent-status-dot"></div>
+              </div>
+
+              <!-- Devops Engineer -->
+              <div class="agent-card status-idle" id="agent-devops">
+                <div class="agent-avatar">DE</div>
+                <div class="agent-info">
+                  <h4>DevOps & Infrastructure</h4>
+                  <p class="agent-desc">Docker, Kubernetes, CI/CD, script automation</p>
+                  <span class="agent-status-label">Standing By</span>
+                </div>
+                <div class="agent-status-dot"></div>
+              </div>
+
+              <!-- QA Engineer -->
+              <div class="agent-card status-idle" id="agent-qa">
+                <div class="agent-avatar">QA</div>
+                <div class="agent-info">
+                  <h4>QA & Testing Engineer</h4>
+                  <p class="agent-desc">Unit testing, integration testing, boundary cases</p>
+                  <span class="agent-status-label">Standing By</span>
+                </div>
+                <div class="agent-status-dot"></div>
+              </div>
+            </div>
+
+            <!-- Agent execution history/log -->
+            <div class="agent-activity-log">
+              <h4>Active Sub-Tasks</h4>
+              <div class="tasks-timeline" id="agent-tasks-timeline">
+                <div class="timeline-empty">No active orchestrator jobs running. Ask the AI Partner to "build a feature" or "run a test suite" to see the agents in action!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Status Bar (Footer) -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <div class="status-item git-info">
+          <i data-lucide="git-branch"></i>
+          <span>main</span>
+        </div>
+        <div class="status-item sync-status">
+          <i data-lucide="cloud-lightning" class="sync-glow"></i>
+          <span>Cloud Sync Active</span>
+        </div>
+        <div class="status-item alert-errors">
+          <i data-lucide="x-circle"></i>
+          <span>1</span>
+          <i data-lucide="alert-triangle"></i>
+          <span>1</span>
+        </div>
+      </div>
+      
+      <div class="status-center">
+        <span>Running on Ollama (Local Deepseek 14B)</span>
+      </div>
+
+      <div class="status-right">
+        <div class="status-item language-selector" id="editor-lang-indicator">
+          <span>Rust</span>
+        </div>
+        <div class="status-item cursor-pos">
+          <span>Ln 1, Col 1</span>
+        </div>
+        <div class="status-item spaces-info">
+          <span>Spaces: 4</span>
+        </div>
+        <div class="status-item encoding-info">
+          <span>UTF-8</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Monaco loader configuration -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+  <script>
+    // Load Monaco Editor
+    require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs' } });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
