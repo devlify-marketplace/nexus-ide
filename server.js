@@ -363,8 +363,313 @@ Let me know if you would like me to optimize any file operations or handle envir
   res.json({ reply });
 });
 
-// ─────────────────────────────────────────────────
-// PHASE 5 — Inline AI Code Completion
+// ═══════════════════════════════════════════════════════
+// PHASE 12 — Enterprise Release
+// ═══════════════════════════════════════════════════════
+
+const ENTERPRISE_FILE = path.join(WORKSPACE_DIR, '.nexus_enterprise.json');
+
+function loadEnterprise() {
+  if (fs.existsSync(ENTERPRISE_FILE)) {
+    try { return JSON.parse(fs.readFileSync(ENTERPRISE_FILE, 'utf-8')); } catch {}
+  }
+  return {
+    license: null, licenseType: 'community', licensedTo: null, expiresAt: null,
+    team: [], policies: { aiEnabled: true, telemetryEnabled: false, maxFileSize: 10, allowedExtensions: [] },
+    analytics: { enabled: false, events: [] },
+    cicd: { pipelines: [] },
+    support: { tier: 'community', ticketCount: 0 }
+  };
+}
+
+function saveEnterprise(data) {
+  try { fs.writeFileSync(ENTERPRISE_FILE, JSON.stringify(data, null, 2)); } catch {}
+}
+
+// ── License Management ──────────────────────────────────
+app.get('/api/enterprise/license', (req, res) => {
+  const e = loadEnterprise();
+  res.json({
+    valid: !!e.license,
+    licenseType: e.licenseType || 'community',
+    licensedTo: e.licensedTo || null,
+    expiresAt: e.expiresAt || null,
+    features: {
+      maxTeamMembers: e.licenseType === 'enterprise' ? 999 : e.licenseType === 'pro' ? 10 : 1,
+      cicdIntegrations: e.licenseType !== 'community',
+      advancedAnalytics: e.licenseType === 'enterprise',
+      prioritySupport: e.licenseType !== 'community',
+      customPolicies: e.licenseType === 'enterprise'
+    }
+  });
+});
+
+app.post('/api/enterprise/license/activate', (req, res) => {
+  const { key, email } = req.body;
+  if (!key) return res.status(400).json({ error: 'License key required' });
+
+  // Validate key format: NEXUS-{TIER}-{16 chars}
+  const match = key.match(/^NEXUS-(PRO|ENT|TEAM)-([A-Z0-9]{16})$/i);
+  if (!match) return res.status(400).json({ error: 'Invalid license key format' });
+
+  const tier = match[1].toLowerCase() === 'ent' ? 'enterprise'
+             : match[1].toLowerCase() === 'team' ? 'team' : 'pro';
+
+  const e = loadEnterprise();
+  e.license = key;
+  e.licenseType = tier;
+  e.licensedTo = email || 'Unknown';
+  e.expiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(); // 1 year
+  saveEnterprise(e);
+  res.json({ success: true, tier, licensedTo: e.licensedTo, expiresAt: e.expiresAt });
+});
+
+app.delete('/api/enterprise/license', (req, res) => {
+  const e = loadEnterprise();
+  e.license = null; e.licenseType = 'community'; e.licensedTo = null; e.expiresAt = null;
+  saveEnterprise(e);
+  res.json({ success: true });
+});
+
+// ── Team Management ─────────────────────────────────────
+app.get('/api/enterprise/team', (req, res) => {
+  const e = loadEnterprise();
+  res.json({ members: e.team || [] });
+});
+
+app.post('/api/enterprise/team/invite', (req, res) => {
+  const { email, role = 'developer', name } = req.body;
+  if (!email) return res.status(400).json({ error: 'Email required' });
+  const e = loadEnterprise();
+  if (!e.team) e.team = [];
+  if (e.team.find(m => m.email === email)) return res.status(409).json({ error: 'Member already exists' });
+  const member = {
+    id: Date.now().toString(36),
+    email, name: name || email.split('@')[0], role,
+    status: 'invited', invitedAt: new Date().toISOString(), lastActive: null
+  };
+  e.team.push(member);
+  saveEnterprise(e);
+  res.json({ success: true, member });
+});
+
+app.patch('/api/enterprise/team/:id', (req, res) => {
+  const { role, status } = req.body;
+  const e = loadEnterprise();
+  const member = e.team.find(m => m.id === req.params.id);
+  if (!member) return res.status(404).json({ error: 'Member not found' });
+  if (role)   member.role   = role;
+  if (status) member.status = status;
+  saveEnterprise(e);
+  res.json({ success: true, member });
+});
+
+app.delete('/api/enterprise/team/:id', (req, res) => {
+  const e = loadEnterprise();
+  e.team = (e.team || []).filter(m => m.id !== req.params.id);
+  saveEnterprise(e);
+  res.json({ success: true });
+});
+
+// ── Enterprise Policies ──────────────────────────────────
+app.get('/api/enterprise/policies', (req, res) => {
+  const e = loadEnterprise();
+  res.json(e.policies || {});
+});
+
+app.put('/api/enterprise/policies', (req, res) => {
+  const e = loadEnterprise();
+  e.policies = { ...e.policies, ...req.body };
+  saveEnterprise(e);
+  res.json({ success: true, policies: e.policies });
+});
+
+// ── CI/CD Integrations ───────────────────────────────────
+const CICD_PROVIDERS = ['github-actions', 'gitlab-ci', 'jenkins', 'circleci', 'azure-pipelines', 'bitbucket-pipelines'];
+
+app.get('/api/enterprise/cicd', (req, res) => {
+  const e = loadEnterprise();
+  res.json({ pipelines: e.cicd?.pipelines || [], providers: CICD_PROVIDERS });
+});
+
+app.post('/api/enterprise/cicd/pipeline', (req, res) => {
+  const { name, provider, triggerUrl, token, branch = 'main' } = req.body;
+  if (!name || !provider) return res.status(400).json({ error: 'Name and provider required' });
+  const e = loadEnterprise();
+  if (!e.cicd) e.cicd = { pipelines: [] };
+  const pipeline = {
+    id: Date.now().toString(36), name, provider, triggerUrl, branch,
+    hasToken: !!token, lastRun: null, status: 'idle', createdAt: new Date().toISOString()
+  };
+  if (token) pipeline._token = token;
+  e.cicd.pipelines.push(pipeline);
+  saveEnterprise(e);
+  res.json({ success: true, pipeline: { ...pipeline, _token: undefined } });
+});
+
+app.post('/api/enterprise/cicd/pipeline/:id/trigger', async (req, res) => {
+  const e = loadEnterprise();
+  const pipeline = e.cicd?.pipelines?.find(p => p.id === req.params.id);
+  if (!pipeline) return res.status(404).json({ error: 'Pipeline not found' });
+
+  pipeline.lastRun = new Date().toISOString();
+  pipeline.status = 'running';
+  saveEnterprise(e);
+
+  if (pipeline.triggerUrl && pipeline._token) {
+    try {
+      const r = await fetch(pipeline.triggerUrl, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${pipeline._token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ref: pipeline.branch })
+      });
+      pipeline.status = r.ok ? 'triggered' : 'failed';
+    } catch { pipeline.status = 'failed'; }
+  } else {
+    pipeline.status = 'simulated';
+  }
+  saveEnterprise(e);
+  res.json({ success: true, pipelineId: pipeline.id, status: pipeline.status });
+});
+
+app.delete('/api/enterprise/cicd/pipeline/:id', (req, res) => {
+  const e = loadEnterprise();
+  if (e.cicd) e.cicd.pipelines = e.cicd.pipelines.filter(p => p.id !== req.params.id);
+  saveEnterprise(e);
+  res.json({ success: true });
+});
+
+// ── Analytics (Opt-in) ────────────────────────────────────
+app.get('/api/enterprise/analytics', (req, res) => {
+  const e = loadEnterprise();
+  res.json({
+    enabled: e.analytics?.enabled || false,
+    summary: {
+      totalEvents: e.analytics?.events?.length || 0,
+      filesOpened: (e.analytics?.events || []).filter(ev => ev.type === 'file_open').length,
+      aiQueries:   (e.analytics?.events || []).filter(ev => ev.type === 'ai_query').length,
+      commits:     (e.analytics?.events || []).filter(ev => ev.type === 'git_commit').length,
+      sessions:    (e.analytics?.events || []).filter(ev => ev.type === 'session_start').length
+    }
+  });
+});
+
+app.post('/api/enterprise/analytics/toggle', (req, res) => {
+  const { enabled } = req.body;
+  const e = loadEnterprise();
+  if (!e.analytics) e.analytics = { enabled: false, events: [] };
+  e.analytics.enabled = !!enabled;
+  saveEnterprise(e);
+  res.json({ success: true, enabled: e.analytics.enabled });
+});
+
+app.post('/api/enterprise/analytics/event', (req, res) => {
+  const e = loadEnterprise();
+  if (!e.analytics?.enabled) return res.json({ success: false, reason: 'analytics_disabled' });
+  const event = { type: req.body.type || 'custom', meta: req.body.meta || {}, ts: Date.now() };
+  if (!e.analytics.events) e.analytics.events = [];
+  e.analytics.events.push(event);
+  // Keep last 10,000 events
+  if (e.analytics.events.length > 10000) e.analytics.events = e.analytics.events.slice(-10000);
+  saveEnterprise(e);
+  res.json({ success: true });
+});
+
+// ── System Monitoring ────────────────────────────────────
+app.get('/api/enterprise/monitoring/health', (req, res) => {
+  const memUsage = process.memoryUsage();
+  const uptime   = process.uptime();
+  res.json({
+    status: 'healthy',
+    uptime: Math.floor(uptime),
+    uptimeHuman: `${Math.floor(uptime / 3600)}h ${Math.floor((uptime % 3600) / 60)}m`,
+    memory: {
+      heapUsed:  Math.round(memUsage.heapUsed  / 1024 / 1024),
+      heapTotal: Math.round(memUsage.heapTotal / 1024 / 1024),
+      rss:       Math.round(memUsage.rss       / 1024 / 1024),
+      external:  Math.round(memUsage.external  / 1024 / 1024)
+    },
+    node: process.version,
+    platform: process.platform,
+    pid: process.pid,
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.get('/api/enterprise/monitoring/processes', (req, res) => {
+  exec('ps aux --sort=-%cpu 2>/dev/null | head -10 || ps aux | head -10', (err, stdout) => {
+    const lines = stdout.trim().split('\n').slice(1).map(line => {
+      const parts = line.trim().split(/\s+/);
+      return { pid: parts[1], cpu: parts[2], mem: parts[3], command: parts.slice(10).join(' ').slice(0, 60) };
+    });
+    res.json({ processes: lines });
+  });
+});
+
+// ── Public REST API Docs ──────────────────────────────────
+app.get('/api/docs', (req, res) => {
+  res.json({
+    version: '1.0.0',
+    title: 'Nexus IDE Public API',
+    description: 'REST API for Nexus IDE — AI-Native Development Environment',
+    baseUrl: `http://localhost:${port}`,
+    endpoints: [
+      { method: 'GET',    path: '/api/workspace/files',           description: 'List all workspace files' },
+      { method: 'GET',    path: '/api/workspace/read?path=',      description: 'Read a file' },
+      { method: 'POST',   path: '/api/workspace/write',           description: 'Write a file' },
+      { method: 'POST',   path: '/api/workspace/create',          description: 'Create file or folder' },
+      { method: 'DELETE', path: '/api/workspace/delete',          description: 'Delete file or folder' },
+      { method: 'GET',    path: '/api/workspace/history',         description: 'Workspace history' },
+      { method: 'POST',   path: '/api/workspace/switch',          description: 'Switch workspace' },
+      { method: 'GET',    path: '/api/git/status',                description: 'Git status' },
+      { method: 'POST',   path: '/api/git/commit',                description: 'Git commit' },
+      { method: 'POST',   path: '/api/ai/chat',                   description: 'AI chat (Gemini/OpenAI/Mock)' },
+      { method: 'POST',   path: '/api/ai/complete',               description: 'Inline code completion' },
+      { method: 'GET',    path: '/api/plugins/list',              description: 'List installed plugins' },
+      { method: 'POST',   path: '/api/plugins/install',           description: 'Install a plugin' },
+      { method: 'DELETE', path: '/api/plugins/uninstall',         description: 'Uninstall a plugin' },
+      { method: 'POST',   path: '/api/debug/run',                 description: 'Run a Node.js file' },
+      { method: 'POST',   path: '/api/debug/start',               description: 'Start debugger' },
+      { method: 'POST',   path: '/api/debug/stop',                description: 'Stop debugger' },
+      { method: 'GET',    path: '/api/github/status',             description: 'GitHub connection status' },
+      { method: 'GET',    path: '/api/github/repos',              description: 'List GitHub repos' },
+      { method: 'POST',   path: '/api/github/push',               description: 'Push to GitHub' },
+      { method: 'POST',   path: '/api/github/clone',              description: 'Clone a repo' },
+      { method: 'GET',    path: '/api/enterprise/license',        description: 'License information' },
+      { method: 'POST',   path: '/api/enterprise/license/activate', description: 'Activate license key' },
+      { method: 'GET',    path: '/api/enterprise/team',           description: 'Team members' },
+      { method: 'POST',   path: '/api/enterprise/team/invite',    description: 'Invite team member' },
+      { method: 'GET',    path: '/api/enterprise/policies',       description: 'Enterprise policies' },
+      { method: 'PUT',    path: '/api/enterprise/policies',       description: 'Update policies' },
+      { method: 'GET',    path: '/api/enterprise/cicd',           description: 'CI/CD pipelines' },
+      { method: 'POST',   path: '/api/enterprise/cicd/pipeline',  description: 'Add pipeline' },
+      { method: 'GET',    path: '/api/enterprise/analytics',      description: 'Analytics summary' },
+      { method: 'GET',    path: '/api/enterprise/monitoring/health', description: 'System health' },
+      { method: 'GET',    path: '/api/docs',                      description: 'This API documentation' },
+      { method: 'WS',     path: '/api/terminal',                  description: 'Interactive bash terminal' },
+      { method: 'WS',     path: '/api/collab?room=&user=',        description: 'Real-time collaboration' }
+    ]
+  });
+});
+
+// ── Support & Status ──────────────────────────────────────
+app.get('/api/enterprise/support', (req, res) => {
+  const e = loadEnterprise();
+  res.json({
+    tier: e.licenseType === 'enterprise' ? 'priority-24/7'
+        : e.licenseType === 'pro' ? 'business-hours'
+        : 'community',
+    channels: {
+      docs:      'https://docs.nexuside.dev',
+      community: 'https://github.com/nexus-ide/discussions',
+      email:     e.licenseType !== 'community' ? 'enterprise@nexuside.dev' : null,
+      slack:     e.licenseType === 'enterprise' ? 'nexuside-enterprise.slack.com' : null
+    },
+    sla: e.licenseType === 'enterprise' ? '4h response' : e.licenseType === 'pro' ? '24h response' : 'best-effort'
+  });
+});
+
+
 // ─────────────────────────────────────────────────
 app.post('/api/ai/complete', async (req, res) => {
   const { prefix, suffix, language } = req.body;

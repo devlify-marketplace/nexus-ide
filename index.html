@@ -99,6 +99,9 @@
           <div class="activity-btn" data-tab="github" title="GitHub Cloud Sync">
             <i data-lucide="github"></i>
           </div>
+          <div class="activity-btn" data-tab="enterprise" title="Enterprise">
+            <i data-lucide="shield"></i>
+          </div>
           <div class="activity-btn" id="voice-sidebar-btn" title="Voice & Speech">
             <i data-lucide="volume-2"></i>
           </div>
@@ -309,6 +312,88 @@
               </div>
             </div>
           </div>
+          <!-- Enterprise Panel -->
+          <div class="sidebar-content" id="content-enterprise">
+            <div class="enterprise-panel">
+
+              <!-- License Section -->
+              <div class="ent-section">
+                <div class="ent-section-title"><i data-lucide="shield-check" style="width:12px;height:12px;"></i> License</div>
+                <div class="license-badge" id="ent-license-badge">Community</div>
+                <div class="ent-license-detail" id="ent-license-detail"></div>
+                <input type="text" id="ent-license-key" class="collab-input" placeholder="NEXUS-ENT-XXXXXXXXXXXXXXXX" style="margin-top:8px;">
+                <input type="email" id="ent-license-email" class="collab-input" placeholder="Email address" style="margin-top:6px;">
+                <button class="btn-primary" id="ent-activate-btn" style="width:100%;margin-top:6px;">Activate License</button>
+              </div>
+
+              <!-- Team Section -->
+              <div class="ent-section">
+                <div class="ent-section-title"><i data-lucide="users" style="width:12px;height:12px;"></i> Team Members</div>
+                <div class="ent-team-list" id="ent-team-list"><div class="empty-state">No members yet.</div></div>
+                <input type="email" id="ent-invite-email" class="collab-input" placeholder="member@company.com" style="margin-top:8px;">
+                <select id="ent-invite-role" class="collab-input" style="margin-top:6px;">
+                  <option value="developer">Developer</option>
+                  <option value="lead">Tech Lead</option>
+                  <option value="admin">Admin</option>
+                  <option value="viewer">Viewer</option>
+                </select>
+                <button class="btn-primary" id="ent-invite-btn" style="width:100%;margin-top:6px;">Invite Member</button>
+              </div>
+
+              <!-- CI/CD Section -->
+              <div class="ent-section">
+                <div class="ent-section-title"><i data-lucide="git-merge" style="width:12px;height:12px;"></i> CI/CD Pipelines</div>
+                <div class="ent-pipeline-list" id="ent-pipeline-list"><div class="empty-state">No pipelines configured.</div></div>
+                <input type="text" id="ent-pipeline-name" class="collab-input" placeholder="Pipeline name" style="margin-top:8px;">
+                <select id="ent-pipeline-provider" class="collab-input" style="margin-top:6px;">
+                  <option value="github-actions">GitHub Actions</option>
+                  <option value="gitlab-ci">GitLab CI</option>
+                  <option value="jenkins">Jenkins</option>
+                  <option value="circleci">CircleCI</option>
+                  <option value="azure-pipelines">Azure Pipelines</option>
+                </select>
+                <button class="btn-primary" id="ent-add-pipeline-btn" style="width:100%;margin-top:6px;">Add Pipeline</button>
+              </div>
+
+              <!-- Analytics Section -->
+              <div class="ent-section">
+                <div class="ent-section-title"><i data-lucide="bar-chart-2" style="width:12px;height:12px;"></i> Analytics</div>
+                <div class="ent-analytics-stats" id="ent-analytics-stats">
+                  <div class="ent-stat-item"><span class="ent-stat-label">Status</span><span id="ent-analytics-status">Disabled</span></div>
+                </div>
+                <label class="setting-item checkbox" style="margin-top:8px;">
+                  <input type="checkbox" id="ent-analytics-toggle">
+                  <span>Enable opt-in analytics</span>
+                </label>
+              </div>
+
+              <!-- Monitoring Section -->
+              <div class="ent-section">
+                <div class="ent-section-title"><i data-lucide="activity" style="width:12px;height:12px;"></i> System Health</div>
+                <div class="ent-health-grid" id="ent-health-grid">
+                  <div class="ent-health-card"><div class="ent-health-val" id="ent-heap">—</div><div class="ent-health-lbl">Heap Used</div></div>
+                  <div class="ent-health-card"><div class="ent-health-val" id="ent-rss">—</div><div class="ent-health-lbl">RSS Memory</div></div>
+                  <div class="ent-health-card"><div class="ent-health-val" id="ent-uptime">—</div><div class="ent-health-lbl">Uptime</div></div>
+                  <div class="ent-health-card"><div class="ent-health-val" id="ent-node">—</div><div class="ent-health-lbl">Node.js</div></div>
+                </div>
+                <button class="btn-secondary" id="ent-refresh-health-btn" style="width:100%;margin-top:8px;padding:5px;">↻ Refresh</button>
+              </div>
+
+              <!-- API Docs Section -->
+              <div class="ent-section">
+                <div class="ent-section-title"><i data-lucide="book-open" style="width:12px;height:12px;"></i> Public API</div>
+                <div class="ent-api-links">
+                  <a href="/api/docs" target="_blank" class="ent-api-link">📄 View API Documentation</a>
+                  <a href="/api/enterprise/monitoring/health" target="_blank" class="ent-api-link">💚 Health Endpoint</a>
+                </div>
+                <div class="ext-section-title" style="margin-top:8px;">Support Tier</div>
+                <div id="ent-support-info" class="ent-support-badge">Community</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Settings Section -->
           <div class="sidebar-content" id="content-settings">
             <div class="settings-panel">
               <div class="settings-group">

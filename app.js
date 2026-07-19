@@ -1632,3 +1632,268 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+
+// ═══════════════════════════════════════════════════
+// PHASE 12 — Enterprise Release
+// ═══════════════════════════════════════════════════
+
+function initEnterprise() {
+  loadEnterpriseLicense();
+  loadEnterpriseTeam();
+  loadEnterprisePipelines();
+  loadEnterpriseAnalytics();
+  loadEnterpriseHealth();
+  loadEnterpriseSupport();
+  trackAnalyticsEvent('session_start');
+}
+
+// ── License ──────────────────────────────────────
+function loadEnterpriseLicense() {
+  fetch('/api/enterprise/license')
+    .then(r => r.json())
+    .then(data => {
+      const badge  = document.getElementById('ent-license-badge');
+      const detail = document.getElementById('ent-license-detail');
+      if (!badge) return;
+      const type = data.licenseType;
+      badge.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+      badge.className = `license-badge ${type}`;
+      if (data.valid && data.licensedTo) {
+        detail.textContent = `Licensed to: ${data.licensedTo} · Expires: ${new Date(data.expiresAt).toLocaleDateString()}`;
+      } else {
+        detail.textContent = 'No active license — community edition';
+      }
+    }).catch(() => {});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Activate license
+  const activateBtn = document.getElementById('ent-activate-btn');
+  if (activateBtn) {
+    activateBtn.addEventListener('click', () => {
+      const key   = document.getElementById('ent-license-key')?.value.trim();
+      const email = document.getElementById('ent-license-email')?.value.trim();
+      if (!key) return;
+      activateBtn.textContent = 'Activating…';
+      activateBtn.disabled = true;
+      fetch('/api/enterprise/license/activate', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, email })
+      })
+      .then(r => r.json())
+      .then(data => {
+        activateBtn.textContent = 'Activate License';
+        activateBtn.disabled = false;
+        if (data.success) {
+          alert(`✅ License activated!\nTier: ${data.tier}\nLicensed to: ${data.licensedTo}`);
+          loadEnterpriseLicense();
+          loadEnterpriseTeam();
+        } else {
+          alert('❌ ' + (data.error || 'Activation failed'));
+        }
+      })
+      .catch(() => { activateBtn.textContent = 'Activate License'; activateBtn.disabled = false; });
+    });
+  }
+});
+
+// ── Team ──────────────────────────────────────────
+function loadEnterpriseTeam() {
+  fetch('/api/enterprise/team')
+    .then(r => r.json())
+    .then(({ members }) => {
+      const list = document.getElementById('ent-team-list');
+      if (!list) return;
+      if (!members.length) { list.innerHTML = '<div class="empty-state">No members yet.</div>'; return; }
+      list.innerHTML = members.map(m => `
+        <div class="ent-member-card">
+          <div class="ent-member-avatar">${m.name.charAt(0).toUpperCase()}</div>
+          <div class="ent-member-info">
+            <div class="ent-member-name">${m.name}</div>
+            <div style="font-size:10px;color:var(--text-muted);">${m.email}</div>
+          </div>
+          <span class="ent-member-role">${m.role}</span>
+          <div class="ent-member-status-dot ${m.status === 'active' ? 'active' : 'invited'}" title="${m.status}"></div>
+          <button onclick="removeMember('${m.id}')" style="background:none;border:none;color:var(--error);cursor:pointer;font-size:14px;padding:0 2px;" title="Remove">×</button>
+        </div>`).join('');
+    }).catch(() => {});
+}
+
+window.removeMember = function(id) {
+  if (!confirm('Remove this team member?')) return;
+  fetch(`/api/enterprise/team/${id}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+    .then(() => loadEnterpriseTeam());
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const inviteBtn = document.getElementById('ent-invite-btn');
+  if (inviteBtn) {
+    inviteBtn.addEventListener('click', () => {
+      const email = document.getElementById('ent-invite-email')?.value.trim();
+      const role  = document.getElementById('ent-invite-role')?.value || 'developer';
+      if (!email) return;
+      inviteBtn.textContent = 'Inviting…';
+      fetch('/api/enterprise/team/invite', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, role })
+      })
+      .then(r => r.json())
+      .then(data => {
+        inviteBtn.textContent = 'Invite Member';
+        if (data.success) { document.getElementById('ent-invite-email').value = ''; loadEnterpriseTeam(); }
+        else alert(data.error || 'Invite failed');
+      });
+    });
+  }
+});
+
+// ── CI/CD ─────────────────────────────────────────
+function loadEnterprisePipelines() {
+  fetch('/api/enterprise/cicd')
+    .then(r => r.json())
+    .then(({ pipelines }) => {
+      const list = document.getElementById('ent-pipeline-list');
+      if (!list) return;
+      if (!pipelines.length) { list.innerHTML = '<div class="empty-state">No pipelines configured.</div>'; return; }
+      list.innerHTML = pipelines.map(p => `
+        <div class="ent-pipeline-card">
+          <div class="ent-pipeline-info">
+            <span class="ent-pipeline-name">${p.name}</span>
+            <span class="ent-pipeline-provider">${p.provider} · ${p.branch}</span>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <span class="ent-pipeline-status ${p.status}">${p.status}</span>
+            <button class="ent-trigger-btn" onclick="triggerPipeline('${p.id}')">▶</button>
+            <button onclick="deletePipeline('${p.id}')" style="background:none;border:none;color:var(--error);cursor:pointer;font-size:14px;padding:0;" title="Delete">×</button>
+          </div>
+        </div>`).join('');
+    }).catch(() => {});
+}
+
+window.triggerPipeline = function(id) {
+  fetch(`/api/enterprise/cicd/pipeline/${id}/trigger`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
+  }).then(() => loadEnterprisePipelines());
+};
+
+window.deletePipeline = function(id) {
+  if (!confirm('Delete this pipeline?')) return;
+  fetch(`/api/enterprise/cicd/pipeline/${id}`, {
+    method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: '{}'
+  }).then(() => loadEnterprisePipelines());
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const addPipelineBtn = document.getElementById('ent-add-pipeline-btn');
+  if (addPipelineBtn) {
+    addPipelineBtn.addEventListener('click', () => {
+      const name     = document.getElementById('ent-pipeline-name')?.value.trim();
+      const provider = document.getElementById('ent-pipeline-provider')?.value;
+      if (!name) return;
+      fetch('/api/enterprise/cicd/pipeline', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, provider, branch: 'main' })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) { document.getElementById('ent-pipeline-name').value = ''; loadEnterprisePipelines(); }
+        else alert(data.error || 'Failed to add pipeline');
+      });
+    });
+  }
+});
+
+// ── Analytics ─────────────────────────────────────
+function loadEnterpriseAnalytics() {
+  fetch('/api/enterprise/analytics')
+    .then(r => r.json())
+    .then(data => {
+      const toggle = document.getElementById('ent-analytics-toggle');
+      const status = document.getElementById('ent-analytics-status');
+      const statsEl= document.getElementById('ent-analytics-stats');
+      if (toggle) toggle.checked = data.enabled;
+      if (status) status.textContent = data.enabled ? 'Enabled' : 'Disabled';
+      if (statsEl && data.enabled) {
+        const s = data.summary;
+        statsEl.innerHTML = `
+          <div class="ent-stat-item"><span class="ent-stat-label">Total Events</span><span>${s.totalEvents}</span></div>
+          <div class="ent-stat-item"><span class="ent-stat-label">Files Opened</span><span>${s.filesOpened}</span></div>
+          <div class="ent-stat-item"><span class="ent-stat-label">AI Queries</span><span>${s.aiQueries}</span></div>
+          <div class="ent-stat-item"><span class="ent-stat-label">Commits</span><span>${s.commits}</span></div>`;
+      }
+    }).catch(() => {});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('ent-analytics-toggle');
+  if (toggle) {
+    toggle.addEventListener('change', () => {
+      fetch('/api/enterprise/analytics/toggle', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: toggle.checked })
+      }).then(() => loadEnterpriseAnalytics());
+    });
+  }
+});
+
+function trackAnalyticsEvent(type, meta = {}) {
+  fetch('/api/enterprise/analytics/event', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type, meta })
+  }).catch(() => {});
+}
+
+// ── Monitoring ────────────────────────────────────
+function loadEnterpriseHealth() {
+  fetch('/api/enterprise/monitoring/health')
+    .then(r => r.json())
+    .then(data => {
+      const heap   = document.getElementById('ent-heap');
+      const rss    = document.getElementById('ent-rss');
+      const uptime = document.getElementById('ent-uptime');
+      const node   = document.getElementById('ent-node');
+      if (heap)   heap.textContent   = `${data.memory.heapUsed} MB`;
+      if (rss)    rss.textContent    = `${data.memory.rss} MB`;
+      if (uptime) uptime.textContent = data.uptimeHuman;
+      if (node)   node.textContent   = data.node;
+    }).catch(() => {});
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const refreshBtn = document.getElementById('ent-refresh-health-btn');
+  if (refreshBtn) refreshBtn.addEventListener('click', loadEnterpriseHealth);
+  // Auto-refresh health every 30s when enterprise panel is visible
+  setInterval(() => {
+    const panel = document.getElementById('content-enterprise');
+    if (panel && panel.classList.contains('active')) loadEnterpriseHealth();
+  }, 30000);
+});
+
+// ── Support ───────────────────────────────────────
+function loadEnterpriseSupport() {
+  fetch('/api/enterprise/support')
+    .then(r => r.json())
+    .then(data => {
+      const el = document.getElementById('ent-support-info');
+      if (!el) return;
+      const tierLabel = data.tier === 'priority-24/7' ? 'Priority 24/7'
+                      : data.tier === 'business-hours' ? 'Business Hours'
+                      : 'Community';
+      el.textContent = `${tierLabel} · SLA: ${data.sla}`;
+      if (data.tier === 'priority-24/7') el.className = 'ent-support-badge priority';
+      else if (data.tier === 'business-hours') el.className = 'ent-support-badge business';
+    }).catch(() => {});
+}
+
+// ── Init hook ─────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initEnterprise();
+  // Track file opens for analytics
+  const origOpenFile = window.openFileFromTree;
+  if (origOpenFile) {
+    window.openFileFromTree = function(...args) {
+      trackAnalyticsEvent('file_open', { file: args[0] });
+      return origOpenFile(...args);
+    };
+  }
+});

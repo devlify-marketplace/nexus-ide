@@ -2400,3 +2400,119 @@ body.theme-glassmorphism .bg-blur-blobs {
 .collab-log-entry.join  { color: var(--success); }
 .collab-log-entry.leave { color: var(--warning); }
 .collab-log-entry.edit  { color: var(--accent); }
+
+/* ── Phase 12: Enterprise Panel ── */
+.enterprise-panel { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+
+.ent-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ent-section-title {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--text-muted);
+  display: flex; align-items: center; gap: 5px;
+  margin-bottom: 4px;
+}
+
+.license-badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+  background: rgba(100,100,100,0.15); color: var(--text-muted);
+  align-self: flex-start;
+}
+.license-badge.pro        { background: rgba(56,189,248,0.15); color: var(--accent); }
+.license-badge.team       { background: rgba(52,211,153,0.15); color: var(--success); }
+.license-badge.enterprise { background: rgba(245,158,11,0.2);  color: var(--warning); }
+
+.ent-license-detail { font-size: 11px; color: var(--text-muted); }
+
+.ent-team-list { display: flex; flex-direction: column; gap: 4px; max-height: 140px; overflow-y: auto; }
+.ent-member-card {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 8px; border-radius: 4px;
+  background: var(--bg-app); font-size: 11px;
+}
+.ent-member-avatar {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; flex-shrink: 0;
+}
+.ent-member-info { flex: 1; min-width: 0; }
+.ent-member-name { font-weight: 600; color: var(--text-bright); }
+.ent-member-role {
+  font-size: 9px; padding: 1px 5px; border-radius: 3px;
+  background: rgba(56,189,248,0.12); color: var(--accent); font-weight: 700;
+}
+.ent-member-status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--text-muted); flex-shrink: 0;
+}
+.ent-member-status-dot.active   { background: var(--success); }
+.ent-member-status-dot.invited  { background: var(--warning); }
+
+.ent-pipeline-list { display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto; }
+.ent-pipeline-card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px; border-radius: 4px;
+  background: var(--bg-app); font-size: 11px;
+}
+.ent-pipeline-info { display: flex; flex-direction: column; gap: 2px; }
+.ent-pipeline-name { font-weight: 600; color: var(--text-bright); }
+.ent-pipeline-provider { font-size: 10px; color: var(--text-muted); }
+.ent-pipeline-status {
+  font-size: 9px; padding: 1px 6px; border-radius: 3px; font-weight: 700;
+}
+.ent-pipeline-status.idle      { background: rgba(100,100,100,0.15); color: var(--text-muted); }
+.ent-pipeline-status.running   { background: rgba(56,189,248,0.15);  color: var(--accent); }
+.ent-pipeline-status.triggered { background: rgba(52,211,153,0.15);  color: var(--success); }
+.ent-pipeline-status.failed    { background: rgba(244,63,94,0.15);   color: var(--error); }
+.ent-pipeline-status.simulated { background: rgba(245,158,11,0.15);  color: var(--warning); }
+.ent-trigger-btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 3px 8px; border-radius: 3px; font-size: 10px; font-weight: 700;
+  cursor: pointer; transition: filter 0.2s;
+}
+.ent-trigger-btn:hover { filter: brightness(1.15); }
+
+.ent-analytics-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.ent-stat-item {
+  flex: 1; min-width: 70px;
+  background: var(--bg-app); border-radius: 5px; padding: 6px 8px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ent-stat-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.ent-stat-item span:last-child { font-size: 13px; font-weight: 700; color: var(--text-bright); }
+
+.ent-health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ent-health-card {
+  background: var(--bg-app); border-radius: 5px; padding: 8px;
+  text-align: center;
+}
+.ent-health-val { font-size: 14px; font-weight: 700; color: var(--accent); }
+.ent-health-lbl { font-size: 9px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; }
+
+.ent-api-links { display: flex; flex-direction: column; gap: 4px; }
+.ent-api-link {
+  font-size: 11px; color: var(--accent);
+  text-decoration: none; padding: 5px 8px;
+  border-radius: 4px; background: rgba(56,189,248,0.06);
+  transition: background 0.15s;
+}
+.ent-api-link:hover { background: rgba(56,189,248,0.14); }
+
+.ent-support-badge {
+  display: inline-flex; padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+  background: rgba(100,100,100,0.12); color: var(--text-muted);
+}
+.ent-support-badge.priority  { background: rgba(245,158,11,0.15); color: var(--warning); }
+.ent-support-badge.business  { background: rgba(56,189,248,0.12); color: var(--accent); }
