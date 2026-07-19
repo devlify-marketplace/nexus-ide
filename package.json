@@ -1,14 +1,47 @@
 {
   "name": "nexus-ide",
   "version": "1.0.0",
-  "description": "AI-Native Integrated Development Environment Local Backend",
-  "main": "server.js",
+  "description": "AI-Native Cross-Platform Integrated Development Environment",
+  "main": "electron-main.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "electron": "electron .",
+    "electron:install": "npm install --save-dev electron",
+    "build": "electron-builder --linux --win --mac"
   },
   "dependencies": {
     "express": "^4.19.2",
     "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "electron": "^43.1.1"
+  },
+  "build": {
+    "appId": "com.nexus.ide",
+    "productName": "Nexus IDE",
+    "files": [
+      "**/*",
+      "!node_modules/electron/**",
+      "!node_modules/electron-builder/**"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
   },
   "author": "Nexus Team",
   "license": "MIT"

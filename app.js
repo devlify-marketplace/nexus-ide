@@ -6,11 +6,18 @@ let editor = null;
 let activeFilePath = null;
 let activeTabFileId = null;
 let openTabs = [];
-let fileIdMap = {}; // Maps node ID -> relative path
+let fileIdMap = {};
 let terminalWS = null;
 let autoSaveTimeout = null;
 let recognition = null;
 let voiceActive = false;
+// Phase 5
+let completionDebounce = null;
+let completionProvider = null;
+// Phase 10
+let collabWS = null;
+let collabRoom = null;
+let collabUser = null;
 
 // Monaco Language mappings
 const langMapping = {
@@ -51,6 +58,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load Git Status Changes
   loadGitStatus();
+
+  // Phase 5: Inline AI Completion
+  initInlineCompletion();
+
+  // Phase 6: Plugins marketplace
+  loadInstalledPlugins();
+
+  // Phase 7: Debugger
+  initDebugger();
+
+  // Phase 8: Workspace history
+  loadWorkspaceHistory();
+
+  // Phase 9: GitHub status
+  loadGithubStatus();
 });
 
 // Load saved AI configurations from server
@@ -1081,3 +1103,532 @@ function triggerOrchestratorJob(jobTitle) {
     }, 1200);
   }, 400);
 }
+
+// ═══════════════════════════════════════════════════
+// PHASE 5 — Inline AI Code Completion
+// ═══════════════════════════════════════════════════
+function initInlineCompletion() {
+  if (!window.monaco) return;
+  const badge = document.createElement('div');
+  badge.className = 'completion-loading-badge';
+  badge.textContent = '⚡ AI Completing…';
+  document.body.appendChild(badge);
+
+  completionProvider = monaco.languages.registerInlineCompletionsProvider('*', {
+    provideInlineCompletions: async (model, position) => {
+      const offset = model.getOffsetAt(position);
+      const fullText = model.getValue();
+      const prefix = fullText.slice(0, offset);
+      const suffix = fullText.slice(offset);
+      const language = model.getLanguageId();
+
+      return new Promise(resolve => {
+        clearTimeout(completionDebounce);
+        completionDebounce = setTimeout(async () => {
+          badge.classList.add('visible');
+          try {
+            const res = await fetch('/api/ai/complete', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ prefix, suffix, language })
+            });
+            const data = await res.json();
+            badge.classList.remove('visible');
+            if (!data.completion) return resolve({ items: [] });
+            resolve({
+              items: [{
+                insertText: data.completion,
+                range: {
+                  startLineNumber: position.lineNumber,
+                  startColumn: position.column,
+                  endLineNumber: position.lineNumber,
+                  endColumn: position.column
+                }
+              }]
+            });
+          } catch {
+            badge.classList.remove('visible');
+            resolve({ items: [] });
+          }
+        }, 900);
+      });
+    },
+    freeInlineCompletions: () => {}
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// PHASE 6 — Plugin / Extension SDK
+// ═══════════════════════════════════════════════════
+function loadInstalledPlugins() {
+  fetch('/api/plugins/list')
+    .then(r => r.json())
+    .then(({ plugins }) => {
+      const list = document.getElementById('installed-plugins-list');
+      if (!list) return;
+      if (!plugins.length) {
+        list.innerHTML = '<div class="empty-state">No plugins installed.</div>';
+        return;
+      }
+      list.innerHTML = plugins.map(p => `
+        <div class="extension-card">
+          <div class="ext-details">
+            <h4>${p.name}</h4>
+            <p>${p.description || 'No description.'}</p>
+            <small>v${p.version}</small>
+          </div>
+          <button class="ext-action btn-uninstall" data-plugin-id="${p.id}">Uninstall</button>
+        </div>
+      `).join('');
+      list.querySelectorAll('.btn-uninstall').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.pluginId;
+          fetch('/api/plugins/uninstall', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id })
+          }).then(() => loadInstalledPlugins());
+        });
+      });
+    })
+    .catch(() => {});
+}
+
+function installPlugin(id, name, description, version) {
+  fetch('/api/plugins/install', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, name, description, version, entryPoint: 'index.js' })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) loadInstalledPlugins();
+  });
+}
+
+// Wire up marketplace Install buttons
+document.querySelectorAll('.ext-action.btn-primary-sm').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.extension-card');
+    const name = card.querySelector('h4')?.textContent || 'plugin';
+    const desc = card.querySelector('p')?.textContent || '';
+    const ver  = card.querySelector('small')?.textContent?.replace(/v/, '') || '1.0.0';
+    const id   = name.toLowerCase().replace(/\s+/g, '-');
+    btn.textContent = 'Installing…';
+    btn.disabled = true;
+    installPlugin(id, name, desc, ver);
+  });
+});
+
+// ═══════════════════════════════════════════════════
+// PHASE 7 — Integrated Debugger
+// ═══════════════════════════════════════════════════
+function initDebugger() {
+  const runBtn   = document.getElementById('debug-run-btn');
+  const startBtn = document.getElementById('debug-start-btn');
+  const stopBtn  = document.getElementById('debug-stop-btn');
+  const fileEl   = document.getElementById('debug-active-file');
+  const statusDot= document.getElementById('debug-status-dot');
+  const statusTxt= document.getElementById('debug-status-text');
+  const output   = document.getElementById('debug-output-box');
+
+  function appendDebugLine(text, type = '') {
+    if (!output) return;
+    const line = document.createElement('div');
+    line.className = `debug-output-line ${type}`;
+    line.textContent = text;
+    output.appendChild(line);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function setDebugStatus(state, text) {
+    if (statusDot) { statusDot.className = `debug-status-dot ${state}`; }
+    if (statusTxt) statusTxt.textContent = text;
+    if (stopBtn) stopBtn.disabled = state !== 'running';
+    if (runBtn)  runBtn.disabled  = state === 'running';
+    if (startBtn) startBtn.disabled = state === 'running';
+  }
+
+  if (runBtn) {
+    runBtn.addEventListener('click', () => {
+      if (!activeFilePath) { alert('Open a file in the editor first.'); return; }
+      if (!activeFilePath.endsWith('.js')) { alert('Run only supports .js files currently.'); return; }
+      if (output) output.innerHTML = '';
+      appendDebugLine(`▶ Running: ${activeFilePath}`, 'system');
+      setDebugStatus('running', `Running ${activeFilePath}…`);
+
+      fetch('/api/debug/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ file: activeFilePath })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.stdout) data.stdout.split('\n').filter(Boolean).forEach(l => appendDebugLine(l, 'stdout'));
+        if (data.stderr) data.stderr.split('\n').filter(Boolean).forEach(l => appendDebugLine(l, 'stderr'));
+        appendDebugLine(`Process exited with code ${data.exitCode}`, 'system');
+        setDebugStatus(data.exitCode === 0 ? '' : 'error',
+          data.exitCode === 0 ? 'Run completed successfully' : `Exited with code ${data.exitCode}`);
+      })
+      .catch(err => {
+        appendDebugLine(`Error: ${err.message}`, 'stderr');
+        setDebugStatus('error', 'Run failed');
+      });
+    });
+  }
+
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      if (!activeFilePath || !activeFilePath.endsWith('.js')) { alert('Open a .js file to debug.'); return; }
+      if (output) output.innerHTML = '';
+      appendDebugLine(`🐛 Debugger attached: ${activeFilePath}`, 'system');
+      appendDebugLine('Listening on ws://127.0.0.1:9229 — Open chrome://inspect to connect DevTools', 'system');
+      setDebugStatus('running', 'Debugger active — chrome://inspect to connect');
+      fetch('/api/debug/start', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ file: activeFilePath })
+      }).catch(() => setDebugStatus('error', 'Failed to start debugger'));
+    });
+  }
+
+  if (stopBtn) {
+    stopBtn.addEventListener('click', () => {
+      fetch('/api/debug/stop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+        .then(() => {
+          appendDebugLine('⏹ Process stopped.', 'system');
+          setDebugStatus('', 'Debugger idle');
+        });
+    });
+  }
+
+  // Update debug file label when active file changes
+  const origOpenFile = window.openFile;
+  if (origOpenFile && fileEl) {
+    const _orig = window.openFile;
+    window.openFile = function(id) {
+      _orig(id);
+      setTimeout(() => { if (fileEl && activeFilePath) fileEl.textContent = activeFilePath; }, 100);
+    };
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// PHASE 8 — Multi-Project Workspace Manager
+// ═══════════════════════════════════════════════════
+function loadWorkspaceHistory() {
+  fetch('/api/workspace/history')
+    .then(r => r.json())
+    .then(({ history, current }) => {
+      const list = document.getElementById('workspace-history-list');
+      if (!list) return;
+      if (!history.length) { list.innerHTML = '<div class="empty-state">No recent workspaces.</div>'; return; }
+      list.innerHTML = history.map(ws => `
+        <div class="workspace-item ${ws.path === current ? 'active-ws' : ''}" data-path="${ws.path}">
+          <span class="ws-name">${ws.name}</span>
+          <span class="ws-path">${ws.path}</span>
+          <span class="ws-time">${ws.path === current ? '● Active' : new Date(ws.lastOpened).toLocaleDateString()}</span>
+        </div>
+      `).join('');
+      list.querySelectorAll('.workspace-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const wPath = item.dataset.path;
+          if (!wPath) return;
+          fetch('/api/workspace/switch', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ workspacePath: wPath })
+          })
+          .then(r => r.json())
+          .then(data => {
+            if (data.success) {
+              document.getElementById('project-name').textContent = data.name;
+              loadWorkspace();
+              loadGitStatus();
+              loadWorkspaceHistory();
+            }
+          });
+        });
+      });
+    }).catch(() => {});
+}
+
+// Wire Open Folder button
+document.addEventListener('DOMContentLoaded', () => {
+  const openWsBtn = document.getElementById('open-workspace-btn');
+  const wsPathInput = document.getElementById('new-workspace-path');
+  if (openWsBtn && wsPathInput) {
+    openWsBtn.addEventListener('click', () => {
+      const p = wsPathInput.value.trim();
+      if (!p) return;
+      fetch('/api/workspace/add', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ workspacePath: p })
+      }).then(() => {
+        fetch('/api/workspace/switch', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ workspacePath: p })
+        })
+        .then(r => r.json())
+        .then(data => {
+          if (data.success) {
+            wsPathInput.value = '';
+            document.getElementById('project-name').textContent = data.name;
+            loadWorkspace(); loadGitStatus(); loadWorkspaceHistory();
+          } else alert('Could not switch: ' + (data.error || 'Unknown error'));
+        });
+      });
+    });
+  }
+});
+
+// ═══════════════════════════════════════════════════
+// PHASE 9 — GitHub Cloud Sync
+// ═══════════════════════════════════════════════════
+function loadGithubStatus() {
+  fetch('/api/github/status')
+    .then(r => r.json())
+    .then(data => {
+      const label = document.getElementById('github-status-label');
+      const tokenForm = document.getElementById('github-token-form');
+      const reposSection = document.getElementById('github-repos-section');
+      if (data.connected) {
+        if (label) label.textContent = 'Connected ✓';
+        if (tokenForm) tokenForm.style.display = 'none';
+        if (reposSection) reposSection.style.display = 'block';
+        loadGithubRepos();
+      } else {
+        if (label) label.textContent = 'Not Connected';
+        if (tokenForm) tokenForm.style.display = 'block';
+        if (reposSection) reposSection.style.display = 'none';
+      }
+    }).catch(() => {});
+}
+
+function loadGithubRepos() {
+  const list = document.getElementById('github-repos-list');
+  if (!list) return;
+  list.innerHTML = '<div class="empty-state">Loading repositories…</div>';
+  fetch('/api/github/repos')
+    .then(r => r.json())
+    .then(data => {
+      if (data.error) { list.innerHTML = `<div class="empty-state">${data.error}</div>`; return; }
+      list.innerHTML = data.repos.map(r => `
+        <div class="github-repo-item" data-url="${r.url}">
+          <span class="github-repo-name">${r.name}</span>
+          ${r.private ? '<span class="github-repo-private">PRIVATE</span>' : ''}
+        </div>
+      `).join('');
+      list.querySelectorAll('.github-repo-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const cloneInput = document.getElementById('github-clone-url');
+          if (cloneInput) cloneInput.value = item.dataset.url;
+        });
+      });
+    }).catch(() => { list.innerHTML = '<div class="empty-state">Failed to load repos.</div>'; });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const connectBtn = document.getElementById('github-connect-btn');
+  const tokenInput = document.getElementById('github-token-input');
+  if (connectBtn && tokenInput) {
+    connectBtn.addEventListener('click', () => {
+      const token = tokenInput.value.trim();
+      if (!token) return;
+      connectBtn.textContent = 'Connecting…';
+      fetch('/api/github/token', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token })
+      }).then(() => { tokenInput.value = ''; loadGithubStatus(); });
+    });
+  }
+
+  const cloneBtn = document.getElementById('github-clone-btn');
+  const cloneUrl = document.getElementById('github-clone-url');
+  if (cloneBtn && cloneUrl) {
+    cloneBtn.addEventListener('click', () => {
+      const url = cloneUrl.value.trim();
+      if (!url) return;
+      cloneBtn.textContent = 'Cloning…';
+      cloneBtn.disabled = true;
+      fetch('/api/github/clone', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      })
+      .then(r => r.json())
+      .then(data => {
+        cloneBtn.textContent = 'Clone Repository';
+        cloneBtn.disabled = false;
+        if (data.success) { alert(`Cloned to: ${data.path}`); loadWorkspace(); }
+        else alert('Clone failed: ' + data.error);
+      });
+    });
+  }
+
+  const pushBtn = document.getElementById('github-push-btn');
+  if (pushBtn) {
+    pushBtn.addEventListener('click', () => {
+      const msg = prompt('Commit message:', 'Nexus IDE commit');
+      if (!msg) return;
+      pushBtn.textContent = 'Pushing…';
+      pushBtn.disabled = true;
+      fetch('/api/github/push', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg })
+      })
+      .then(r => r.json())
+      .then(data => {
+        pushBtn.textContent = 'Push Changes';
+        pushBtn.disabled = false;
+        if (data.success) alert('Pushed successfully!\n' + data.output);
+        else alert('Push failed: ' + data.error);
+      });
+    });
+  }
+});
+
+// ═══════════════════════════════════════════════════
+// PHASE 10 — Real-Time Collaboration
+// ═══════════════════════════════════════════════════
+function joinCollabSession(room, user) {
+  if (collabWS) { try { collabWS.close(); } catch {} }
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  collabWS = new WebSocket(`${proto}//${location.host}/api/collab?room=${encodeURIComponent(room)}&user=${encodeURIComponent(user)}`);
+  collabRoom = room;
+  collabUser = user;
+
+  const statusDot  = document.getElementById('collab-status-dot');
+  const statusText = document.getElementById('collab-status-text');
+  const aiDot      = document.getElementById('collab-ai-dot');
+  const aiStatus   = document.getElementById('collab-ai-status');
+  const leaveBtn   = document.getElementById('collab-leave-btn');
+  const joinBtn    = document.getElementById('collab-join-btn');
+  const badgeEl    = document.getElementById('collab-badge');
+
+  collabWS.onopen = () => {
+    if (statusDot)  { statusDot.classList.add('connected'); }
+    if (statusText) statusText.textContent = `Connected — #${room}`;
+    if (aiDot)   aiDot.classList.add('pulsing');
+    if (aiStatus) aiStatus.textContent = `In session #${room} as ${user}`;
+    if (leaveBtn) leaveBtn.style.display = 'block';
+    if (joinBtn)  joinBtn.style.display  = 'none';
+    if (badgeEl)  badgeEl.style.display  = 'block';
+    addCollabLogEntry(`You joined room #${room}`, 'join');
+  };
+
+  collabWS.onclose = () => {
+    if (statusDot)  statusDot.classList.remove('connected');
+    if (statusText) statusText.textContent = 'Disconnected';
+    if (aiDot)   aiDot.classList.remove('pulsing');
+    if (aiStatus) aiStatus.textContent = 'Session ended';
+    if (leaveBtn) leaveBtn.style.display = 'none';
+    if (joinBtn)  joinBtn.style.display  = 'block';
+    if (badgeEl)  badgeEl.style.display  = 'none';
+    updatePresenceList([]);
+    collabWS = null;
+  };
+
+  collabWS.onmessage = (evt) => {
+    try {
+      const msg = JSON.parse(evt.data);
+      if (msg.type === 'user_join') {
+        addCollabLogEntry(`${msg.user} joined the session`, 'join');
+        updatePresenceList(msg.users || []);
+      } else if (msg.type === 'user_leave') {
+        addCollabLogEntry(`${msg.user} left the session`, 'leave');
+      } else if (msg.type === 'edit') {
+        // Apply incoming edits from peers to the editor
+        if (msg.filePath === activeFilePath && editor && msg.user !== collabUser) {
+          const model = editor.getModel();
+          if (model) {
+            model.pushEditOperations([], [{
+              range: model.getFullModelRange(),
+              text: msg.content
+            }], () => null);
+          }
+          addCollabLogEntry(`${msg.user} edited ${msg.filePath}`, 'edit');
+        }
+      }
+    } catch {}
+  };
+
+  // Broadcast local editor changes to peers (debounced)
+  let collabEditDebounce = null;
+  if (editor) {
+    editor.onDidChangeModelContent(() => {
+      if (!collabWS || collabWS.readyState !== 1) return;
+      clearTimeout(collabEditDebounce);
+      collabEditDebounce = setTimeout(() => {
+        collabWS.send(JSON.stringify({
+          type: 'edit',
+          filePath: activeFilePath,
+          content: editor.getValue()
+        }));
+      }, 600);
+    });
+  }
+}
+
+function addCollabLogEntry(text, type = '') {
+  const log = document.getElementById('collab-log-box');
+  if (!log) return;
+  const existing = log.querySelector('.muted');
+  if (existing) existing.remove();
+  const el = document.createElement('div');
+  el.className = `collab-log-entry ${type}`;
+  const time = new Date().toLocaleTimeString();
+  el.textContent = `[${time}] ${text}`;
+  log.appendChild(el);
+  log.scrollTop = log.scrollHeight;
+
+  // Also add to sidebar collab events
+  const sidebarEvents = document.getElementById('collab-events');
+  if (sidebarEvents) {
+    const existing2 = sidebarEvents.querySelector('.muted');
+    if (existing2) existing2.remove();
+    const el2 = document.createElement('div');
+    el2.className = `collab-event-item ${type}`;
+    el2.textContent = `[${time}] ${text}`;
+    sidebarEvents.prepend(el2);
+  }
+}
+
+function updatePresenceList(users) {
+  const list    = document.getElementById('collab-users-list');
+  const aiList  = document.getElementById('collab-presence-list');
+  const colors  = ['var(--accent)', 'var(--success)', 'var(--warning)', 'var(--error)', 'var(--accent-secondary)'];
+
+  const renderUser = (u, i) => `
+    <div class="collab-user-item">
+      <div class="collab-avatar" style="background:${colors[i % colors.length]}">${u.charAt(0).toUpperCase()}</div>
+      <span>${u}${u === collabUser ? ' (you)' : ''}</span>
+    </div>`;
+
+  const presenceHtml = users.map((u, i) => `
+    <div class="presence-user">
+      <div class="collab-avatar" style="background:${colors[i % colors.length]}">${u.charAt(0).toUpperCase()}</div>
+      <span>${u}</span>
+    </div>`).join('');
+
+  if (list) list.innerHTML = users.map(renderUser).join('') || '<div class="empty-state">Only you in this room.</div>';
+  if (aiList) aiList.innerHTML = presenceHtml || '<div class="presence-empty">Only you here.</div>';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const joinBtn  = document.getElementById('collab-join-btn');
+  const leaveBtn = document.getElementById('collab-leave-btn');
+  const roomIn   = document.getElementById('collab-room-id');
+  const userIn   = document.getElementById('collab-username');
+
+  if (joinBtn) {
+    joinBtn.addEventListener('click', () => {
+      const room = roomIn?.value.trim() || 'default';
+      const user = userIn?.value.trim() || `Dev-${Math.floor(Math.random()*1000)}`;
+      joinCollabSession(room, user);
+    });
+  }
+  if (leaveBtn) {
+    leaveBtn.addEventListener('click', () => {
+      if (collabWS) collabWS.close();
+    });
+  }
+});
+

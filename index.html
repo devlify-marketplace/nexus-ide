@@ -79,14 +79,27 @@
           </div>
           <div class="activity-btn" data-tab="git" title="Source Control">
             <i data-lucide="git-branch"></i>
-            <span class="badge-count">3</span>
+            <span class="badge-count" id="git-badge-count"></span>
+          </div>
+          <div class="activity-btn" data-tab="debug" title="Run & Debug">
+            <i data-lucide="bug"></i>
+          </div>
+          <div class="activity-btn" data-tab="collab" title="Live Collaboration">
+            <i data-lucide="users"></i>
+            <span class="badge" id="collab-badge" style="display:none;"></span>
           </div>
           <div class="activity-btn" data-tab="extensions" title="Plugin Marketplace">
             <i data-lucide="blocks"></i>
           </div>
         </div>
         <div class="activity-bottom">
-          <div class="activity-btn" id="voice-sidebar-btn" title="Voice & Speech Settings">
+          <div class="activity-btn" data-tab="workspace" title="Workspace Manager">
+            <i data-lucide="layout-dashboard"></i>
+          </div>
+          <div class="activity-btn" data-tab="github" title="GitHub Cloud Sync">
+            <i data-lucide="github"></i>
+          </div>
+          <div class="activity-btn" id="voice-sidebar-btn" title="Voice & Speech">
             <i data-lucide="volume-2"></i>
           </div>
           <div class="activity-btn" data-tab="settings" title="Settings">
@@ -165,13 +178,20 @@
             </div>
           </div>
 
-          <!-- Plugins & Extension Section -->
-          <div class="sidebar-content" id="content-extensions">
-            <div class="extensions-panel">
-              <div class="extension-search">
-                <input type="text" placeholder="Search marketplace...">
-              </div>
-              <div class="extensions-list">
+              <!-- Plugins & Extension Section -->
+              <div class="sidebar-content" id="content-extensions">
+                <div class="extensions-panel">
+                  <div class="extension-search">
+                    <input type="text" id="marketplace-search" placeholder="Search marketplace...">
+                  </div>
+                  <div id="installed-plugins-section">
+                    <div class="ext-section-title">Installed</div>
+                    <div class="extensions-list" id="installed-plugins-list">
+                      <div class="empty-state">No plugins installed.</div>
+                    </div>
+                  </div>
+                  <div class="ext-section-title" style="margin-top:12px;">Available</div>
+                  <div class="extensions-list" id="marketplace-list">
                 <div class="extension-card">
                   <div class="ext-details">
                     <h4>Rust Analyzer</h4>
@@ -208,7 +228,87 @@
             </div>
           </div>
 
-          <!-- Settings Section -->
+          <!-- Debug / Run & Debug Panel -->
+          <div class="sidebar-content" id="content-debug">
+            <div class="debug-panel">
+              <div class="debug-controls">
+                <button class="debug-btn run" id="debug-run-btn" title="Run current file">
+                  <i data-lucide="play"></i> Run
+                </button>
+                <button class="debug-btn start" id="debug-start-btn" title="Start with debugger">
+                  <i data-lucide="bug"></i> Debug
+                </button>
+                <button class="debug-btn stop" id="debug-stop-btn" title="Stop process" disabled>
+                  <i data-lucide="square"></i> Stop
+                </button>
+              </div>
+              <div class="debug-target">
+                <span class="debug-label">File:</span>
+                <span id="debug-active-file">None selected</span>
+              </div>
+              <div class="debug-status-card">
+                <div class="debug-status-dot" id="debug-status-dot"></div>
+                <span id="debug-status-text">Idle — open a .js file to run</span>
+              </div>
+              <div class="debug-output" id="debug-output-box">
+                <div class="debug-output-line system">Ready. Select a JS file and press Run.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Collaboration Panel -->
+          <div class="sidebar-content" id="content-collab">
+            <div class="collab-panel">
+              <h4 style="margin-bottom:10px;">Live Session</h4>
+              <div class="collab-status-row">
+                <div class="collab-dot" id="collab-status-dot"></div>
+                <span id="collab-status-text">Not Connected</span>
+              </div>
+              <input type="text" id="collab-room-id" placeholder="Room ID (e.g. my-project)" class="collab-input">
+              <input type="text" id="collab-username" placeholder="Your name" class="collab-input">
+              <button class="btn-primary" id="collab-join-btn" style="width:100%;margin-top:6px;">Join / Start Session</button>
+              <button class="btn-primary" id="collab-leave-btn" style="width:100%;margin-top:6px;display:none;background:var(--error);">Leave Session</button>
+              <div class="collab-users-list" id="collab-users-list"></div>
+              <div class="collab-events" id="collab-events">
+                <div class="collab-event-item muted">Session events appear here.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workspace Manager Panel -->
+          <div class="sidebar-content" id="content-workspace">
+            <div class="workspace-panel">
+              <h4 style="margin-bottom:10px;">Recent Workspaces</h4>
+              <div class="workspace-list" id="workspace-history-list">
+                <div class="empty-state">Loading...</div>
+              </div>
+              <div style="margin-top:12px;">
+                <input type="text" id="new-workspace-path" placeholder="/path/to/project" class="collab-input">
+                <button class="btn-primary" id="open-workspace-btn" style="width:100%;margin-top:6px;">Open Folder</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Cloud Sync Panel -->
+          <div class="sidebar-content" id="content-github">
+            <div class="github-panel">
+              <div class="github-status-row">
+                <i data-lucide="github" style="width:16px;height:16px;margin-right:6px;"></i>
+                <span id="github-status-label">Not Connected</span>
+              </div>
+              <div id="github-token-form">
+                <input type="password" id="github-token-input" placeholder="GitHub Personal Access Token" class="collab-input" style="margin-top:10px;">
+                <button class="btn-primary" id="github-connect-btn" style="width:100%;margin-top:6px;">Connect GitHub</button>
+              </div>
+              <div id="github-repos-section" style="display:none;">
+                <div class="ext-section-title" style="margin-top:12px;">Your Repositories</div>
+                <div id="github-repos-list" class="github-repos-list"></div>
+                <input type="text" id="github-clone-url" placeholder="Clone URL..." class="collab-input" style="margin-top:10px;">
+                <button class="btn-primary" id="github-clone-btn" style="width:100%;margin-top:6px;">Clone Repository</button>
+                <button class="btn-primary" id="github-push-btn" style="width:100%;margin-top:6px;background:var(--success);">Push Changes</button>
+              </div>
+            </div>
+          </div>
           <div class="sidebar-content" id="content-settings">
             <div class="settings-panel">
               <div class="settings-group">
@@ -378,6 +478,7 @@
           <div class="ai-layout-tabs">
             <button class="ai-tab-btn active" data-aitab="chat">Chat Partner</button>
             <button class="ai-tab-btn" data-aitab="agents">Orchestrator</button>
+            <button class="ai-tab-btn" data-aitab="collab">Collab</button>
           </div>
         </div>
 
@@ -492,6 +593,22 @@
               <h4>Active Sub-Tasks</h4>
               <div class="tasks-timeline" id="agent-tasks-timeline">
                 <div class="timeline-empty">No active orchestrator jobs running. Ask the AI Partner to "build a feature" or "run a test suite" to see the agents in action!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab: Real-Time Collaboration -->
+          <div class="ai-tab-content" id="aitab-collab">
+            <div class="collab-ai-section">
+              <div class="collab-ai-header">
+                <div class="ai-indicator" id="collab-ai-dot"></div>
+                <span id="collab-ai-status">Not in a session</span>
+              </div>
+              <div class="collab-presence" id="collab-presence-list">
+                <div class="presence-empty">Join a room from the Collab sidebar panel to start collaborating.</div>
+              </div>
+              <div class="collab-log" id="collab-log-box">
+                <div class="collab-log-entry muted">Collab events will appear here…</div>
               </div>
             </div>
           </div>

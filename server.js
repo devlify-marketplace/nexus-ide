@@ -363,48 +363,318 @@ Let me know if you would like me to optimize any file operations or handle envir
   res.json({ reply });
 });
 
-// Create HTTP and WebSocket Server
+// ─────────────────────────────────────────────────
+// PHASE 5 — Inline AI Code Completion
+// ─────────────────────────────────────────────────
+app.post('/api/ai/complete', async (req, res) => {
+  const { prefix, suffix, language } = req.body;
+  if (!prefix) return res.json({ completion: '' });
+
+  let settings = { provider: 'mock', apiKey: '' };
+  const settingsPath = path.join(WORKSPACE_DIR, 'settings.json');
+  if (fs.existsSync(settingsPath)) {
+    try { settings = JSON.parse(fs.readFileSync(settingsPath, 'utf-8')); } catch (e) {}
+  }
+
+  const prompt = `You are an expert code completion engine. Complete the following ${language || 'code'} snippet. Return ONLY the completion text, no explanations, no markdown fences.\n\nCode before cursor:\n${prefix.slice(-500)}\n\nCode after cursor:\n${(suffix || '').slice(0, 200)}\n\nCompletion:`;
+
+  if (settings.provider === 'gemini' && settings.apiKey) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${settings.apiKey}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 120, temperature: 0.2 } })
+      });
+      const d = await r.json();
+      const completion = d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return res.json({ completion: completion.trim() });
+    } catch (e) { return res.json({ completion: '' }); }
+  }
+  if (settings.provider === 'openai' && settings.apiKey) {
+    try {
+      const r = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${settings.apiKey}` },
+        body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }], max_tokens: 120, temperature: 0.2 })
+      });
+      const d = await r.json();
+      const completion = d.choices?.[0]?.message?.content || '';
+      return res.json({ completion: completion.trim() });
+    } catch (e) { return res.json({ completion: '' }); }
+  }
+  res.json({ completion: '' });
+});
+
+// ─────────────────────────────────────────────────
+// PHASE 6 — Plugin / Extension SDK
+// ─────────────────────────────────────────────────
+const PLUGINS_DIR = path.join(WORKSPACE_DIR, 'plugins');
+if (!fs.existsSync(PLUGINS_DIR)) fs.mkdirSync(PLUGINS_DIR, { recursive: true });
+
+app.get('/api/plugins/list', (req, res) => {
+  try {
+    const dirs = fs.readdirSync(PLUGINS_DIR).filter(d => {
+      try { return fs.statSync(path.join(PLUGINS_DIR, d)).isDirectory(); } catch { return false; }
+    });
+    const plugins = dirs.map(d => {
+      const manifestPath = path.join(PLUGINS_DIR, d, 'manifest.json');
+      if (fs.existsSync(manifestPath)) {
+        try { return { ...JSON.parse(fs.readFileSync(manifestPath, 'utf-8')), installed: true, id: d }; } catch {}
+      }
+      return { id: d, name: d, version: '0.0.1', description: 'No manifest found.', installed: true };
+    });
+    res.json({ plugins });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.post('/api/plugins/install', (req, res) => {
+  const { id, name, description, version, entryPoint } = req.body;
+  if (!id) return res.status(400).json({ error: 'Plugin ID required' });
+  const pluginDir = path.join(PLUGINS_DIR, id);
+  try {
+    fs.mkdirSync(pluginDir, { recursive: true });
+    const manifest = { id, name: name || id, version: version || '1.0.0', description: description || '', entryPoint: entryPoint || 'index.js' };
+    fs.writeFileSync(path.join(pluginDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+    if (entryPoint) {
+      fs.writeFileSync(path.join(pluginDir, 'index.js'), `// ${name} Plugin\nconsole.log('[Nexus Plugin] ${name} loaded.');\n`);
+    }
+    res.json({ success: true, plugin: manifest });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.delete('/api/plugins/uninstall', (req, res) => {
+  const { id } = req.body;
+  if (!id) return res.status(400).json({ error: 'Plugin ID required' });
+  const pluginDir = path.join(PLUGINS_DIR, id);
+  try {
+    fs.rmSync(pluginDir, { recursive: true, force: true });
+    res.json({ success: true });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// ─────────────────────────────────────────────────
+// PHASE 7 — Integrated Debugger (Node.js inspect)
+// ─────────────────────────────────────────────────
+let debugProcess = null;
+
+app.post('/api/debug/start', (req, res) => {
+  const { file } = req.body;
+  if (!file) return res.status(400).json({ error: 'File required' });
+  const fullPath = path.join(WORKSPACE_DIR, file);
+  if (debugProcess) { debugProcess.kill(); debugProcess = null; }
+  debugProcess = spawn('node', ['--inspect-brk=9229', fullPath], { cwd: WORKSPACE_DIR });
+  let output = '';
+  debugProcess.stdout.on('data', d => { output += d.toString(); });
+  debugProcess.stderr.on('data', d => { output += d.toString(); });
+  debugProcess.on('close', code => { debugProcess = null; });
+  setTimeout(() => res.json({ success: true, pid: debugProcess?.pid, output }), 500);
+});
+
+app.post('/api/debug/stop', (req, res) => {
+  if (debugProcess) { debugProcess.kill(); debugProcess = null; }
+  res.json({ success: true });
+});
+
+app.get('/api/debug/status', (req, res) => {
+  res.json({ running: !!debugProcess, pid: debugProcess?.pid || null });
+});
+
+app.post('/api/debug/run', (req, res) => {
+  const { file } = req.body;
+  if (!file) return res.status(400).json({ error: 'File required' });
+  const fullPath = path.join(WORKSPACE_DIR, file);
+  exec(`node "${fullPath}"`, { cwd: WORKSPACE_DIR, timeout: 15000 }, (err, stdout, stderr) => {
+    res.json({ stdout: stdout || '', stderr: stderr || '', exitCode: err ? err.code : 0 });
+  });
+});
+
+// ─────────────────────────────────────────────────
+// PHASE 8 — Multi-Project Workspace Manager
+// ─────────────────────────────────────────────────
+let currentWorkspaceDir = WORKSPACE_DIR;
+const workspaceHistoryPath = path.join(WORKSPACE_DIR, '.nexus_workspaces.json');
+
+function loadWorkspaceHistory() {
+  if (fs.existsSync(workspaceHistoryPath)) {
+    try { return JSON.parse(fs.readFileSync(workspaceHistoryPath, 'utf-8')); } catch {}
+  }
+  return [{ path: WORKSPACE_DIR, name: path.basename(WORKSPACE_DIR), lastOpened: new Date().toISOString() }];
+}
+
+function saveWorkspaceHistory(history) {
+  try { fs.writeFileSync(workspaceHistoryPath, JSON.stringify(history, null, 2)); } catch {}
+}
+
+app.get('/api/workspace/history', (req, res) => {
+  res.json({ history: loadWorkspaceHistory(), current: currentWorkspaceDir });
+});
+
+app.post('/api/workspace/switch', (req, res) => {
+  const { workspacePath } = req.body;
+  if (!workspacePath) return res.status(400).json({ error: 'Workspace path required' });
+  if (!fs.existsSync(workspacePath)) return res.status(404).json({ error: 'Path does not exist' });
+  currentWorkspaceDir = workspacePath;
+  const history = loadWorkspaceHistory();
+  const existing = history.findIndex(w => w.path === workspacePath);
+  const entry = { path: workspacePath, name: path.basename(workspacePath), lastOpened: new Date().toISOString() };
+  if (existing >= 0) history[existing] = entry; else history.unshift(entry);
+  saveWorkspaceHistory(history.slice(0, 10));
+  res.json({ success: true, name: path.basename(workspacePath), path: workspacePath });
+});
+
+app.post('/api/workspace/add', (req, res) => {
+  const { workspacePath } = req.body;
+  if (!workspacePath || !fs.existsSync(workspacePath)) return res.status(400).json({ error: 'Invalid path' });
+  const history = loadWorkspaceHistory();
+  if (!history.find(w => w.path === workspacePath)) {
+    history.unshift({ path: workspacePath, name: path.basename(workspacePath), lastOpened: new Date().toISOString() });
+    saveWorkspaceHistory(history.slice(0, 10));
+  }
+  res.json({ success: true });
+});
+
+// ─────────────────────────────────────────────────
+// PHASE 9 — GitHub Cloud Sync Integration
+// ─────────────────────────────────────────────────
+app.get('/api/github/status', (req, res) => {
+  const settingsPath = path.join(WORKSPACE_DIR, 'settings.json');
+  let githubToken = null;
+  if (fs.existsSync(settingsPath)) {
+    try { githubToken = JSON.parse(fs.readFileSync(settingsPath, 'utf-8')).githubToken; } catch {}
+  }
+  if (!githubToken) return res.json({ connected: false });
+  res.json({ connected: true });
+});
+
+app.post('/api/github/token', (req, res) => {
+  const { token } = req.body;
+  if (!token) return res.status(400).json({ error: 'Token required' });
+  const settingsPath = path.join(WORKSPACE_DIR, 'settings.json');
+  let settings = {};
+  if (fs.existsSync(settingsPath)) {
+    try { settings = JSON.parse(fs.readFileSync(settingsPath, 'utf-8')); } catch {}
+  }
+  settings.githubToken = token;
+  fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2));
+  res.json({ success: true });
+});
+
+app.get('/api/github/repos', async (req, res) => {
+  const settingsPath = path.join(WORKSPACE_DIR, 'settings.json');
+  let token = null;
+  if (fs.existsSync(settingsPath)) {
+    try { token = JSON.parse(fs.readFileSync(settingsPath, 'utf-8')).githubToken; } catch {}
+  }
+  if (!token) return res.status(401).json({ error: 'GitHub token not configured' });
+  try {
+    const r = await fetch('https://api.github.com/user/repos?per_page=20&sort=updated', {
+      headers: { Authorization: `token ${token}`, 'User-Agent': 'NexusIDE/1.0' }
+    });
+    const repos = await r.json();
+    if (repos.message) return res.status(401).json({ error: repos.message });
+    res.json({ repos: repos.map(r => ({ name: r.name, fullName: r.full_name, url: r.clone_url, private: r.private, updatedAt: r.updated_at })) });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.post('/api/github/push', (req, res) => {
+  const { remote = 'origin', branch = 'main', message = 'Nexus IDE commit' } = req.body;
+  const cmd = `git add . && git commit -m "${message.replace(/"/g, '\\"')}" 2>/dev/null; git push ${remote} ${branch}`;
+  exec(cmd, { cwd: currentWorkspaceDir }, (err, stdout, stderr) => {
+    if (err && !stdout.includes('branch')) return res.status(500).json({ error: stderr || err.message });
+    res.json({ success: true, output: stdout + stderr });
+  });
+});
+
+app.post('/api/github/clone', (req, res) => {
+  const { url, targetDir } = req.body;
+  if (!url) return res.status(400).json({ error: 'Repository URL required' });
+  const cloneTarget = targetDir || path.join(WORKSPACE_DIR, path.basename(url, '.git'));
+  exec(`git clone "${url}" "${cloneTarget}"`, { cwd: WORKSPACE_DIR, timeout: 60000 }, (err, stdout, stderr) => {
+    if (err) return res.status(500).json({ error: stderr || err.message });
+    res.json({ success: true, path: cloneTarget, name: path.basename(cloneTarget) });
+  });
+});
+
+// ─────────────────────────────────────────────────
+// Create HTTP + Multi-WebSocket Server (Terminal + Collaboration)
+// ─────────────────────────────────────────────────
 const server = http.createServer(app);
-const wss = new WebSocket.Server({ server, path: '/api/terminal' });
+
+// Terminal WebSocket
+const wss = new WebSocket.Server({ noServer: true });
+
+// PHASE 10 — Real-time Collaboration WebSocket
+const collab = new WebSocket.Server({ noServer: true });
+const collabRooms = {}; // roomId -> Set of ws clients
+
+server.on('upgrade', (req, socket, head) => {
+  if (req.url === '/api/terminal') {
+    wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req));
+  } else if (req.url === '/api/collab') {
+    collab.handleUpgrade(req, socket, head, ws => collab.emit('connection', ws, req));
+  } else {
+    socket.destroy();
+  }
+});
 
 wss.on('connection', (ws) => {
   console.log('[Terminal WebSocket] Client connected.');
-
-  // Spawn an interactive bash session
   const shell = spawn('bash', ['-i'], {
-    cwd: WORKSPACE_DIR,
+    cwd: currentWorkspaceDir,
     env: { ...process.env, TERM: 'xterm-256color' }
   });
-
-  // Pipe shell stdout/stderr back to client
-  shell.stdout.on('data', (data) => {
-    ws.send(JSON.stringify({ type: 'output', data: data.toString() }));
-  });
-
-  shell.stderr.on('data', (data) => {
-    ws.send(JSON.stringify({ type: 'output', data: data.toString() }));
-  });
-
-  shell.on('close', (code) => {
-    console.log(`[Terminal WebSocket] Shell closed with code ${code}`);
+  shell.stdout.on('data', d => ws.send(JSON.stringify({ type: 'output', data: d.toString() })));
+  shell.stderr.on('data', d => ws.send(JSON.stringify({ type: 'output', data: d.toString() })));
+  shell.on('close', code => {
     ws.send(JSON.stringify({ type: 'output', data: `\r\n[Shell exited with code ${code}]\r\n` }));
-    ws.close();
+    try { ws.close(); } catch {}
   });
+  ws.on('message', message => {
+    try {
+      const payload = JSON.parse(message);
+      if (payload.type === 'input') shell.stdin.write(payload.data);
+    } catch {}
+  });
+  ws.on('close', () => { console.log('[Terminal] Disconnected.'); shell.kill(); });
+});
 
-  // Receive commands from client and write to shell stdin
-  ws.on('message', (message) => {
-    const payload = JSON.parse(message);
-    if (payload.type === 'input') {
-      shell.stdin.write(payload.data);
-    }
+collab.on('connection', (ws, req) => {
+  const params = new URLSearchParams(req.url.split('?')[1] || '');
+  const room = params.get('room') || 'default';
+  const user = params.get('user') || `User-${Math.floor(Math.random() * 1000)}`;
+  ws.nexusRoom = room;
+  ws.nexusUser = user;
+
+  if (!collabRooms[room]) collabRooms[room] = new Set();
+  collabRooms[room].add(ws);
+  console.log(`[Collab] ${user} joined room: ${room}`);
+
+  // Broadcast join event to all in room
+  const joinMsg = JSON.stringify({ type: 'user_join', user, room, users: [...collabRooms[room]].map(c => c.nexusUser) });
+  collabRooms[room].forEach(client => { if (client !== ws && client.readyState === 1) client.send(joinMsg); });
+
+  ws.on('message', raw => {
+    try {
+      const msg = JSON.parse(raw);
+      msg.user = user;
+      msg.timestamp = Date.now();
+      const broadcast = JSON.stringify(msg);
+      // Broadcast to all peers in the same room
+      collabRooms[room].forEach(client => { if (client !== ws && client.readyState === 1) client.send(broadcast); });
+    } catch {}
   });
 
   ws.on('close', () => {
-    console.log('[Terminal WebSocket] Client disconnected. Terminating shell.');
-    shell.kill();
+    if (collabRooms[room]) {
+      collabRooms[room].delete(ws);
+      const leaveMsg = JSON.stringify({ type: 'user_leave', user, room });
+      collabRooms[room].forEach(client => { if (client.readyState === 1) client.send(leaveMsg); });
+      if (collabRooms[room].size === 0) delete collabRooms[room];
+    }
   });
 });
 
 server.listen(port, () => {
   console.log(`[Nexus IDE Backend] Running on http://localhost:${port}`);
+  console.log(`[Nexus IDE] Terminal WS: ws://localhost:${port}/api/terminal`);
+  console.log(`[Nexus IDE] Collab WS:   ws://localhost:${port}/api/collab?room=<id>&user=<name>`);
 });
