@@ -1,0 +1,22 @@
+{
+  "name": "@nexus/workspace",
+  "version": "1.0.0",
+  "description": "Nexus IDE — Workspace and file system management, project state",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "test": "jest --passWithNoTests",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@nexus/shared": "*",
+    "@nexus/services": "*"
+  },
+  "devDependencies": {
+    "typescript": "*"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@nexus/theme",
+  "version": "1.0.0",
+  "description": "Nexus IDE — Theme engine, token registry, and palette management",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "test": "jest --passWithNoTests",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@nexus/shared": "*",
+    "@nexus/services": "*"
+  },
+  "devDependencies": {
+    "typescript": "*"
+  },
+  "license": "MIT"
+}

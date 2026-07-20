@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self';
+             script-src 'self';
+             style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+             font-src 'self' https://fonts.gstatic.com;
+             img-src 'self' data:;
+             connect-src 'self';" />
+  <title>Nexus IDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./renderer.css" />
+</head>
+<body>
+  <div id="nexus-root">
+    <!-- Nexus IDE UI mounts here -->
+    <div id="nexus-loading" aria-live="polite" aria-label="Loading Nexus IDE">
+      <div class="loading-logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1d4ed8"/>
+          <path d="M12 36L24 12L36 36" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 28H32" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="loading-text">Nexus IDE</p>
+      <p class="loading-sub">Initializing workspace...</p>
+      <div class="loading-bar">
+        <div class="loading-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./index.tsx"></script>
+</body>
+</html>

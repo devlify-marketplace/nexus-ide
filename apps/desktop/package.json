@@ -1,0 +1,45 @@
+{
+  "name": "@nexus/desktop",
+  "version": "1.0.0",
+  "description": "Nexus IDE — Electron Desktop Application",
+  "private": true,
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "tsc -p tsconfig.json && vite build",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "start": "electron .",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@nexus/core": "*",
+    "@nexus/shared": "*",
+    "@nexus/config": "*",
+    "@nexus/services": "*",
+    "@nexus/theme": "*",
+    "@nexus/plugins": "*",
+    "@nexus/workspace": "*",
+    "@nexus/editor": "*",
+    "@nexus/terminal": "*",
+    "@nexus/git": "*",
+    "@nexus/debugger": "*",
+    "@nexus/ai": "*",
+    "@nexus/ui": "*",
+    "@nexus/assets": "*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "lucide-react": "^0.300.0",
+    "framer-motion": "^10.18.0",
+    "zustand": "^4.4.7",
+    "react-router-dom": "^6.21.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "electron": "*",
+    "typescript": "*",
+    "vite": "^5.0.10"
+  },
+  "license": "MIT"
+}

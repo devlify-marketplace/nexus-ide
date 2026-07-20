@@ -1,0 +1,22 @@
+{
+  "name": "@nexus/ai",
+  "version": "1.0.0",
+  "description": "Nexus IDE — AI engine abstraction: provider interface, context management, completion pipeline",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "test": "jest --passWithNoTests",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@nexus/shared": "*",
+    "@nexus/services": "*"
+  },
+  "devDependencies": {
+    "typescript": "*"
+  },
+  "license": "MIT"
+}

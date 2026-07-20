@@ -1,149 +1,92 @@
-const { app, BrowserWindow, Menu, shell, dialog, ipcMain } = require('electron');
+/**
+ * Nexus IDE — Root Electron Bootstrap Shim
+ *
+ * This file is the `main` entry for Electron at the repo root.
+ * It delegates to the compiled TypeScript output in apps/desktop/dist/main/index.js.
+ *
+ * Build first:  npm run build --workspace=apps/desktop
+ * Then run:     npm run electron   (or: electron .)
+ *
+ * For development without compiling TypeScript, use ts-node or run the
+ * pre-compiled JS from the legacy monolithic build in the root directory.
+ */
+
+'use strict';
+
 const path = require('path');
-const { spawn } = require('child_process');
-const http = require('http');
+const fs   = require('fs');
 
-let mainWindow = null;
-let backendProcess = null;
-const PORT = 8089;
-const BACKEND_URL = `http://localhost:${PORT}`;
+const COMPILED_MAIN = path.join(__dirname, 'apps', 'desktop', 'dist', 'main', 'index.js');
 
-// ─── Start the Express backend ────────────────────
-function startBackend() {
-  const serverPath = path.join(__dirname, 'server.js');
-  backendProcess = spawn('node', [serverPath], {
-    cwd: __dirname,
-    env: { ...process.env },
-    stdio: ['ignore', 'pipe', 'pipe']
-  });
-  backendProcess.stdout.on('data', d => process.stdout.write('[Backend] ' + d));
-  backendProcess.stderr.on('data', d => process.stderr.write('[Backend] ' + d));
-  backendProcess.on('exit', code => console.log(`[Backend] Exited with code ${code}`));
-}
+if (fs.existsSync(COMPILED_MAIN)) {
+  // ── Production / post-build path ──────────────────────────────────────────
+  require(COMPILED_MAIN);
+} else {
+  // ── Fallback: legacy monolithic main (pre-refactor) ───────────────────────
+  // This allows the app to still open while the TypeScript build is being set up.
+  const { app, BrowserWindow } = require('electron');
 
-// ─── Poll until backend is ready ─────────────────
-function waitForBackend(retries = 20) {
-  return new Promise((resolve, reject) => {
-    const check = (remaining) => {
-      if (remaining === 0) { reject(new Error('Backend did not start in time')); return; }
-      http.get(BACKEND_URL, () => resolve()).on('error', () => {
-        setTimeout(() => check(remaining - 1), 500);
-      });
-    };
-    check(retries);
-  });
-}
+  console.warn(
+    '[Nexus IDE] TypeScript build not found at:', COMPILED_MAIN,
+    '\n[Nexus IDE] Run: npm run build --workspace=apps/desktop',
+    '\n[Nexus IDE] Launching legacy fallback UI...'
+  );
 
-// ─── Build the native menu ────────────────────────
-function buildMenu() {
-  const template = [
-    {
-      label: 'File',
-      submenu: [
-        { label: 'New File',      accelerator: 'CmdOrCtrl+N', click: () => mainWindow.webContents.executeJavaScript("document.getElementById('new-file-btn').click()") },
-        { label: 'Save',          accelerator: 'CmdOrCtrl+S', click: () => mainWindow.webContents.executeJavaScript("saveCurrentFile()") },
-        { type: 'separator' },
-        { label: 'Open Folder…',  accelerator: 'CmdOrCtrl+K CmdOrCtrl+O', click: openFolderDialog },
-        { type: 'separator' },
-        { role: 'quit' }
-      ]
-    },
-    {
-      label: 'Edit',
-      submenu: [
-        { role: 'undo' }, { role: 'redo' }, { type: 'separator' },
-        { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }
-      ]
-    },
-    {
-      label: 'View',
-      submenu: [
-        { role: 'reload' }, { role: 'forceReload' }, { role: 'toggleDevTools' },
-        { type: 'separator' },
-        { label: 'Toggle Full Screen', role: 'togglefullscreen' },
-        { label: 'Zoom In',  role: 'zoomIn' },
-        { label: 'Zoom Out', role: 'zoomOut' },
-        { label: 'Reset Zoom', role: 'resetZoom' }
-      ]
-    },
-    {
-      label: 'Run',
-      submenu: [
-        { label: 'Run File (Node.js)', accelerator: 'F5', click: () => mainWindow.webContents.executeJavaScript("document.getElementById('debug-run-btn')?.click()") },
-        { label: 'Start Debugger',    accelerator: 'F9', click: () => mainWindow.webContents.executeJavaScript("document.getElementById('debug-start-btn')?.click()") },
-        { label: 'Stop Process',      accelerator: 'Shift+F5', click: () => mainWindow.webContents.executeJavaScript("document.getElementById('debug-stop-btn')?.click()") }
-      ]
-    },
-    {
-      label: 'Help',
-      submenu: [
-        { label: 'Nexus IDE on GitHub', click: () => shell.openExternal('https://github.com') },
-        { label: 'About Nexus IDE', click: () => dialog.showMessageBox(mainWindow, {
-          title: 'Nexus IDE', message: 'Nexus IDE', detail: 'Version 1.0.0\nAI-Native Cross-Platform IDE\nPhases 1–11 Complete', type: 'info'
-        }) }
-      ]
+  function createFallbackWindow() {
+    const win = new BrowserWindow({
+      width:  1200,
+      height: 780,
+      minWidth: 800,
+      minHeight: 600,
+      title: 'Nexus IDE',
+      backgroundColor: '#0d1117',
+      show: false,
+      webPreferences: {
+        nodeIntegration: false,
+        contextIsolation: true,
+      },
+    });
+
+    // Load the legacy index.html if it still exists
+    const legacyHtml = path.join(__dirname, 'index.html');
+    if (fs.existsSync(legacyHtml)) {
+      win.loadFile(legacyHtml);
+    } else {
+      win.loadURL('data:text/html,' + encodeURIComponent(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head><meta charset="UTF-8"><title>Nexus IDE — Build Required</title>
+        <style>
+          body { margin:0; background:#0d1117; color:#e6edf3; font-family:system-ui,sans-serif;
+                 display:flex; flex-direction:column; align-items:center; justify-content:center;
+                 height:100vh; gap:16px; text-align:center; }
+          h1  { font-size:28px; font-weight:700; color:#fff; }
+          p   { color:#8b949e; font-size:14px; max-width:480px; line-height:1.6; }
+          pre { background:#161b22; border:1px solid #30363d; border-radius:8px;
+                padding:16px 24px; font-size:13px; color:#58a6ff; }
+        </style></head>
+        <body>
+          <svg viewBox="0 0 64 64" width="72" height="72" fill="none">
+            <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
+            <path d="M16 48L32 16L48 48" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 37H43" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h1>Nexus IDE</h1>
+          <p>The TypeScript monorepo build has not been compiled yet.<br/>
+             Run the following commands to build and launch:</p>
+          <pre>npm install\nnpm run build --workspace=apps/desktop\nnpm run electron</pre>
+          <p style="font-size:12px;color:#484f58;">
+            See <strong>README.md</strong> for the full setup guide.
+          </p>
+        </body></html>
+      `));
     }
-  ];
-  return Menu.buildFromTemplate(template);
-}
 
-async function openFolderDialog() {
-  const result = await dialog.showOpenDialog(mainWindow, { properties: ['openDirectory'] });
-  if (!result.canceled && result.filePaths[0]) {
-    const chosen = result.filePaths[0];
-    mainWindow.webContents.executeJavaScript(`
-      fetch('/api/workspace/switch', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ workspacePath: '${chosen.replace(/\\/g, '\\\\')}' })
-      }).then(r => r.json()).then(d => { if(d.success){ loadWorkspace(); loadGitStatus(); loadWorkspaceHistory(); }});
-    `);
+    win.once('ready-to-show', () => win.show());
   }
-}
 
-// ─── Create the main window ───────────────────────
-function createWindow() {
-  mainWindow = new BrowserWindow({
-    width: 1440,
-    height: 900,
-    minWidth: 900,
-    minHeight: 600,
-    backgroundColor: '#0d1117',
-    titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'hidden',
-    frame: process.platform !== 'linux',
-    webPreferences: {
-      nodeIntegration: false,
-      contextIsolation: true
-    },
-    icon: path.join(__dirname, 'icon.png')
+  app.whenReady().then(createFallbackWindow);
+  app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') app.quit();
   });
-
-  mainWindow.loadURL(BACKEND_URL);
-  Menu.setApplicationMenu(buildMenu());
-
-  mainWindow.on('closed', () => { mainWindow = null; });
 }
-
-// ─── App lifecycle ────────────────────────────────
-app.whenReady().then(async () => {
-  startBackend();
-  try {
-    await waitForBackend();
-    createWindow();
-  } catch (err) {
-    dialog.showErrorBox('Nexus IDE — Startup Error', err.message);
-    app.quit();
-  }
-});
-
-app.on('window-all-closed', () => {
-  if (backendProcess) backendProcess.kill();
-  if (process.platform !== 'darwin') app.quit();
-});
-
-app.on('activate', () => {
-  if (BrowserWindow.getAllWindows().length === 0) createWindow();
-});
-
-app.on('before-quit', () => {
-  if (backendProcess) backendProcess.kill();
-});

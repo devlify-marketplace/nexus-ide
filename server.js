@@ -978,8 +978,452 @@ collab.on('connection', (ws, req) => {
   });
 });
 
+
+// ═══════════════════════════════════════════════════════
+// PHASE 13 — AI Engineering Partner (Memory + Context)
+// ═══════════════════════════════════════════════════════
+const AI_MEMORY_FILE = path.join(WORKSPACE_DIR, '.nexus_memory.json');
+
+function loadMemory() {
+  if (fs.existsSync(AI_MEMORY_FILE)) {
+    try { return JSON.parse(fs.readFileSync(AI_MEMORY_FILE, 'utf-8')); } catch {}
+  }
+  return { preferences: {}, conventions: [], conversations: [], projectKnowledge: [], commands: [] };
+}
+
+function saveMemory(m) {
+  try { fs.writeFileSync(AI_MEMORY_FILE, JSON.stringify(m, null, 2)); } catch {}
+}
+
+app.get('/api/ai/memory', (req, res) => res.json(loadMemory()));
+
+app.post('/api/ai/memory', (req, res) => {
+  const { type, key, value } = req.body;
+  const m = loadMemory();
+  if (type === 'preference')   { m.preferences[key] = value; }
+  else if (type === 'convention') { if (!m.conventions.includes(value)) m.conventions.push(value); }
+  else if (type === 'knowledge')  { m.projectKnowledge.unshift({ text: value, ts: Date.now() }); m.projectKnowledge = m.projectKnowledge.slice(0, 100); }
+  else if (type === 'command')    { m.commands.unshift(key); m.commands = [...new Set(m.commands)].slice(0, 50); }
+  saveMemory(m);
+  res.json({ success: true });
+});
+
+app.delete('/api/ai/memory', (req, res) => {
+  saveMemory({ preferences: {}, conventions: [], conversations: [], projectKnowledge: [], commands: [] });
+  res.json({ success: true });
+});
+
+app.get('/api/ai/context', (req, res) => {
+  const memory = loadMemory();
+  // Count workspace files
+  let fileCount = 0, totalSize = 0;
+  const scanDir = (dir) => {
+    try {
+      fs.readdirSync(dir).forEach(f => {
+        if (['node_modules','.git','plugins'].includes(f)) return;
+        const fp = path.join(dir, f);
+        try {
+          const st = fs.statSync(fp);
+          if (st.isDirectory()) scanDir(fp);
+          else { fileCount++; totalSize += st.size; }
+        } catch {}
+      });
+    } catch {}
+  };
+  scanDir(currentWorkspaceDir || WORKSPACE_DIR);
+
+  res.json({
+    workspace: {
+      path: currentWorkspaceDir || WORKSPACE_DIR,
+      name: path.basename(currentWorkspaceDir || WORKSPACE_DIR),
+      fileCount, totalSizeMB: Math.round(totalSize / 1024 / 1024 * 10) / 10
+    },
+    memory: {
+      preferences: Object.keys(memory.preferences).length,
+      conventions: memory.conventions.length,
+      knowledgeItems: memory.projectKnowledge.length,
+      recentCommands: memory.commands.slice(0, 5)
+    },
+    runtime: { node: process.version, uptime: Math.floor(process.uptime()), pid: process.pid }
+  });
+});
+
+// Store conversations in memory
+app.post('/api/ai/memory/conversation', (req, res) => {
+  const { role, content } = req.body;
+  const m = loadMemory();
+  if (!m.conversations) m.conversations = [];
+  m.conversations.unshift({ role, content: content?.slice(0, 500), ts: Date.now() });
+  m.conversations = m.conversations.slice(0, 50);
+  saveMemory(m);
+  res.json({ success: true });
+});
+
+// ═══════════════════════════════════════════════════════
+// PHASE 14 — Multi-Agent AI System
+// ═══════════════════════════════════════════════════════
+const AGENTS = {
+  architect:     { name: 'Principal Architect',    focus: 'System design, architecture, scalability, microservices, API structure' },
+  frontend:      { name: 'Frontend Engineer',       focus: 'React, Vue, Flutter, UI/UX, CSS, accessibility, performance' },
+  backend:       { name: 'Backend Engineer',        focus: 'Node.js, Express, APIs, databases, authentication, server logic' },
+  mobile:        { name: 'Mobile Engineer',         focus: 'Flutter, React Native, Android, iOS, mobile performance' },
+  database:      { name: 'Database Engineer',       focus: 'PostgreSQL, MySQL, MongoDB, Redis, query optimization, migrations' },
+  devops:        { name: 'DevOps Engineer',         focus: 'Docker, Kubernetes, CI/CD, cloud deployment, infrastructure, automation' },
+  security:      { name: 'Security Engineer',       focus: 'Penetration analysis, secure coding, vulnerability scanning, secrets' },
+  qa:            { name: 'QA Engineer',             focus: 'Unit tests, integration tests, performance tests, test strategies' },
+  documentation: { name: 'Documentation Engineer', focus: 'API docs, architecture docs, user manuals, release notes' },
+  ai:            { name: 'AI Engineer',             focus: 'AI model integration, prompt engineering, LLM workflows, embeddings' },
+  orchestrator:  { name: 'Master Orchestrator',    focus: 'Coordinate all agents, assign tasks, resolve conflicts, merge solutions' }
+};
+
+app.get('/api/agents/list', (req, res) => {
+  res.json({ agents: Object.entries(AGENTS).map(([id, a]) => ({ id, ...a })) });
+});
+
+app.post('/api/agents/dispatch', async (req, res) => {
+  const { agentId, task, fileContent, fileName } = req.body;
+  if (!agentId || !task) return res.status(400).json({ error: 'agentId and task required' });
+  const agent = AGENTS[agentId];
+  if (!agent) return res.status(404).json({ error: 'Unknown agent' });
+
+  let settings = { provider: 'mock', apiKey: '' };
+  const sp = path.join(WORKSPACE_DIR, 'settings.json');
+  if (fs.existsSync(sp)) { try { settings = JSON.parse(fs.readFileSync(sp, 'utf-8')); } catch {} }
+
+  const memory = loadMemory();
+  const memCtx = memory.conventions.length
+    ? `\nProject conventions:\n${memory.conventions.slice(0, 5).map(c => `- ${c}`).join('\n')}`
+    : '';
+
+  const systemPrompt = `You are the ${agent.name} in the Nexus IDE Multi-Agent System.
+Your specialization: ${agent.focus}
+${fileContent ? `\nActive file: ${fileName}\n\`\`\`\n${fileContent.slice(0, 2000)}\n\`\`\`` : ''}${memCtx}
+
+Respond as this specific engineering expert. Be precise, actionable, and focused on your domain.`;
+
+  if ((settings.provider === 'gemini' || settings.provider === 'openai') && settings.apiKey) {
+    try {
+      let reply = '';
+      if (settings.provider === 'gemini') {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${settings.apiKey}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: `${systemPrompt}\n\nTask: ${task}` }] }] })
+        });
+        const d = await r.json();
+        reply = d.candidates?.[0]?.content?.parts?.[0]?.text || 'No response from Gemini';
+      } else {
+        const r = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${settings.apiKey}` },
+          body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: task }] })
+        });
+        const d = await r.json();
+        reply = d.choices?.[0]?.message?.content || 'No response from OpenAI';
+      }
+      return res.json({ agent: agent.name, agentId, reply });
+    } catch (err) { return res.status(500).json({ error: err.message }); }
+  }
+
+  // Mock fallback
+  res.json({
+    agent: agent.name, agentId,
+    reply: `[${agent.name}] Analyzing your task: "${task}"\n\nAs the ${agent.name}, I specialize in ${agent.focus}. Connect a Gemini or OpenAI API key in Settings to get real AI-powered responses from this agent.`
+  });
+});
+
+app.post('/api/agents/orchestrate', async (req, res) => {
+  const { task, fileContent, fileName } = req.body;
+  if (!task) return res.status(400).json({ error: 'task required' });
+
+  // Simple keyword-based routing
+  const t = task.toLowerCase();
+  let selectedAgents = [];
+  if (t.includes('design') || t.includes('architect') || t.includes('structure')) selectedAgents.push('architect');
+  if (t.includes('frontend') || t.includes('ui') || t.includes('react') || t.includes('css')) selectedAgents.push('frontend');
+  if (t.includes('backend') || t.includes('api') || t.includes('server') || t.includes('node')) selectedAgents.push('backend');
+  if (t.includes('test') || t.includes('spec') || t.includes('unit')) selectedAgents.push('qa');
+  if (t.includes('docker') || t.includes('deploy') || t.includes('ci') || t.includes('pipeline')) selectedAgents.push('devops');
+  if (t.includes('security') || t.includes('auth') || t.includes('vuln')) selectedAgents.push('security');
+  if (t.includes('database') || t.includes('sql') || t.includes('query')) selectedAgents.push('database');
+  if (t.includes('document') || t.includes('readme') || t.includes('doc')) selectedAgents.push('documentation');
+  if (!selectedAgents.length) selectedAgents = ['architect', 'backend'];
+
+  res.json({ task, assignedAgents: selectedAgents.map(id => ({ id, name: AGENTS[id].name, focus: AGENTS[id].focus })) });
+});
+
+// ═══════════════════════════════════════════════════════
+// PHASE 15 — Plugin SDK & Marketplace (Full)
+// ═══════════════════════════════════════════════════════
+const MARKETPLACE_CATALOG = [
+  { id: 'rust-analyzer',    name: 'Rust Analyzer',       category: 'language', description: 'Full Rust language support with LSP', version: '2.4.1', author: 'rust-lang', stars: 4.9, downloads: '12M' },
+  { id: 'python-intellisense', name: 'Python IntelliSense', category: 'language', description: 'Rich Python support with Pylance', version: '2023.4.0', author: 'Microsoft', stars: 4.8, downloads: '45M' },
+  { id: 'flutter-tools',    name: 'Flutter Tools',       category: 'language', description: 'Widget builders, hot reload, emulators', version: '4.0.2', author: 'Dart Team', stars: 4.7, downloads: '8M' },
+  { id: 'gitlens',          name: 'GitLens Pro',         category: 'productivity', description: 'Supercharge Git — blame, history, insights', version: '14.0.0', author: 'GitKraken', stars: 4.9, downloads: '22M' },
+  { id: 'prettier',         name: 'Prettier',            category: 'formatter', description: 'Opinionated code formatter', version: '10.1.0', author: 'Prettier', stars: 4.7, downloads: '30M' },
+  { id: 'eslint',           name: 'ESLint',              category: 'linter', description: 'Integrate ESLint into Nexus IDE', version: '2.4.4', author: 'Microsoft', stars: 4.6, downloads: '25M' },
+  { id: 'cyberpunk-theme',  name: 'Cyberpunk Synthwave', category: 'theme', description: 'High-contrast glowing neon theme', version: '0.8.9', author: 'ProfessionalDesigns', stars: 4.8, downloads: '3M' },
+  { id: 'nord-theme',       name: 'Nord',                category: 'theme', description: 'Arctic, north-bluish color palette', version: '1.4.0', author: 'arcticicestudio', stars: 4.7, downloads: '5M' },
+  { id: 'docker-extension', name: 'Docker',              category: 'devops', description: 'Docker container management from IDE', version: '1.26.0', author: 'Microsoft', stars: 4.5, downloads: '18M' },
+  { id: 'thunder-client',   name: 'Thunder Client',      category: 'api', description: 'Lightweight REST API client', version: '2.6.0', author: 'Thunder Client', stars: 4.8, downloads: '6M' },
+  { id: 'copilot-duo',      name: 'Copilot Duo',         category: 'ai', description: 'Enhanced multi-agent AI auto-coder', version: '1.2.0', author: 'Nexus Team', stars: 4.9, downloads: '2M' },
+  { id: 'tabnine',          name: 'Tabnine AI',          category: 'ai', description: 'AI code completion trained on your code', version: '3.9.0', author: 'Tabnine', stars: 4.6, downloads: '10M' }
+];
+
+app.get('/api/plugins/marketplace', (req, res) => {
+  const { category, q } = req.query;
+  let results = [...MARKETPLACE_CATALOG];
+  if (category && category !== 'all') results = results.filter(p => p.category === category);
+  if (q) results = results.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || p.description.toLowerCase().includes(q.toLowerCase()));
+  const installed = fs.existsSync(PLUGINS_DIR) ? fs.readdirSync(PLUGINS_DIR) : [];
+  results = results.map(p => ({ ...p, installed: installed.includes(p.id) }));
+  res.json({ plugins: results, categories: ['all','language','productivity','formatter','linter','theme','devops','api','ai'] });
+});
+
+// ═══════════════════════════════════════════════════════
+// PHASE 17 — Collaboration Platform (Enhanced)
+// ═══════════════════════════════════════════════════════
+app.get('/api/collab/rooms', (req, res) => {
+  const rooms = Object.entries(collabRooms).map(([id, clients]) => ({
+    id, userCount: clients.size, users: [...clients].map(c => c.nexusUser)
+  }));
+  res.json({ rooms });
+});
+
+// ═══════════════════════════════════════════════════════
+// PHASE 18 — Cloud Workspace / Auto-Backup
+// ═══════════════════════════════════════════════════════
+const BACKUP_DIR = path.join(WORKSPACE_DIR, '.nexus_backups');
+if (!fs.existsSync(BACKUP_DIR)) fs.mkdirSync(BACKUP_DIR, { recursive: true });
+
+app.post('/api/cloud/backup', (req, res) => {
+  const { filePath, content } = req.body;
+  if (!filePath || content === undefined) return res.status(400).json({ error: 'filePath and content required' });
+  const ts = new Date().toISOString().replace(/[:.]/g, '-');
+  const safeName = filePath.replace(/[/\\]/g, '__');
+  const backupPath = path.join(BACKUP_DIR, `${safeName}.${ts}.bak`);
+  try {
+    fs.writeFileSync(backupPath, content, 'utf-8');
+    // Clean old backups (keep 10 per file)
+    const all = fs.readdirSync(BACKUP_DIR).filter(f => f.startsWith(safeName)).sort();
+    if (all.length > 10) all.slice(0, all.length - 10).forEach(f => fs.unlinkSync(path.join(BACKUP_DIR, f)));
+    res.json({ success: true, backupPath });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.get('/api/cloud/history', (req, res) => {
+  const { filePath } = req.query;
+  try {
+    const safeName = (filePath || '').replace(/[/\\]/g, '__');
+    const files = fs.readdirSync(BACKUP_DIR)
+      .filter(f => !filePath || f.startsWith(safeName))
+      .map(f => {
+        const st = fs.statSync(path.join(BACKUP_DIR, f));
+        return { name: f, size: st.size, modified: st.mtime.toISOString() };
+      }).sort((a, b) => new Date(b.modified) - new Date(a.modified));
+    res.json({ history: files.slice(0, 20) });
+  } catch { res.json({ history: [] }); }
+});
+
+app.get('/api/cloud/restore', (req, res) => {
+  const { backupName } = req.query;
+  if (!backupName) return res.status(400).json({ error: 'backupName required' });
+  const bp = path.join(BACKUP_DIR, backupName);
+  if (!bp.startsWith(BACKUP_DIR)) return res.status(403).json({ error: 'Access denied' });
+  try {
+    const content = fs.readFileSync(bp, 'utf-8');
+    res.json({ content });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.get('/api/cloud/status', (req, res) => {
+  try {
+    const files = fs.readdirSync(BACKUP_DIR);
+    const totalSize = files.reduce((acc, f) => {
+      try { return acc + fs.statSync(path.join(BACKUP_DIR, f)).size; } catch { return acc; }
+    }, 0);
+    res.json({ backupCount: files.length, totalSizeMB: Math.round(totalSize / 1024 / 1024 * 100) / 100, backupDir: BACKUP_DIR });
+  } catch { res.json({ backupCount: 0, totalSizeMB: 0 }); }
+});
+
+// ═══════════════════════════════════════════════════════
+// PHASE 19 — Container & Virtual Dev Environment (Docker)
+// ═══════════════════════════════════════════════════════
+app.get('/api/docker/status', (req, res) => {
+  exec('docker info --format "{{.ServerVersion}}" 2>/dev/null', (err, stdout) => {
+    if (err || !stdout.trim()) return res.json({ available: false, error: 'Docker not running or not installed' });
+    res.json({ available: true, version: stdout.trim() });
+  });
+});
+
+app.get('/api/docker/containers', (req, res) => {
+  exec('docker ps -a --format "{{.ID}}|{{.Names}}|{{.Image}}|{{.Status}}|{{.Ports}}" 2>/dev/null', (err, stdout) => {
+    if (err) return res.json({ containers: [], error: err.message });
+    const containers = stdout.trim().split('\n').filter(Boolean).map(line => {
+      const [id, name, image, status, ports] = line.split('|');
+      return { id, name, image, status, ports: ports || '', running: (status || '').startsWith('Up') };
+    });
+    res.json({ containers });
+  });
+});
+
+app.get('/api/docker/images', (req, res) => {
+  exec('docker images --format "{{.ID}}|{{.Repository}}|{{.Tag}}|{{.Size}}" 2>/dev/null', (err, stdout) => {
+    if (err) return res.json({ images: [], error: err.message });
+    const images = stdout.trim().split('\n').filter(Boolean).map(line => {
+      const [id, repo, tag, size] = line.split('|');
+      return { id, repo, tag, size };
+    });
+    res.json({ images });
+  });
+});
+
+app.post('/api/docker/run', (req, res) => {
+  const { image, name, ports, env, detach = true } = req.body;
+  if (!image) return res.status(400).json({ error: 'image required' });
+  const portFlags = (ports || []).map(p => `-p ${p}`).join(' ');
+  const envFlags  = (env || []).map(e => `-e ${e}`).join(' ');
+  const nameFlag  = name ? `--name ${name}` : '';
+  const detachFlag= detach ? '-d' : '';
+  const cmd = `docker run ${detachFlag} ${nameFlag} ${portFlags} ${envFlags} ${image}`.trim();
+  exec(cmd, { timeout: 30000 }, (err, stdout, stderr) => {
+    if (err) return res.status(500).json({ error: stderr || err.message });
+    res.json({ success: true, containerId: stdout.trim() });
+  });
+});
+
+app.post('/api/docker/stop', (req, res) => {
+  const { container } = req.body;
+  if (!container) return res.status(400).json({ error: 'container required' });
+  exec(`docker stop ${container}`, (err, stdout) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ success: true });
+  });
+});
+
+app.post('/api/docker/remove', (req, res) => {
+  const { container, force = false } = req.body;
+  if (!container) return res.status(400).json({ error: 'container required' });
+  exec(`docker rm ${force ? '-f' : ''} ${container}`, (err) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ success: true });
+  });
+});
+
+app.get('/api/docker/devcontainer', (req, res) => {
+  const devContainerPath = path.join(currentWorkspaceDir || WORKSPACE_DIR, '.devcontainer', 'devcontainer.json');
+  const dockerfilePath   = path.join(currentWorkspaceDir || WORKSPACE_DIR, 'Dockerfile');
+  const composePath      = path.join(currentWorkspaceDir || WORKSPACE_DIR, 'docker-compose.yml');
+  res.json({
+    hasDevContainer: fs.existsSync(devContainerPath),
+    hasDockerfile:   fs.existsSync(dockerfilePath),
+    hasCompose:      fs.existsSync(composePath)
+  });
+});
+
+// ═══════════════════════════════════════════════════════
+// PHASE 20 — Database & API Development Studio
+// ═══════════════════════════════════════════════════════
+
+// Database Studio — SQLite
+let dbConnection = null;
+let sqlite3;
+try { sqlite3 = require('better-sqlite3'); } catch { sqlite3 = null; }
+
+app.post('/api/database/connect', (req, res) => {
+  const { dbPath } = req.body;
+  if (!dbPath) return res.status(400).json({ error: 'dbPath required' });
+  if (!sqlite3) return res.status(501).json({ error: 'SQLite not installed. Run: npm install better-sqlite3' });
+  try {
+    const fullPath = path.isAbsolute(dbPath) ? dbPath : path.join(currentWorkspaceDir || WORKSPACE_DIR, dbPath);
+    dbConnection = sqlite3(fullPath);
+    const tables = dbConnection.prepare("SELECT name FROM sqlite_master WHERE type='table'").all();
+    res.json({ success: true, path: fullPath, tables: tables.map(t => t.name) });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.post('/api/database/query', (req, res) => {
+  const { sql } = req.body;
+  if (!sql) return res.status(400).json({ error: 'sql required' });
+  if (!dbConnection) return res.status(400).json({ error: 'No database connected. Use /api/database/connect first.' });
+  try {
+    const start = Date.now();
+    const upperSql = sql.trim().toUpperCase();
+    if (upperSql.startsWith('SELECT') || upperSql.startsWith('WITH') || upperSql.startsWith('PRAGMA')) {
+      const rows = dbConnection.prepare(sql).all();
+      const elapsed = Date.now() - start;
+      res.json({ rows, rowCount: rows.length, elapsed, columns: rows.length ? Object.keys(rows[0]) : [] });
+    } else {
+      const info = dbConnection.prepare(sql).run();
+      res.json({ changes: info.changes, lastInsertRowid: info.lastInsertRowid, elapsed: Date.now() - start });
+    }
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.get('/api/database/tables', (req, res) => {
+  if (!dbConnection) return res.json({ tables: [], error: 'No database connected' });
+  try {
+    const tables = dbConnection.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all();
+    const result = tables.map(t => {
+      const cols = dbConnection.prepare(`PRAGMA table_info(${t.name})`).all();
+      const count = dbConnection.prepare(`SELECT COUNT(*) as cnt FROM "${t.name}"`).get();
+      return { name: t.name, columns: cols, rowCount: count.cnt };
+    });
+    res.json({ tables: result });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// API Studio — REST Client
+app.post('/api/studio/request', async (req, res) => {
+  const { method = 'GET', url, headers = {}, body: reqBody, timeout = 10000 } = req.body;
+  if (!url) return res.status(400).json({ error: 'url required' });
+  const start = Date.now();
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    const fetchOpts = {
+      method, signal: controller.signal,
+      headers: { 'User-Agent': 'Nexus IDE API Studio/1.0', ...headers }
+    };
+    if (reqBody && !['GET','HEAD'].includes(method.toUpperCase())) {
+      fetchOpts.body = typeof reqBody === 'string' ? reqBody : JSON.stringify(reqBody);
+    }
+    const response = await fetch(url, fetchOpts);
+    clearTimeout(timer);
+    const elapsed = Date.now() - start;
+    const respHeaders = {};
+    response.headers.forEach((v, k) => { respHeaders[k] = v; });
+    let respBody;
+    const ct = response.headers.get('content-type') || '';
+    if (ct.includes('json')) { try { respBody = await response.json(); } catch { respBody = await response.text(); } }
+    else respBody = await response.text();
+    res.json({ status: response.status, statusText: response.statusText, headers: respHeaders, body: respBody, elapsed });
+  } catch (err) {
+    const elapsed = Date.now() - start;
+    res.json({ error: err.message, elapsed });
+  }
+});
+
+// API Collections
+const API_COLLECTIONS_FILE = path.join(WORKSPACE_DIR, '.nexus_api_collections.json');
+app.get('/api/studio/collections', (req, res) => {
+  try {
+    const data = fs.existsSync(API_COLLECTIONS_FILE) ? JSON.parse(fs.readFileSync(API_COLLECTIONS_FILE, 'utf-8')) : { collections: [] };
+    res.json(data);
+  } catch { res.json({ collections: [] }); }
+});
+app.post('/api/studio/collections', (req, res) => {
+  const { name, requests = [] } = req.body;
+  if (!name) return res.status(400).json({ error: 'name required' });
+  let data = { collections: [] };
+  if (fs.existsSync(API_COLLECTIONS_FILE)) { try { data = JSON.parse(fs.readFileSync(API_COLLECTIONS_FILE, 'utf-8')); } catch {} }
+  data.collections.push({ id: Date.now().toString(36), name, requests, createdAt: new Date().toISOString() });
+  fs.writeFileSync(API_COLLECTIONS_FILE, JSON.stringify(data, null, 2));
+  res.json({ success: true });
+});
+
 server.listen(port, () => {
   console.log(`[Nexus IDE Backend] Running on http://localhost:${port}`);
   console.log(`[Nexus IDE] Terminal WS: ws://localhost:${port}/api/terminal`);
   console.log(`[Nexus IDE] Collab WS:   ws://localhost:${port}/api/collab?room=<id>&user=<name>`);
 });
+
