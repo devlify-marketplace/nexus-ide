@@ -1,7 +1,7 @@
 {
   "name": "@nexus/git",
   "version": "1.0.0",
-  "description": "Nexus IDE — Git integration service: status, history, branching, diff, and operations",
+  "description": "Nexus IDE — Git version control platform",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": ["dist"],
@@ -12,9 +12,9 @@
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
+    "simple-git": "^3.22.0",
     "@nexus/shared": "*",
-    "@nexus/services": "*",
-    "@nexus/workspace": "*"
+    "@nexus/services": "*"
   },
   "devDependencies": {
     "typescript": "*"

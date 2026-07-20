@@ -1,8 +1,8 @@
 {
   "name": "@nexus/ai",
-  "version": "1.0.0",
-  "description": "Nexus IDE — AI engine abstraction: provider interface, context management, completion pipeline",
-  "main": "dist/index.js",
+  "version": "0.1.0",
+  "description": "AI Core Foundation for Nexus IDE – memory, context, provider orchestration, embeddings, semantic search, and tool execution.",
+  "main": "dist/core/ai-core.js",
   "types": "dist/index.d.ts",
   "files": ["dist"],
   "scripts": {
@@ -12,11 +12,19 @@
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
-    "@nexus/shared": "*",
-    "@nexus/services": "*"
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "grpc": "^1.24.11",
+    "ws": "^8.17.0",
+    "fastify": "^5.1.0",
+    "ioredis": "^5.4.1",
+    "qdrant-client": "^1.9.1",
+    "sqlite3": "^5.1.7"
   },
   "devDependencies": {
-    "typescript": "*"
+    "typescript": "*",
+    "jest": "*",
+    "ts-jest": "*"
   },
   "license": "MIT"
 }

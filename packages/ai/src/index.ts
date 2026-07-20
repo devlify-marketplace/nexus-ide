@@ -1,4 +1,10 @@
-/**
- * @nexus/ai — Public API
- */
-export * from './ai-service';
+export * from './core/ai-core';
+export * from './providers/provider-manager';
+export * from './memory/memory-service';
+export * from './context/context-service';
+export * from './embeddings/embedding-service';
+export * from './semantic-search/semantic-search-service';
+export * from './conversations/conversation-service';
+export * from './prompts/prompt-service';
+export * from './tools/tool-service';
+export * from './utils/logger';

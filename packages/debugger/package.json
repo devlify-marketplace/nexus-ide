@@ -1,7 +1,7 @@
 {
   "name": "@nexus/debugger",
   "version": "1.0.0",
-  "description": "Nexus IDE — Debug Adapter Protocol abstraction, session management, breakpoint registry",
+  "description": "Nexus IDE — Debugging platform based on Debug Adapter Protocol (DAP)",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": ["dist"],
@@ -14,7 +14,7 @@
   "dependencies": {
     "@nexus/shared": "*",
     "@nexus/services": "*",
-    "@nexus/workspace": "*"
+    "vscode-debugprotocol": "^1.70.0"
   },
   "devDependencies": {
     "typescript": "*"

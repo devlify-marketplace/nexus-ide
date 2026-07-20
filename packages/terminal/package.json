@@ -4,7 +4,9 @@
   "description": "Nexus IDE — Terminal emulation abstraction, process management, session registry",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "build:watch": "tsc -p tsconfig.json --watch",
@@ -12,8 +14,9 @@
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
+    "@nexus/services": "*",
     "@nexus/shared": "*",
-    "@nexus/services": "*"
+    "node-pty": "^1.1.0"
   },
   "devDependencies": {
     "typescript": "*"
