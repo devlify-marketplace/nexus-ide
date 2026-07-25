@@ -91,12 +91,12 @@ export class GitService {
 
   /** Delete a branch */
   public async deleteBranch(name: string, force = false): Promise<void> {
-    await this._git.branch([force ? '-D' : '-d', name]);
+    await (this._git as any).branch([force ? '-D' : '-d', name]);
   }
 
   /** Rename a branch */
   public async renameBranch(oldName: string, newName: string): Promise<void> {
-    await this._git.branch(['-m', oldName, newName]);
+    await (this._git as any).branch(['-m', oldName, newName]);
   }
 
   /** Commit staged changes */
@@ -116,7 +116,8 @@ export class GitService {
 
   /** Unstage files */
   public async unstage(files: string[] = ['.']): Promise<void> {
-    await this._git.reset(['HEAD', ...files]);
+    // simple-git reset() takes no args; use raw() to run git reset HEAD <files>
+    await (this._git as any).raw(['reset', 'HEAD', '--', ...files]);
   }
 
   /** Get commit log */
@@ -133,7 +134,7 @@ export class GitService {
 
   /** Diff between two commits or working tree */
   public async diff(from: string, to: string = 'HEAD'): Promise<string> {
-    const diffResult: DiffResultText = await this._git.diff([`${from}..${to}`]);
+    const diffResult: string = await this._git.diff([`${from}..${to}`]);
     return diffResult;
   }
 
@@ -169,7 +170,7 @@ export class GitService {
   }
 
   /** Create a tag */
-  public async createTag(name: string, options: string[] = []): Promise<void> {
+  public async createTag(name: string, _options: string[] = []): Promise<void> {
     await this._git.addTag(name);
   }
 

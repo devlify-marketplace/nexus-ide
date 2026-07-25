@@ -15,8 +15,6 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "outDir": "dist",
-    "rootDir": "src",
     "composite": false,
     "incremental": true,
     "experimentalDecorators": true,
@@ -41,7 +39,8 @@
       "@nexus/plugins": ["./packages/plugins/dist/index"],
       "@nexus/services": ["./packages/services/dist/index"],
       "@nexus/assets": ["./packages/assets/dist/index"],
-      "@nexus/lsp": ["./packages/lsp/dist/index"]
+      "@nexus/lsp": ["./packages/lsp/dist/index"],
+      "@nexus/agents": ["./packages/agents/src/index"]
     }
   },
   "exclude": [

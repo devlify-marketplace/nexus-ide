@@ -1,0 +1,17 @@
+{
+  "name": "@nexus/cloud-platform",
+  "version": "1.0.0",
+  "description": "Nexus IDE — Multi-Cloud Deployment, Kubernetes, Edge & Observability Platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@nexus/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

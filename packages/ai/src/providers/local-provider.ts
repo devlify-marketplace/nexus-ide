@@ -14,19 +14,19 @@ export class LocalProvider {
   async invoke(modelId: string, prompt: string, metadata?: Record<string, any>): Promise<AIResponse> {
     Logger.info('LocalProvider invoke', { provider: this.config.id, modelId });
     // Ollama example: POST /api/generate
-+    const url = `${this.config.endpoint}/api/generate`;
-+    const payload = {
-+      model: modelId,
-+      prompt,
-+      stream: false,
-+      ...metadata,
-+    };
-+    try {
-+      const response = await axios.post(url, payload);
-+      return response.data as AIResponse;
-+    } catch (err) {
-+      Logger.error('LocalProvider request failed', err);
-+      throw err;
-+    }
-+  }
+    const url = `${this.config.endpoint}/api/generate`;
+    const payload = {
+      model: modelId,
+      prompt,
+      stream: false,
+      ...metadata,
+    };
+    try {
+      const response = await axios.post(url, payload);
+      return response.data as AIResponse;
+    } catch (err) {
+      Logger.error('LocalProvider request failed', err);
+      throw err;
+    }
+  }
 }

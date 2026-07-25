@@ -1,0 +1,17 @@
+{
+  "name": "@nexus/security-soc",
+  "version": "1.0.0",
+  "description": "Nexus IDE — AI Security Operations Center & Zero Trust Cyber Defense Platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@nexus/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

@@ -63,7 +63,7 @@ export class DebugSession extends EventEmitter {
       this._pending.set(seq, resolve);
       const json = JSON.stringify(payload);
       const content = `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}`;
-      this._process.stdin.write(content);
+      this._process.stdin?.write(content);
     });
   }
 

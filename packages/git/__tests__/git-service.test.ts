@@ -74,7 +74,9 @@ describe('GitService core functionality', () => {
     const info = await service.init('/tmp/repo');
     expect(info.root).toBe('/path/to/repo');
     expect(info.currentBranch).toBe('main');
-    expect(info.remotes).toEqual({});
+    expect(info.remotes).toEqual({
+      origin: 'https://github.com/user/repo.git'
+    });
   });
 
   test('clone works and returns info', async () => {

@@ -42,3 +42,6 @@ export class ModelService {
     return Array.from(this.models.keys());
   }
 }
+
+/** @alias ModelService – kept for backward compatibility with ai-core.ts */
+export { ModelService as ModelManager };

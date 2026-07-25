@@ -1,0 +1,17 @@
+{
+  "name": "@nexus/xr",
+  "version": "1.0.0",
+  "description": "Nexus IDE — XR Platform (AR/VR/MR, OpenXR, Meta Quest, Vision Pro)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@nexus/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

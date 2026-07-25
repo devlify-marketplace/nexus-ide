@@ -2,13 +2,15 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "esModuleInterop": true,
     "rootDir": "src",
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
     "composite": true,
-    "tsBuildInfoFile": "./.tsbuildinfo"
+    "esModuleInterop": true,
+    "tsBuildInfoFile": "./.tsbuildinfo",
+    "types": ["node"],
+    "typeRoots": ["../../node_modules/@types"]
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]

@@ -1,0 +1,27 @@
+{
+  "name": "@nexus/cloud",
+  "version": "13.0.0",
+  "description": "Nexus IDE — Cloud Workspace Platform, Real-Time Collaboration & Remote Development (Phase 13)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "test": "jest --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@nexus/shared": "*",
+    "@nexus/services": "*"
+  },
+  "devDependencies": {
+    "typescript": "*",
+    "jest": "*",
+    "ts-jest": "*",
+    "@types/node": "*",
+    "@types/jest": "*"
+  },
+  "license": "MIT"
+}

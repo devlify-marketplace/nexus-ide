@@ -1,0 +1,17 @@
+{
+  "name": "@nexus/gamedev",
+  "version": "1.0.0",
+  "description": "Nexus IDE — Game Development Studio (Unreal, Unity, Godot, O3DE, Native)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@nexus/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

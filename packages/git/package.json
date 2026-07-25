@@ -14,9 +14,14 @@
   "dependencies": {
     "simple-git": "^3.22.0",
     "@nexus/shared": "*",
-    "@nexus/services": "*"
+    "@nexus/services": "*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "lucide-react": "^0.300.0"
   },
   "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
     "typescript": "*"
   },
   "license": "MIT"

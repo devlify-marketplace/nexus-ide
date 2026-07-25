@@ -14,6 +14,8 @@ export interface AIRequest {
 export interface AIResponse {
   /** Generated text from the model */
   content: string;
+  /** Optional conversation identifier echoed back from the request */
+  conversationId?: string;
   /** Tokens used for request/response (optional) */
   usage?: {
     promptTokens: number;

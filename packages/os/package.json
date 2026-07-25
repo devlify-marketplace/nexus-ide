@@ -1,0 +1,17 @@
+{
+  "name": "@nexus/os",
+  "version": "1.0.0",
+  "description": "Nexus IDE — OS Layer, Native Desktop Engine & Autonomous AI Companion",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@nexus/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

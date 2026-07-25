@@ -14,7 +14,7 @@
   "dependencies": {
     "@nexus/shared": "*",
     "@nexus/services": "*",
-    "vscode-debugprotocol": "^1.70.0"
+    "vscode-debugprotocol": "^1.51.0"
   },
   "devDependencies": {
     "typescript": "*"

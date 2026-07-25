@@ -1,5 +1,8 @@
 // src/utils/logger.ts
 export class Logger {
+  static debug(message: string, meta?: any) {
+    if (process.env.NODE_ENV === 'development') console.debug(`[VOICE][DEBUG] ${message}`, meta ?? {});
+  }
   static info(message: string, meta?: any) {
     console.info(`[VOICE][INFO] ${message}`, meta ?? {});
   }

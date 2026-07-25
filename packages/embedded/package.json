@@ -1,0 +1,17 @@
+{
+  "name": "@nexus/embedded",
+  "version": "1.0.0",
+  "description": "Nexus IDE — Embedded Systems Studio (ESP32, STM32, Arduino)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@nexus/shared": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

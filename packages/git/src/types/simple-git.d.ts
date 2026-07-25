@@ -44,7 +44,7 @@ declare module 'simple-git' {
     clone(url: string, localPath: string): Promise<void>;
     checkIsRepo(): Promise<boolean>;
     status(): Promise<StatusResult>;
-    branch(): Promise<BranchSummary>;
+    branch(args?: string[]): Promise<BranchSummary>;
     branchLocal(): Promise<BranchSummary>;
     checkout(name: string): Promise<void>;
     checkoutLocalBranch(name: string): Promise<void>;
@@ -64,6 +64,7 @@ declare module 'simple-git' {
     pull(remote?: string, branch?: string, options?: string[]): Promise<void>;
     push(remote?: string, branch?: string, options?: string[]): Promise<void>;
     revparse(args: string[]): Promise<string>;
+    raw(args: string[]): Promise<string>;
   }
 
   const simpleGit: (options?: SimpleGitOptions) => SimpleGit;
