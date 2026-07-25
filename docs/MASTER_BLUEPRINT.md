@@ -133,7 +133,47 @@ graph TD
 
 ---
 
-## 6. BUILD & DISTRIBUTION PIPELINE
+## 6. STAGED IMPLEMENTATION ROADMAP
+
+### Stage 1: C++ Core Runtime Kernel
+- Custom Arena Memory Pool Allocator (`MemoryManager`).
+- Lock-free Thread Pool Task Scheduler (`TaskScheduler`).
+- Ring-buffer Event Bus (`EventBus`).
+- Memory-mapped File System Reader (`FileSystem`).
+- High-Performance Workspace Scanner (`WorkspaceManager`).
+- Dynamic Shared Library Loader (`PluginLoader`).
+
+### Stage 2: Qt 6 Desktop UI & Rendering Engine
+- Main Qt 6 Application Window (`nexus::ui::MainWindow`).
+- Docking System (`nexus::ui::DockManager`).
+- Hardware-Accelerated Editor View (Skia / Vulkan).
+- Integrated Native PTY Terminal View.
+
+### Stage 3: Editor Engine
+- Piece Table / Piece Tree Text Buffer.
+- Multi-cursor editing and undo/redo history stack.
+- Tree-sitter / Tree-sitter-based Syntax Highlighting.
+
+### Stage 4: Rust Infrastructure Platform
+- Secure Async Networking (`Tokio`).
+- Sigstore/Cosign Package Signature Verification.
+- AES-256-GCM Storage Encryption & CRDT Delta Sync.
+
+### Stage 5: Python Local AI Platform
+- `llama.cpp` / `vLLM` local inference engine integration.
+- 15 Specialized AI Swarm Role Agents.
+- Whisper Speech-to-Text & Piper TTS Voice Assistant.
+
+### Stage 6: Go Cloud Platform & Marketplace
+- Extension package registry microservices.
+- Enterprise Auth (SAML/OAuth) and Subscription billing APIs.
+
+### Stage 7: Flutter Mobile Companion
+- Cross-platform Android/iOS workspace sync & voice remote control.
+
+---
+
+## 7. BUILD & DISTRIBUTION PIPELINE
 
 - **Build Orchestrator**: Root CMake delegating to `Cargo` for Rust components, `setuptools`/PyInstaller for Python AI packages, and `flutter build` for mobile deliverables.
 - **Artifact Verification**: All binary artifacts signed via Sigstore/Cosign before distribution across `stable`, `beta`, `nightly`, and `enterprise` release channels.
