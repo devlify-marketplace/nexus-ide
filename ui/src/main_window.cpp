@@ -2,25 +2,15 @@
 
 namespace nexus::ui {
 
-ThemeEngine& ThemeEngine::instance() {
-    static ThemeEngine inst;
-    return inst;
-}
+ActivityBar::ActivityBar() : m_width(50), m_visible(true) {}
+SidebarPanel::SidebarPanel() : m_width(220), m_visible(true) {}
+EditorViewport::EditorViewport() : m_activeTab("main.cpp"), m_visible(true) {}
+TerminalPanel::TerminalPanel() : m_height(150), m_visible(true) {}
 
-std::string ThemeEngine::getStyleSheet() const {
-    return R"(
-        QMainWindow { background-color: #0f172a; color: #f8fafc; }
-        QDockWidget { background-color: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-        QTextEdit { background-color: #020617; color: #38bdf8; font-family: 'JetBrains Mono', monospace; }
-    )";
-}
+NexusMainWindow::NexusMainWindow() : m_windowTitle("Nexus IDE v1.0 — Native C++20 Development Platform") {}
 
-void ThemeEngine::applyTheme(const std::string& themeName) {
-    m_activeTheme = themeName;
-}
-
-void MainWindow::initializeBootstrap() {
-    m_initialized = true;
+bool NexusMainWindow::isInitialized() const {
+    return m_activityBar.isVisible() && m_sidebar.isVisible() && m_editorViewport.isVisible() && m_terminalPanel.isVisible();
 }
 
 } // namespace nexus::ui
