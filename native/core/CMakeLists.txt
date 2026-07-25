@@ -11,5 +11,5 @@ file(GLOB_RECURSE CORE_SOURCES "src/*.cpp")
 
 add_library(nexus_core_static STATIC ${CORE_SOURCES})
 
-add_executable(test_core_runtime tests/test_core_runtime.cpp)
-target_link_libraries(test_core_runtime PRIVATE nexus_core_static)
+add_executable(test_core_step1_full tests/test_core_step1_full.cpp)
+target_link_libraries(test_core_step1_full PRIVATE nexus_core_static)
