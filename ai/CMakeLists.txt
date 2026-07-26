@@ -76,3 +76,6 @@ target_link_libraries(test_milestone172_optimization PRIVATE nexus_ai_runtime_st
 
 add_executable(test_milestone173_cloud tests/test_milestone173_cloud.cpp)
 target_link_libraries(test_milestone173_cloud PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone174_validation tests/test_milestone174_validation.cpp)
+target_link_libraries(test_milestone174_validation PRIVATE nexus_ai_runtime_static)
