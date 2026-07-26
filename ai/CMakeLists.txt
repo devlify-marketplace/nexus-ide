@@ -28,3 +28,6 @@ target_link_libraries(test_milestone155_voice PRIVATE nexus_ai_runtime_static)
 
 add_executable(test_milestone156_multi_model tests/test_milestone156_multi_model.cpp)
 target_link_libraries(test_milestone156_multi_model PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone157_orchestration_mcp tests/test_milestone157_orchestration_mcp.cpp)
+target_link_libraries(test_milestone157_orchestration_mcp PRIVATE nexus_ai_runtime_static)
