@@ -16,3 +16,6 @@ target_link_libraries(test_milestone151_ai_runtime PRIVATE nexus_ai_runtime_stat
 
 add_executable(test_milestone152_rag_memory tests/test_milestone152_rag_memory.cpp)
 target_link_libraries(test_milestone152_rag_memory PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone153_code_assistant tests/test_milestone153_code_assistant.cpp)
+target_link_libraries(test_milestone153_code_assistant PRIVATE nexus_ai_runtime_static)
