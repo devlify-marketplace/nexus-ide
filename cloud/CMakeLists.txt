@@ -16,6 +16,10 @@ add_library(nexus_cloud_platform_static STATIC ${CLOUD_SRCS} ${NATIVE_CORE_SRCS}
 add_executable(test_phase9_cloud tests/test_phase9_cloud.cpp)
 target_link_libraries(test_phase9_cloud PRIVATE nexus_cloud_platform_static)
 
-# Milestone 176 test
+# Milestone 176
 add_executable(test_milestone176_cloud_foundation tests/test_milestone176_cloud_foundation.cpp)
 target_link_libraries(test_milestone176_cloud_foundation PRIVATE nexus_cloud_platform_static)
+
+# Milestone 177
+add_executable(test_milestone177_cloud_workspaces tests/test_milestone177_cloud_workspaces.cpp)
+target_link_libraries(test_milestone177_cloud_workspaces PRIVATE nexus_cloud_platform_static)
