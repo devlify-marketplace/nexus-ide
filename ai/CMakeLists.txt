@@ -61,3 +61,6 @@ target_link_libraries(test_milestone167_debugging PRIVATE nexus_ai_runtime_stati
 
 add_executable(test_milestone168_refactoring tests/test_milestone168_refactoring.cpp)
 target_link_libraries(test_milestone168_refactoring PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone169_documentation tests/test_milestone169_documentation.cpp)
+target_link_libraries(test_milestone169_documentation PRIVATE nexus_ai_runtime_static)
