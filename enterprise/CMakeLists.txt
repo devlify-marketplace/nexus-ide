@@ -7,10 +7,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 include_directories(include ${CMAKE_CURRENT_SOURCE_DIR}/../native/core/include)
 
-file(GLOB_RECURSE ENT_SRCS "src/*.cpp")
-file(GLOB_RECURSE NATIVE_CORE_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/../native/core/src/*.cpp")
+file(GLOB_RECURSE ENT_SRCS     "src/*.cpp")
+file(GLOB_RECURSE NATIVE_CORE_SRCS
+    "${CMAKE_CURRENT_SOURCE_DIR}/../native/core/src/*.cpp")
 
-add_library(nexus_enterprise_platform_static STATIC ${ENT_SRCS} ${NATIVE_CORE_SRCS})
+add_library(nexus_enterprise_platform_static STATIC
+    ${ENT_SRCS} ${NATIVE_CORE_SRCS})
 
 # Legacy test (preserved for backward compatibility)
 add_executable(test_phase17_enterprise tests/test_phase17_enterprise.cpp)
@@ -19,3 +21,7 @@ target_link_libraries(test_phase17_enterprise PRIVATE nexus_enterprise_platform_
 # Milestone 186
 add_executable(test_milestone186_enterprise tests/test_milestone186_enterprise.cpp)
 target_link_libraries(test_milestone186_enterprise PRIVATE nexus_enterprise_platform_static)
+
+# Milestone 187
+add_executable(test_milestone187_security tests/test_milestone187_security.cpp)
+target_link_libraries(test_milestone187_security PRIVATE nexus_enterprise_platform_static)
