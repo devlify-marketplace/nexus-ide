@@ -27,3 +27,7 @@ target_link_libraries(test_milestone177_cloud_workspaces PRIVATE nexus_cloud_pla
 # Milestone 178
 add_executable(test_milestone178_collaboration tests/test_milestone178_collaboration.cpp)
 target_link_libraries(test_milestone178_collaboration PRIVATE nexus_cloud_platform_static)
+
+# Milestone 179
+add_executable(test_milestone179_remote_dev tests/test_milestone179_remote_dev.cpp)
+target_link_libraries(test_milestone179_remote_dev PRIVATE nexus_cloud_platform_static)
