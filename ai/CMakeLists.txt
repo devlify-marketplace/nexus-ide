@@ -43,3 +43,6 @@ target_link_libraries(test_milestone160_command_center PRIVATE nexus_ai_runtime_
 
 add_executable(test_milestone162_collaboration tests/test_milestone162_collaboration.cpp)
 target_link_libraries(test_milestone162_collaboration PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone163_devops tests/test_milestone163_devops.cpp)
+target_link_libraries(test_milestone163_devops PRIVATE nexus_ai_runtime_static)
