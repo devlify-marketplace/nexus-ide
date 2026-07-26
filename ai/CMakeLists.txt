@@ -55,3 +55,6 @@ target_link_libraries(test_milestone165_performance PRIVATE nexus_ai_runtime_sta
 
 add_executable(test_milestone166_testing tests/test_milestone166_testing.cpp)
 target_link_libraries(test_milestone166_testing PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone167_debugging tests/test_milestone167_debugging.cpp)
+target_link_libraries(test_milestone167_debugging PRIVATE nexus_ai_runtime_static)
