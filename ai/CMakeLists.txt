@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(NexusAIPlatform VERSION 1.0.0 LANGUAGES CXX)
+project(NexusAIRuntime VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -8,9 +8,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include_directories(include ${CMAKE_CURRENT_SOURCE_DIR}/../native/core/include)
 
 file(GLOB_RECURSE AI_SRCS "src/*.cpp")
-file(GLOB_RECURSE NATIVE_CORE_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/../native/core/src/*.cpp")
 
-add_library(nexus_ai_platform_static STATIC ${AI_SRCS} ${NATIVE_CORE_SRCS})
+add_library(nexus_ai_runtime_static STATIC ${AI_SRCS})
 
-add_executable(test_phase8_ai tests/test_phase8_ai.cpp)
-target_link_libraries(test_phase8_ai PRIVATE nexus_ai_platform_static)
+add_executable(test_milestone151_ai_runtime tests/test_milestone151_ai_runtime.cpp)
+target_link_libraries(test_milestone151_ai_runtime PRIVATE nexus_ai_runtime_static)

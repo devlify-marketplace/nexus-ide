@@ -3,22 +3,34 @@
 
 #include <string>
 #include <vector>
-#include <unordered_map>
-#include <cstdint>
+#include <memory>
+#include "nexus/ai/providers/ai_provider.hpp"
 
 namespace nexus::ai {
-
-enum class ExecutionMode { Local, Cloud, Hybrid };
 
 class AIRuntimeManager {
 public:
     static AIRuntimeManager& instance();
-    void setExecutionMode(ExecutionMode mode) { m_mode = mode; }
-    [[nodiscard]] ExecutionMode getExecutionMode() const { return m_mode; }
+
+    bool initialize();
+    bool shutdown();
+    bool setProvider(std::unique_ptr<AIProvider> provider);
+
+    bool loadModel(const ModelConfig& config);
+    bool unloadModel();
+    bool reloadModel(const ModelConfig& config);
+
     std::string generateCompletion(const std::string& prompt);
+    void generateStreamingCompletion(const std::string& prompt,
+                                     TokenCallback onToken,
+                                     CompletionCallback onComplete,
+                                     ErrorCallback onError);
+    void cancelGeneration();
+    bool health() const;
+
 private:
-    AIRuntimeManager() = default;
-    ExecutionMode m_mode{ExecutionMode::Local};
+    AIRuntimeManager();
+    std::unique_ptr<AIProvider> m_activeProvider;
 };
 
 class VoiceAssistant {
@@ -26,19 +38,21 @@ public:
     static VoiceAssistant& instance();
     std::string transcribeAudio(const std::vector<uint8_t>& audioPcm);
     std::vector<uint8_t> synthesizeSpeech(const std::string& text);
+private:
+    VoiceAssistant() = default;
 };
 
 class AIAgentSwarm {
 public:
     static AIAgentSwarm& instance();
     std::string dispatchTask(const std::string& agentRole, const std::string& taskDescription);
-    [[nodiscard]] std::size_t getAgentCount() const { return 12; }
+private:
+    AIAgentSwarm() = default;
 };
 
 class RAGEngine {
 public:
     void indexWorkspace(const std::string& workspacePath);
-    std::vector<std::string> queryContext(const std::string& query);
 };
 
 } // namespace nexus::ai
