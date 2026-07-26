@@ -12,5 +12,10 @@ file(GLOB_RECURSE NATIVE_CORE_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/../native/core/s
 
 add_library(nexus_enterprise_platform_static STATIC ${ENT_SRCS} ${NATIVE_CORE_SRCS})
 
+# Legacy test (preserved for backward compatibility)
 add_executable(test_phase17_enterprise tests/test_phase17_enterprise.cpp)
 target_link_libraries(test_phase17_enterprise PRIVATE nexus_enterprise_platform_static)
+
+# Milestone 186
+add_executable(test_milestone186_enterprise tests/test_milestone186_enterprise.cpp)
+target_link_libraries(test_milestone186_enterprise PRIVATE nexus_enterprise_platform_static)
