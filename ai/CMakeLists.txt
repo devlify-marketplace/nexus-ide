@@ -13,3 +13,6 @@ add_library(nexus_ai_runtime_static STATIC ${AI_SRCS})
 
 add_executable(test_milestone151_ai_runtime tests/test_milestone151_ai_runtime.cpp)
 target_link_libraries(test_milestone151_ai_runtime PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone152_rag_memory tests/test_milestone152_rag_memory.cpp)
+target_link_libraries(test_milestone152_rag_memory PRIVATE nexus_ai_runtime_static)
