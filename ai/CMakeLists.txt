@@ -22,3 +22,6 @@ target_link_libraries(test_milestone153_code_assistant PRIVATE nexus_ai_runtime_
 
 add_executable(test_milestone154_agents tests/test_milestone154_agents.cpp)
 target_link_libraries(test_milestone154_agents PRIVATE nexus_ai_runtime_static)
+
+add_executable(test_milestone155_voice tests/test_milestone155_voice.cpp)
+target_link_libraries(test_milestone155_voice PRIVATE nexus_ai_runtime_static)
