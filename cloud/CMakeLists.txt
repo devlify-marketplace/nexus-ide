@@ -31,3 +31,7 @@ target_link_libraries(test_milestone178_collaboration PRIVATE nexus_cloud_platfo
 # Milestone 179
 add_executable(test_milestone179_remote_dev tests/test_milestone179_remote_dev.cpp)
 target_link_libraries(test_milestone179_remote_dev PRIVATE nexus_cloud_platform_static)
+
+# Milestone 180
+add_executable(test_milestone180_cloud_certification tests/test_milestone180_cloud_certification.cpp)
+target_link_libraries(test_milestone180_cloud_certification PRIVATE nexus_cloud_platform_static)
