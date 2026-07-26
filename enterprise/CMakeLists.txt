@@ -25,3 +25,7 @@ target_link_libraries(test_milestone186_enterprise PRIVATE nexus_enterprise_plat
 # Milestone 187
 add_executable(test_milestone187_security tests/test_milestone187_security.cpp)
 target_link_libraries(test_milestone187_security PRIVATE nexus_enterprise_platform_static)
+
+# Milestone 188
+add_executable(test_milestone188_devops tests/test_milestone188_devops.cpp)
+target_link_libraries(test_milestone188_devops PRIVATE nexus_enterprise_platform_static)
