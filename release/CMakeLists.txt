@@ -27,3 +27,8 @@ target_link_libraries(test_milestone195_rc1 PRIVATE nexus_release_platform_stati
 add_executable(test_milestone199_gm tests/test_milestone199_gm.cpp)
 target_link_libraries(test_milestone199_gm PRIVATE nexus_release_platform_static)
 
+# Milestone 200
+add_executable(test_milestone200_release tests/test_milestone200_release.cpp)
+target_link_libraries(test_milestone200_release PRIVATE nexus_release_platform_static)
+
+

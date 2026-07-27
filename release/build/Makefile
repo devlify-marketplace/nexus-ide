@@ -181,6 +181,19 @@ test_milestone199_gm/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone199_gm.dir/build.make CMakeFiles/test_milestone199_gm.dir/build
 .PHONY : test_milestone199_gm/fast
 
+#=============================================================================
+# Target rules for targets named test_milestone200_release
+
+# Build rule for target.
+test_milestone200_release: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_milestone200_release
+.PHONY : test_milestone200_release
+
+# fast build rule for target.
+test_milestone200_release/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone200_release.dir/build.make CMakeFiles/test_milestone200_release.dir/build
+.PHONY : test_milestone200_release/fast
+
 src/auto_update_manager.o: src/auto_update_manager.cpp.o
 .PHONY : src/auto_update_manager.o
 
@@ -325,6 +338,30 @@ src/installer_manager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.s
 .PHONY : src/installer_manager.cpp.s
 
+src/maintenance_roadmap_archive.o: src/maintenance_roadmap_archive.cpp.o
+.PHONY : src/maintenance_roadmap_archive.o
+
+# target to build an object file
+src/maintenance_roadmap_archive.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/maintenance_roadmap_archive.cpp.o
+.PHONY : src/maintenance_roadmap_archive.cpp.o
+
+src/maintenance_roadmap_archive.i: src/maintenance_roadmap_archive.cpp.i
+.PHONY : src/maintenance_roadmap_archive.i
+
+# target to preprocess a source file
+src/maintenance_roadmap_archive.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/maintenance_roadmap_archive.cpp.i
+.PHONY : src/maintenance_roadmap_archive.cpp.i
+
+src/maintenance_roadmap_archive.s: src/maintenance_roadmap_archive.cpp.s
+.PHONY : src/maintenance_roadmap_archive.s
+
+# target to generate assembly for a file
+src/maintenance_roadmap_archive.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/maintenance_roadmap_archive.cpp.s
+.PHONY : src/maintenance_roadmap_archive.cpp.s
+
 src/manifest_validator.o: src/manifest_validator.cpp.o
 .PHONY : src/manifest_validator.o
 
@@ -445,6 +482,30 @@ src/signing_distribution_manager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.s
 .PHONY : src/signing_distribution_manager.cpp.s
 
+src/version_publisher_lts.o: src/version_publisher_lts.cpp.o
+.PHONY : src/version_publisher_lts.o
+
+# target to build an object file
+src/version_publisher_lts.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/version_publisher_lts.cpp.o
+.PHONY : src/version_publisher_lts.cpp.o
+
+src/version_publisher_lts.i: src/version_publisher_lts.cpp.i
+.PHONY : src/version_publisher_lts.i
+
+# target to preprocess a source file
+src/version_publisher_lts.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/version_publisher_lts.cpp.i
+.PHONY : src/version_publisher_lts.cpp.i
+
+src/version_publisher_lts.s: src/version_publisher_lts.cpp.s
+.PHONY : src/version_publisher_lts.s
+
+# target to generate assembly for a file
+src/version_publisher_lts.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/version_publisher_lts.cpp.s
+.PHONY : src/version_publisher_lts.cpp.s
+
 tests/test_milestone191_packaging.o: tests/test_milestone191_packaging.cpp.o
 .PHONY : tests/test_milestone191_packaging.o
 
@@ -541,6 +602,30 @@ tests/test_milestone199_gm.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone199_gm.dir/build.make CMakeFiles/test_milestone199_gm.dir/tests/test_milestone199_gm.cpp.s
 .PHONY : tests/test_milestone199_gm.cpp.s
 
+tests/test_milestone200_release.o: tests/test_milestone200_release.cpp.o
+.PHONY : tests/test_milestone200_release.o
+
+# target to build an object file
+tests/test_milestone200_release.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone200_release.dir/build.make CMakeFiles/test_milestone200_release.dir/tests/test_milestone200_release.cpp.o
+.PHONY : tests/test_milestone200_release.cpp.o
+
+tests/test_milestone200_release.i: tests/test_milestone200_release.cpp.i
+.PHONY : tests/test_milestone200_release.i
+
+# target to preprocess a source file
+tests/test_milestone200_release.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone200_release.dir/build.make CMakeFiles/test_milestone200_release.dir/tests/test_milestone200_release.cpp.i
+.PHONY : tests/test_milestone200_release.cpp.i
+
+tests/test_milestone200_release.s: tests/test_milestone200_release.cpp.s
+.PHONY : tests/test_milestone200_release.s
+
+# target to generate assembly for a file
+tests/test_milestone200_release.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone200_release.dir/build.make CMakeFiles/test_milestone200_release.dir/tests/test_milestone200_release.cpp.s
+.PHONY : tests/test_milestone200_release.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -554,6 +639,7 @@ help:
 	@echo "... test_milestone192_distribution"
 	@echo "... test_milestone195_rc1"
 	@echo "... test_milestone199_gm"
+	@echo "... test_milestone200_release"
 	@echo "... src/auto_update_manager.o"
 	@echo "... src/auto_update_manager.i"
 	@echo "... src/auto_update_manager.s"
@@ -572,6 +658,9 @@ help:
 	@echo "... src/installer_manager.o"
 	@echo "... src/installer_manager.i"
 	@echo "... src/installer_manager.s"
+	@echo "... src/maintenance_roadmap_archive.o"
+	@echo "... src/maintenance_roadmap_archive.i"
+	@echo "... src/maintenance_roadmap_archive.s"
 	@echo "... src/manifest_validator.o"
 	@echo "... src/manifest_validator.i"
 	@echo "... src/manifest_validator.s"
@@ -587,6 +676,9 @@ help:
 	@echo "... src/signing_distribution_manager.o"
 	@echo "... src/signing_distribution_manager.i"
 	@echo "... src/signing_distribution_manager.s"
+	@echo "... src/version_publisher_lts.o"
+	@echo "... src/version_publisher_lts.i"
+	@echo "... src/version_publisher_lts.s"
 	@echo "... tests/test_milestone191_packaging.o"
 	@echo "... tests/test_milestone191_packaging.i"
 	@echo "... tests/test_milestone191_packaging.s"
@@ -599,6 +691,9 @@ help:
 	@echo "... tests/test_milestone199_gm.o"
 	@echo "... tests/test_milestone199_gm.i"
 	@echo "... tests/test_milestone199_gm.s"
+	@echo "... tests/test_milestone200_release.o"
+	@echo "... tests/test_milestone200_release.i"
+	@echo "... tests/test_milestone200_release.s"
 .PHONY : help
 
 
