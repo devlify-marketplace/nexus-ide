@@ -26,6 +26,14 @@ export const Sidebar: React.FC = () => {
   const toggleNodeExpanded = useWorkspaceStore((s) => s.toggleNodeExpanded);
   const setActiveFile = useWorkspaceStore((s) => s.setActiveFile);
 
+  // Auto expand root directories on initial render
+  useEffect(() => {
+    toggleNodeExpanded('/root');
+    toggleNodeExpanded('/root/src');
+    toggleNodeExpanded('/root/packages');
+  }, []);
+
+
   const activeThemeId = useThemeStore((s) => s.activeThemeId);
   const themes = useThemeStore((s) => s.themes);
 
@@ -57,7 +65,7 @@ export const Sidebar: React.FC = () => {
 
   if (sidebarCollapsed) return null;
 
-  // Mock tree structure for Explorer
+  // Expanded Interactive Tree Structure for Explorer
   const fileTree: ITreeNode[] = [
     {
       path: '/root',
@@ -72,13 +80,26 @@ export const Sidebar: React.FC = () => {
             { path: '/root/src/main.rs', name: 'main.rs', type: 'file' },
             { path: '/root/src/auth.rs', name: 'auth.rs', type: 'file' },
             { path: '/root/src/config.rs', name: 'config.rs', type: 'file' },
+            { path: '/root/src/workspace.rs', name: 'workspace.rs', type: 'file' },
+            { path: '/root/src/lsp_server.rs', name: 'lsp_server.rs', type: 'file' },
+          ]
+        },
+        {
+          path: '/root/packages',
+          name: 'packages',
+          type: 'directory',
+          children: [
+            { path: '/root/packages/ui.ts', name: 'ui.ts', type: 'file' },
+            { path: '/root/packages/ai_agent.ts', name: 'ai_agent.ts', type: 'file' },
           ]
         },
         { path: '/root/Cargo.toml', name: 'Cargo.toml', type: 'file' },
         { path: '/root/README.md', name: 'README.md', type: 'file' },
+        { path: '/root/nexus.config.json', name: 'nexus.config.json', type: 'file' }
       ]
     }
   ];
+
 
   const handleNodeClick = (node: ITreeNode) => {
     if (node.type === 'file') {

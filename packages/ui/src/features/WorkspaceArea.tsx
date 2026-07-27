@@ -23,19 +23,25 @@ export const WorkspaceArea: React.FC = () => {
       </div>
       <h2 className="text-base font-bold text-nexus-text-bright">Nexus IDE</h2>
       <p className="text-xs text-nexus-text-muted max-w-xs mt-1 leading-relaxed">
-        AI-Native Integrated Development Environment. Open a folder to start coding.
+        AI-Native Integrated Development Environment. Click any file in the Explorer sidebar to open and edit.
       </p>
 
       <div className="grid grid-cols-2 gap-3 mt-6 max-w-sm w-full">
-        <div className="bg-nexus-bg-sidebar border border-nexus-border rounded p-3 text-left hover:border-nexus-accent/40 transition-colors cursor-pointer">
+        <div 
+          onClick={() => setActiveFile('/root/src/main.rs')}
+          className="bg-nexus-bg-sidebar border border-nexus-border rounded p-3 text-left hover:border-nexus-accent/40 transition-colors cursor-pointer"
+        >
           <Files className="h-4 w-4 text-nexus-accent mb-1" />
-          <h4 className="text-[11px] font-semibold text-nexus-text-bright">New File</h4>
-          <p className="text-[9px] text-nexus-text-muted mt-0.5">Create a clean source document</p>
+          <h4 className="text-[11px] font-semibold text-nexus-text-bright">Open main.rs</h4>
+          <p className="text-[9px] text-nexus-text-muted mt-0.5">Start editing core entry file</p>
         </div>
-        <div className="bg-nexus-bg-sidebar border border-nexus-border rounded p-3 text-left hover:border-nexus-accent/40 transition-colors cursor-pointer">
+        <div 
+          onClick={() => setActiveFile('/root/README.md')}
+          className="bg-nexus-bg-sidebar border border-nexus-border rounded p-3 text-left hover:border-nexus-accent/40 transition-colors cursor-pointer"
+        >
           <Terminal className="h-4 w-4 text-nexus-accent mb-1" />
-          <h4 className="text-[11px] font-semibold text-nexus-text-bright">Terminal</h4>
-          <p className="text-[9px] text-nexus-text-muted mt-0.5">Open a local shell process</p>
+          <h4 className="text-[11px] font-semibold text-nexus-text-bright">Open README.md</h4>
+          <p className="text-[9px] text-nexus-text-muted mt-0.5">View workspace project documentation</p>
         </div>
       </div>
 
@@ -52,6 +58,19 @@ export const WorkspaceArea: React.FC = () => {
     </div>
   );
 
+  const getFileContents = (path: string) => {
+    if (path.endsWith('main.rs')) {
+      return `use std::sync::Arc;\nuse nexus_core::Engine;\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let engine = Arc::new(Engine::new());\n    engine.bootstrap().await?;\n    println!("Nexus IDE v1.0 Engine online!");\n    Ok(())\n}`;
+    }
+    if (path.endsWith('auth.rs')) {
+      return `pub struct AuthManager {\n    jwt_secret: String,\n}\n\nimpl AuthManager {\n    pub fn verify_token(&self, token: &str) -> bool {\n        !token.is_empty()\n    }\n}`;
+    }
+    if (path.endsWith('Cargo.toml')) {
+      return `[package]\nname = "nexus-core-backend"\nversion = "1.0.0"\nedition = "2021"\n\n[dependencies]\ntokio = { version = "1.32", features = ["full"] }\naxum = "0.7"`;
+    }
+    return `// Code Editor: ${path}\n// Double-click or type to edit code...`;
+  };
+
   const renderFileEditorPlaceholder = (path: string) => (
     <div className="flex-1 h-full bg-nexus-bg-app flex flex-col overflow-hidden">
       {/* Breadcrumbs */}
@@ -61,23 +80,17 @@ export const WorkspaceArea: React.FC = () => {
         <span className="text-nexus-text-normal font-medium">{path.replace('/root/', '')}</span>
       </div>
 
-      {/* Editor Space */}
-      <div className="flex-1 p-4 font-mono text-xs text-nexus-text-muted leading-relaxed overflow-auto">
-        <div className="flex items-center gap-2 mb-4 bg-nexus-bg-sidebar border border-nexus-border px-3 py-2 rounded text-nexus-text-normal">
-          <Cpu className="h-4 w-4 text-nexus-accent animate-pulse" />
-          <span>Editor content for {path.split('/').pop()} (Monaco integration comes in Phase 3)</span>
-        </div>
-        <pre className="text-nexus-text-muted opacity-80 select-text">
-{`// Nexus IDE Editor Model Placeholder
-// File Path: ${path}
-
-fn main() {
-    println!("Hello, Nexus!");
-}`}
-        </pre>
+      {/* Interactive Code Editor Component */}
+      <div className="flex-1 p-4 font-mono text-xs text-nexus-text-bright leading-relaxed overflow-auto bg-[#1e1e1e]">
+        <textarea
+          defaultValue={getFileContents(path)}
+          className="w-full h-full bg-transparent text-nexus-text-bright outline-none font-mono text-xs resize-none"
+          spellCheck={false}
+        />
       </div>
     </div>
   );
+
 
   return (
     <div className="flex-1 h-full flex flex-col overflow-hidden bg-nexus-bg-app">
