@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnexus_validation_static.a CMakeFiles/nexus_validation_static.dir/src/accessibility_reliability_audit.cpp.o CMakeFiles/nexus_validation_static.dir/src/compat_interop_manager.cpp.o CMakeFiles/nexus_validation_static.dir/src/security_compliance_manager.cpp.o
+/usr/bin/ranlib libnexus_validation_static.a

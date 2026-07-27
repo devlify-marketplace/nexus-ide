@@ -1,0 +1,4 @@
+/home/sadeeeq/Desktop/nexus ide/validation/build/CMakeFiles/nexus_validation_static.dir
+/home/sadeeeq/Desktop/nexus ide/validation/build/CMakeFiles/test_milestone197_final.dir
+/home/sadeeeq/Desktop/nexus ide/validation/build/CMakeFiles/edit_cache.dir
+/home/sadeeeq/Desktop/nexus ide/validation/build/CMakeFiles/rebuild_cache.dir
