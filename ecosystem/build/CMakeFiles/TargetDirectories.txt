@@ -1,0 +1,4 @@
+/home/sadeeeq/Desktop/nexus ide/ecosystem/build/CMakeFiles/nexus_ecosystem_static.dir
+/home/sadeeeq/Desktop/nexus ide/ecosystem/build/CMakeFiles/test_milestone194_ecosystem.dir
+/home/sadeeeq/Desktop/nexus ide/ecosystem/build/CMakeFiles/edit_cache.dir
+/home/sadeeeq/Desktop/nexus ide/ecosystem/build/CMakeFiles/rebuild_cache.dir

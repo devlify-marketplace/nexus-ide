@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnexus_ecosystem_static.a CMakeFiles/nexus_ecosystem_static.dir/src/community_certification.cpp.o CMakeFiles/nexus_ecosystem_static.dir/src/documentation_manager.cpp.o CMakeFiles/nexus_ecosystem_static.dir/src/ecosystem_platform.cpp.o CMakeFiles/nexus_ecosystem_static.dir/src/ecosystem_search_support.cpp.o CMakeFiles/nexus_ecosystem_static.dir/src/learning_platform.cpp.o
+/usr/bin/ranlib libnexus_ecosystem_static.a
