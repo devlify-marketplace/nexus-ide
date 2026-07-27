@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnexus_launch_static.a CMakeFiles/nexus_launch_static.dir/src/branding_licensing_legal.cpp.o CMakeFiles/nexus_launch_static.dir/src/documentation_freeze_manager.cpp.o CMakeFiles/nexus_launch_static.dir/src/portal_media_onboarding.cpp.o CMakeFiles/nexus_launch_static.dir/src/release_preparation_manager.cpp.o
+/usr/bin/ranlib libnexus_launch_static.a

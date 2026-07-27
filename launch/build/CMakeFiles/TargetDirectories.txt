@@ -1,0 +1,4 @@
+/home/sadeeeq/Desktop/nexus ide/launch/build/CMakeFiles/nexus_launch_static.dir
+/home/sadeeeq/Desktop/nexus ide/launch/build/CMakeFiles/test_milestone198_launch.dir
+/home/sadeeeq/Desktop/nexus ide/launch/build/CMakeFiles/edit_cache.dir
+/home/sadeeeq/Desktop/nexus ide/launch/build/CMakeFiles/rebuild_cache.dir
