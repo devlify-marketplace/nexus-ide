@@ -155,6 +155,19 @@ test_milestone192_distribution/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/build
 .PHONY : test_milestone192_distribution/fast
 
+#=============================================================================
+# Target rules for targets named test_milestone195_rc1
+
+# Build rule for target.
+test_milestone195_rc1: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_milestone195_rc1
+.PHONY : test_milestone195_rc1
+
+# fast build rule for target.
+test_milestone195_rc1/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone195_rc1.dir/build.make CMakeFiles/test_milestone195_rc1.dir/build
+.PHONY : test_milestone195_rc1/fast
+
 src/auto_update_manager.o: src/auto_update_manager.cpp.o
 .PHONY : src/auto_update_manager.o
 
@@ -178,6 +191,54 @@ src/auto_update_manager.s: src/auto_update_manager.cpp.s
 src/auto_update_manager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.s
 .PHONY : src/auto_update_manager.cpp.s
+
+src/certification/release_certification_manager.o: src/certification/release_certification_manager.cpp.o
+.PHONY : src/certification/release_certification_manager.o
+
+# target to build an object file
+src/certification/release_certification_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/certification/release_certification_manager.cpp.o
+.PHONY : src/certification/release_certification_manager.cpp.o
+
+src/certification/release_certification_manager.i: src/certification/release_certification_manager.cpp.i
+.PHONY : src/certification/release_certification_manager.i
+
+# target to preprocess a source file
+src/certification/release_certification_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/certification/release_certification_manager.cpp.i
+.PHONY : src/certification/release_certification_manager.cpp.i
+
+src/certification/release_certification_manager.s: src/certification/release_certification_manager.cpp.s
+.PHONY : src/certification/release_certification_manager.s
+
+# target to generate assembly for a file
+src/certification/release_certification_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/certification/release_certification_manager.cpp.s
+.PHONY : src/certification/release_certification_manager.cpp.s
+
+src/certification/release_validators.o: src/certification/release_validators.cpp.o
+.PHONY : src/certification/release_validators.o
+
+# target to build an object file
+src/certification/release_validators.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.o
+.PHONY : src/certification/release_validators.cpp.o
+
+src/certification/release_validators.i: src/certification/release_validators.cpp.i
+.PHONY : src/certification/release_validators.i
+
+# target to preprocess a source file
+src/certification/release_validators.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.i
+.PHONY : src/certification/release_validators.cpp.i
+
+src/certification/release_validators.s: src/certification/release_validators.cpp.s
+.PHONY : src/certification/release_validators.s
+
+# target to generate assembly for a file
+src/certification/release_validators.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.s
+.PHONY : src/certification/release_validators.cpp.s
 
 src/installer_manager.o: src/installer_manager.cpp.o
 .PHONY : src/installer_manager.o
@@ -371,6 +432,30 @@ tests/test_milestone192_distribution.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/tests/test_milestone192_distribution.cpp.s
 .PHONY : tests/test_milestone192_distribution.cpp.s
 
+tests/test_milestone195_rc1.o: tests/test_milestone195_rc1.cpp.o
+.PHONY : tests/test_milestone195_rc1.o
+
+# target to build an object file
+tests/test_milestone195_rc1.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone195_rc1.dir/build.make CMakeFiles/test_milestone195_rc1.dir/tests/test_milestone195_rc1.cpp.o
+.PHONY : tests/test_milestone195_rc1.cpp.o
+
+tests/test_milestone195_rc1.i: tests/test_milestone195_rc1.cpp.i
+.PHONY : tests/test_milestone195_rc1.i
+
+# target to preprocess a source file
+tests/test_milestone195_rc1.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone195_rc1.dir/build.make CMakeFiles/test_milestone195_rc1.dir/tests/test_milestone195_rc1.cpp.i
+.PHONY : tests/test_milestone195_rc1.cpp.i
+
+tests/test_milestone195_rc1.s: tests/test_milestone195_rc1.cpp.s
+.PHONY : tests/test_milestone195_rc1.s
+
+# target to generate assembly for a file
+tests/test_milestone195_rc1.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone195_rc1.dir/build.make CMakeFiles/test_milestone195_rc1.dir/tests/test_milestone195_rc1.cpp.s
+.PHONY : tests/test_milestone195_rc1.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -382,9 +467,16 @@ help:
 	@echo "... nexus_release_platform_static"
 	@echo "... test_milestone191_packaging"
 	@echo "... test_milestone192_distribution"
+	@echo "... test_milestone195_rc1"
 	@echo "... src/auto_update_manager.o"
 	@echo "... src/auto_update_manager.i"
 	@echo "... src/auto_update_manager.s"
+	@echo "... src/certification/release_certification_manager.o"
+	@echo "... src/certification/release_certification_manager.i"
+	@echo "... src/certification/release_certification_manager.s"
+	@echo "... src/certification/release_validators.o"
+	@echo "... src/certification/release_validators.i"
+	@echo "... src/certification/release_validators.s"
 	@echo "... src/installer_manager.o"
 	@echo "... src/installer_manager.i"
 	@echo "... src/installer_manager.s"
@@ -409,6 +501,9 @@ help:
 	@echo "... tests/test_milestone192_distribution.o"
 	@echo "... tests/test_milestone192_distribution.i"
 	@echo "... tests/test_milestone192_distribution.s"
+	@echo "... tests/test_milestone195_rc1.o"
+	@echo "... tests/test_milestone195_rc1.i"
+	@echo "... tests/test_milestone195_rc1.s"
 .PHONY : help
 
 

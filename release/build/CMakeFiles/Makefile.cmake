@@ -50,4 +50,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/nexus_release_platform_static.dir/DependInfo.cmake"
   "CMakeFiles/test_milestone191_packaging.dir/DependInfo.cmake"
   "CMakeFiles/test_milestone192_distribution.dir/DependInfo.cmake"
+  "CMakeFiles/test_milestone195_rc1.dir/DependInfo.cmake"
   )

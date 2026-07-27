@@ -1,6 +1,10 @@
 file(REMOVE_RECURSE
   "CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o"
   "CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o.d"
+  "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_certification_manager.cpp.o"
+  "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_certification_manager.cpp.o.d"
+  "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.o"
+  "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o"
   "CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o"

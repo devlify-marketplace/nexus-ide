@@ -9,6 +9,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/sadeeeq/Desktop/nexus ide/release/src/auto_update_manager.cpp" "CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o" "gcc" "CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o.d"
+  "/home/sadeeeq/Desktop/nexus ide/release/src/certification/release_certification_manager.cpp" "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_certification_manager.cpp.o" "gcc" "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_certification_manager.cpp.o.d"
+  "/home/sadeeeq/Desktop/nexus ide/release/src/certification/release_validators.cpp" "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.o" "gcc" "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.o.d"
   "/home/sadeeeq/Desktop/nexus ide/release/src/installer_manager.cpp" "CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o" "gcc" "CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o.d"
   "/home/sadeeeq/Desktop/nexus ide/release/src/manifest_validator.cpp" "CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o" "gcc" "CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o.d"
   "/home/sadeeeq/Desktop/nexus ide/release/src/package_manager.cpp" "CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o" "gcc" "CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o.d"
