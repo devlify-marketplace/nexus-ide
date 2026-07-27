@@ -30,6 +30,10 @@ target_link_libraries(test_milestone187_security PRIVATE nexus_enterprise_platfo
 add_executable(test_milestone188_devops tests/test_milestone188_devops.cpp)
 target_link_libraries(test_milestone188_devops PRIVATE nexus_enterprise_platform_static)
 
-# Milestone 189
-add_executable(test_milestone189_certification tests/test_milestone189_certification.cpp)
-target_link_libraries(test_milestone189_certification PRIVATE nexus_enterprise_platform_static)
+# Milestone 189 — Analytics
+add_executable(test_milestone189_analytics tests/test_milestone189_analytics.cpp)
+target_link_libraries(test_milestone189_analytics PRIVATE nexus_enterprise_platform_static)
+
+# Milestone 190 — Enterprise Certification
+add_executable(test_milestone190_certification tests/test_milestone190_certification.cpp)
+target_link_libraries(test_milestone190_certification PRIVATE nexus_enterprise_platform_static)

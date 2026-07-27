@@ -72,10 +72,66 @@ include CMakeFiles/nexus_release_platform_static.dir/flags.make
 CMakeFiles/nexus_release_platform_static.dir/codegen:
 .PHONY : CMakeFiles/nexus_release_platform_static.dir/codegen
 
+CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
+CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/release/src/auto_update_manager.cpp
+CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/release/src/auto_update_manager.cpp"
+
+CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/release/src/auto_update_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.i
+
+CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/release/src/auto_update_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.s
+
+CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
+CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/release/src/installer_manager.cpp
+CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/release/src/installer_manager.cpp"
+
+CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/release/src/installer_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.i
+
+CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/release/src/installer_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.s
+
+CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
+CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/release/src/manifest_validator.cpp
+CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/release/src/manifest_validator.cpp"
+
+CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/release/src/manifest_validator.cpp" > CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.i
+
+CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/release/src/manifest_validator.cpp" -o CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.s
+
+CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
+CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/release/src/package_manager.cpp
+CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/release/src/package_manager.cpp"
+
+CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/release/src/package_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.i
+
+CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/release/src/package_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.s
+
 CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
 CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/release/src/release_platform.cpp
 CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/release/src/release_platform.cpp"
 
 CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.i: cmake_force
@@ -86,225 +142,57 @@ CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.s: cmake_f
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/release/src/release_platform.cpp" -o CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.s
 
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/build_cache.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/build_cache.cpp"
+CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
+CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/release/src/repository_mirror_manager.cpp
+CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/release/src/repository_mirror_manager.cpp"
 
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/build_cache.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.i
+CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/release/src/repository_mirror_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.i
 
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/build_cache.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.s
+CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/release/src/repository_mirror_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.s
 
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/command_manager.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/command_manager.cpp"
+CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
+CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/release/src/signing_distribution_manager.cpp
+CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/release/src/signing_distribution_manager.cpp"
 
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/command_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.i
+CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/release/src/signing_distribution_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.i
 
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/command_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/config_manager.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/config_manager.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/config_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/config_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/crash_recovery.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/crash_recovery.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/crash_recovery.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/crash_recovery.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/event_bus.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/event_bus.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/event_bus.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/event_bus.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/file_system.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/file_system.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/file_system.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/file_system.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/logger.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/logger.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/logger.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/logger.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/memory_manager.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/memory_manager.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/memory_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/memory_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/plugin_loader.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/plugin_loader.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/plugin_loader.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/plugin_loader.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/resource_manager.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/resource_manager.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/resource_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/resource_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/task_scheduler.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/task_scheduler.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/task_scheduler.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/task_scheduler.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/undo_engine.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/undo_engine.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/undo_engine.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/undo_engine.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.s
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/flags.make
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o: /home/sadeeeq/Desktop/nexus\ ide/native/core/src/workspace_manager.cpp
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o: CMakeFiles/nexus_release_platform_static.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o -MF CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o.d -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o -c "/home/sadeeeq/Desktop/nexus ide/native/core/src/workspace_manager.cpp"
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/sadeeeq/Desktop/nexus ide/native/core/src/workspace_manager.cpp" > CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.i
-
-CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/native/core/src/workspace_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.s
+CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/sadeeeq/Desktop/nexus ide/release/src/signing_distribution_manager.cpp" -o CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.s
 
 # Object files for target nexus_release_platform_static
 nexus_release_platform_static_OBJECTS = \
+"CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o" \
+"CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o" \
+"CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o" \
+"CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o" \
 "CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o" \
-"CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o"
+"CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o" \
+"CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o"
 
 # External object files for target nexus_release_platform_static
 nexus_release_platform_static_EXTERNAL_OBJECTS =
 
+libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o
+libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o
+libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o
+libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o
 libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o
-libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o
+libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o
+libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o
 libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/build.make
 libnexus_release_platform_static.a: CMakeFiles/nexus_release_platform_static.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX static library libnexus_release_platform_static.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX static library libnexus_release_platform_static.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/nexus_release_platform_static.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/nexus_release_platform_static.dir/link.txt --verbose=$(VERBOSE)
 

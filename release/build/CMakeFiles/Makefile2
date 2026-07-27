@@ -64,12 +64,14 @@ CMAKE_BINARY_DIR = "/home/sadeeeq/Desktop/nexus ide/release/build"
 
 # The main recursive "all" target.
 all: CMakeFiles/nexus_release_platform_static.dir/all
-all: CMakeFiles/test_phase20_release.dir/all
+all: CMakeFiles/test_milestone191_packaging.dir/all
+all: CMakeFiles/test_milestone192_distribution.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/nexus_release_platform_static.dir/codegen
-codegen: CMakeFiles/test_phase20_release.dir/codegen
+codegen: CMakeFiles/test_milestone191_packaging.dir/codegen
+codegen: CMakeFiles/test_milestone192_distribution.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -78,7 +80,8 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/nexus_release_platform_static.dir/clean
-clean: CMakeFiles/test_phase20_release.dir/clean
+clean: CMakeFiles/test_milestone191_packaging.dir/clean
+clean: CMakeFiles/test_milestone192_distribution.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -88,12 +91,12 @@ clean: CMakeFiles/test_phase20_release.dir/clean
 CMakeFiles/nexus_release_platform_static.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 "Built target nexus_release_platform_static"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=1,2,3,4,5,6,7,8 "Built target nexus_release_platform_static"
 .PHONY : CMakeFiles/nexus_release_platform_static.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/nexus_release_platform_static.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 15
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 8
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/nexus_release_platform_static.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 0
 .PHONY : CMakeFiles/nexus_release_platform_static.dir/rule
@@ -105,7 +108,7 @@ nexus_release_platform_static: CMakeFiles/nexus_release_platform_static.dir/rule
 # codegen rule for target.
 CMakeFiles/nexus_release_platform_static.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 "Finished codegen for target nexus_release_platform_static"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=1,2,3,4,5,6,7,8 "Finished codegen for target nexus_release_platform_static"
 .PHONY : CMakeFiles/nexus_release_platform_static.dir/codegen
 
 # clean rule for target.
@@ -114,36 +117,68 @@ CMakeFiles/nexus_release_platform_static.dir/clean:
 .PHONY : CMakeFiles/nexus_release_platform_static.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/test_phase20_release.dir
+# Target rules for target CMakeFiles/test_milestone191_packaging.dir
 
 # All Build rule for target.
-CMakeFiles/test_phase20_release.dir/all: CMakeFiles/nexus_release_platform_static.dir/all
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=16,17 "Built target test_phase20_release"
-.PHONY : CMakeFiles/test_phase20_release.dir/all
+CMakeFiles/test_milestone191_packaging.dir/all: CMakeFiles/nexus_release_platform_static.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=9,10 "Built target test_milestone191_packaging"
+.PHONY : CMakeFiles/test_milestone191_packaging.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/test_phase20_release.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 17
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_phase20_release.dir/all
+CMakeFiles/test_milestone191_packaging.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 10
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_milestone191_packaging.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 0
-.PHONY : CMakeFiles/test_phase20_release.dir/rule
+.PHONY : CMakeFiles/test_milestone191_packaging.dir/rule
 
 # Convenience name for target.
-test_phase20_release: CMakeFiles/test_phase20_release.dir/rule
-.PHONY : test_phase20_release
+test_milestone191_packaging: CMakeFiles/test_milestone191_packaging.dir/rule
+.PHONY : test_milestone191_packaging
 
 # codegen rule for target.
-CMakeFiles/test_phase20_release.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=16,17 "Finished codegen for target test_phase20_release"
-.PHONY : CMakeFiles/test_phase20_release.dir/codegen
+CMakeFiles/test_milestone191_packaging.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=9,10 "Finished codegen for target test_milestone191_packaging"
+.PHONY : CMakeFiles/test_milestone191_packaging.dir/codegen
 
 # clean rule for target.
-CMakeFiles/test_phase20_release.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/clean
-.PHONY : CMakeFiles/test_phase20_release.dir/clean
+CMakeFiles/test_milestone191_packaging.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/clean
+.PHONY : CMakeFiles/test_milestone191_packaging.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_milestone192_distribution.dir
+
+# All Build rule for target.
+CMakeFiles/test_milestone192_distribution.dir/all: CMakeFiles/nexus_release_platform_static.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=11,12 "Built target test_milestone192_distribution"
+.PHONY : CMakeFiles/test_milestone192_distribution.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_milestone192_distribution.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 10
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_milestone192_distribution.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" 0
+.PHONY : CMakeFiles/test_milestone192_distribution.dir/rule
+
+# Convenience name for target.
+test_milestone192_distribution: CMakeFiles/test_milestone192_distribution.dir/rule
+.PHONY : test_milestone192_distribution
+
+# codegen rule for target.
+CMakeFiles/test_milestone192_distribution.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles" --progress-num=11,12 "Finished codegen for target test_milestone192_distribution"
+.PHONY : CMakeFiles/test_milestone192_distribution.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_milestone192_distribution.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/clean
+.PHONY : CMakeFiles/test_milestone192_distribution.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

@@ -130,329 +130,126 @@ nexus_release_platform_static/fast:
 .PHONY : nexus_release_platform_static/fast
 
 #=============================================================================
-# Target rules for targets named test_phase20_release
+# Target rules for targets named test_milestone191_packaging
 
 # Build rule for target.
-test_phase20_release: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_phase20_release
-.PHONY : test_phase20_release
+test_milestone191_packaging: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_milestone191_packaging
+.PHONY : test_milestone191_packaging
 
 # fast build rule for target.
-test_phase20_release/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/build
-.PHONY : test_phase20_release/fast
+test_milestone191_packaging/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/build
+.PHONY : test_milestone191_packaging/fast
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.o
+#=============================================================================
+# Target rules for targets named test_milestone192_distribution
 
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.o
+# Build rule for target.
+test_milestone192_distribution: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_milestone192_distribution
+.PHONY : test_milestone192_distribution
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.i
+# fast build rule for target.
+test_milestone192_distribution/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/build
+.PHONY : test_milestone192_distribution/fast
 
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.o
+src/auto_update_manager.o: src/auto_update_manager.cpp.o
+.PHONY : src/auto_update_manager.o
 
 # target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.o
+src/auto_update_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.o
+.PHONY : src/auto_update_manager.cpp.o
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.i
+src/auto_update_manager.i: src/auto_update_manager.cpp.i
+.PHONY : src/auto_update_manager.i
 
 # target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.i
+src/auto_update_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.i
+.PHONY : src/auto_update_manager.cpp.i
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.s
+src/auto_update_manager.s: src/auto_update_manager.cpp.s
+.PHONY : src/auto_update_manager.s
 
 # target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.cpp.s
+src/auto_update_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/auto_update_manager.cpp.s
+.PHONY : src/auto_update_manager.cpp.s
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.o
+src/installer_manager.o: src/installer_manager.cpp.o
+.PHONY : src/installer_manager.o
 
 # target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.o
+src/installer_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o
+.PHONY : src/installer_manager.cpp.o
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.i
+src/installer_manager.i: src/installer_manager.cpp.i
+.PHONY : src/installer_manager.i
 
 # target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.i
+src/installer_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.i
+.PHONY : src/installer_manager.cpp.i
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.s
+src/installer_manager.s: src/installer_manager.cpp.s
+.PHONY : src/installer_manager.s
 
 # target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.cpp.s
+src/installer_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.s
+.PHONY : src/installer_manager.cpp.s
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.o
+src/manifest_validator.o: src/manifest_validator.cpp.o
+.PHONY : src/manifest_validator.o
 
 # target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.o
+src/manifest_validator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o
+.PHONY : src/manifest_validator.cpp.o
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.i
+src/manifest_validator.i: src/manifest_validator.cpp.i
+.PHONY : src/manifest_validator.i
 
 # target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.i
+src/manifest_validator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.i
+.PHONY : src/manifest_validator.cpp.i
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.s
+src/manifest_validator.s: src/manifest_validator.cpp.s
+.PHONY : src/manifest_validator.s
 
 # target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.cpp.s
+src/manifest_validator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.s
+.PHONY : src/manifest_validator.cpp.s
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.o
+src/package_manager.o: src/package_manager.cpp.o
+.PHONY : src/package_manager.o
 
 # target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.o
+src/package_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o
+.PHONY : src/package_manager.cpp.o
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.i
+src/package_manager.i: src/package_manager.cpp.i
+.PHONY : src/package_manager.i
 
 # target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.i
+src/package_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.i
+.PHONY : src/package_manager.cpp.i
 
-home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.s
+src/package_manager.s: src/package_manager.cpp.s
+.PHONY : src/package_manager.s
 
 # target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.cpp.s
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.o: home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.o
-
-# target to build an object file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.o
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.i: home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.i
-
-# target to preprocess a source file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.i
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.i
-
-home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.s: home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.s
-
-# target to generate assembly for a file
-home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.s
-.PHONY : home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.cpp.s
+src/package_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.s
+.PHONY : src/package_manager.cpp.s
 
 src/release_platform.o: src/release_platform.cpp.o
 .PHONY : src/release_platform.o
@@ -478,29 +275,101 @@ src/release_platform.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.s
 .PHONY : src/release_platform.cpp.s
 
-tests/test_phase20_release.o: tests/test_phase20_release.cpp.o
-.PHONY : tests/test_phase20_release.o
+src/repository_mirror_manager.o: src/repository_mirror_manager.cpp.o
+.PHONY : src/repository_mirror_manager.o
 
 # target to build an object file
-tests/test_phase20_release.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/tests/test_phase20_release.cpp.o
-.PHONY : tests/test_phase20_release.cpp.o
+src/repository_mirror_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.o
+.PHONY : src/repository_mirror_manager.cpp.o
 
-tests/test_phase20_release.i: tests/test_phase20_release.cpp.i
-.PHONY : tests/test_phase20_release.i
+src/repository_mirror_manager.i: src/repository_mirror_manager.cpp.i
+.PHONY : src/repository_mirror_manager.i
 
 # target to preprocess a source file
-tests/test_phase20_release.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/tests/test_phase20_release.cpp.i
-.PHONY : tests/test_phase20_release.cpp.i
+src/repository_mirror_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.i
+.PHONY : src/repository_mirror_manager.cpp.i
 
-tests/test_phase20_release.s: tests/test_phase20_release.cpp.s
-.PHONY : tests/test_phase20_release.s
+src/repository_mirror_manager.s: src/repository_mirror_manager.cpp.s
+.PHONY : src/repository_mirror_manager.s
 
 # target to generate assembly for a file
-tests/test_phase20_release.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_phase20_release.dir/build.make CMakeFiles/test_phase20_release.dir/tests/test_phase20_release.cpp.s
-.PHONY : tests/test_phase20_release.cpp.s
+src/repository_mirror_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/repository_mirror_manager.cpp.s
+.PHONY : src/repository_mirror_manager.cpp.s
+
+src/signing_distribution_manager.o: src/signing_distribution_manager.cpp.o
+.PHONY : src/signing_distribution_manager.o
+
+# target to build an object file
+src/signing_distribution_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.o
+.PHONY : src/signing_distribution_manager.cpp.o
+
+src/signing_distribution_manager.i: src/signing_distribution_manager.cpp.i
+.PHONY : src/signing_distribution_manager.i
+
+# target to preprocess a source file
+src/signing_distribution_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.i
+.PHONY : src/signing_distribution_manager.cpp.i
+
+src/signing_distribution_manager.s: src/signing_distribution_manager.cpp.s
+.PHONY : src/signing_distribution_manager.s
+
+# target to generate assembly for a file
+src/signing_distribution_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/signing_distribution_manager.cpp.s
+.PHONY : src/signing_distribution_manager.cpp.s
+
+tests/test_milestone191_packaging.o: tests/test_milestone191_packaging.cpp.o
+.PHONY : tests/test_milestone191_packaging.o
+
+# target to build an object file
+tests/test_milestone191_packaging.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/tests/test_milestone191_packaging.cpp.o
+.PHONY : tests/test_milestone191_packaging.cpp.o
+
+tests/test_milestone191_packaging.i: tests/test_milestone191_packaging.cpp.i
+.PHONY : tests/test_milestone191_packaging.i
+
+# target to preprocess a source file
+tests/test_milestone191_packaging.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/tests/test_milestone191_packaging.cpp.i
+.PHONY : tests/test_milestone191_packaging.cpp.i
+
+tests/test_milestone191_packaging.s: tests/test_milestone191_packaging.cpp.s
+.PHONY : tests/test_milestone191_packaging.s
+
+# target to generate assembly for a file
+tests/test_milestone191_packaging.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone191_packaging.dir/build.make CMakeFiles/test_milestone191_packaging.dir/tests/test_milestone191_packaging.cpp.s
+.PHONY : tests/test_milestone191_packaging.cpp.s
+
+tests/test_milestone192_distribution.o: tests/test_milestone192_distribution.cpp.o
+.PHONY : tests/test_milestone192_distribution.o
+
+# target to build an object file
+tests/test_milestone192_distribution.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/tests/test_milestone192_distribution.cpp.o
+.PHONY : tests/test_milestone192_distribution.cpp.o
+
+tests/test_milestone192_distribution.i: tests/test_milestone192_distribution.cpp.i
+.PHONY : tests/test_milestone192_distribution.i
+
+# target to preprocess a source file
+tests/test_milestone192_distribution.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/tests/test_milestone192_distribution.cpp.i
+.PHONY : tests/test_milestone192_distribution.cpp.i
+
+tests/test_milestone192_distribution.s: tests/test_milestone192_distribution.cpp.s
+.PHONY : tests/test_milestone192_distribution.s
+
+# target to generate assembly for a file
+tests/test_milestone192_distribution.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone192_distribution.dir/build.make CMakeFiles/test_milestone192_distribution.dir/tests/test_milestone192_distribution.cpp.s
+.PHONY : tests/test_milestone192_distribution.cpp.s
 
 # Help Target
 help:
@@ -511,52 +380,35 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... nexus_release_platform_static"
-	@echo "... test_phase20_release"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/build_cache.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/command_manager.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/config_manager.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/crash_recovery.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/event_bus.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/file_system.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/logger.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/memory_manager.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/plugin_loader.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/resource_manager.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/task_scheduler.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/undo_engine.s"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.o"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.i"
-	@echo "... home/sadeeeq/Desktop/nexus_ide/native/core/src/workspace_manager.s"
+	@echo "... test_milestone191_packaging"
+	@echo "... test_milestone192_distribution"
+	@echo "... src/auto_update_manager.o"
+	@echo "... src/auto_update_manager.i"
+	@echo "... src/auto_update_manager.s"
+	@echo "... src/installer_manager.o"
+	@echo "... src/installer_manager.i"
+	@echo "... src/installer_manager.s"
+	@echo "... src/manifest_validator.o"
+	@echo "... src/manifest_validator.i"
+	@echo "... src/manifest_validator.s"
+	@echo "... src/package_manager.o"
+	@echo "... src/package_manager.i"
+	@echo "... src/package_manager.s"
 	@echo "... src/release_platform.o"
 	@echo "... src/release_platform.i"
 	@echo "... src/release_platform.s"
-	@echo "... tests/test_phase20_release.o"
-	@echo "... tests/test_phase20_release.i"
-	@echo "... tests/test_phase20_release.s"
+	@echo "... src/repository_mirror_manager.o"
+	@echo "... src/repository_mirror_manager.i"
+	@echo "... src/repository_mirror_manager.s"
+	@echo "... src/signing_distribution_manager.o"
+	@echo "... src/signing_distribution_manager.i"
+	@echo "... src/signing_distribution_manager.s"
+	@echo "... tests/test_milestone191_packaging.o"
+	@echo "... tests/test_milestone191_packaging.i"
+	@echo "... tests/test_milestone191_packaging.s"
+	@echo "... tests/test_milestone192_distribution.o"
+	@echo "... tests/test_milestone192_distribution.i"
+	@echo "... tests/test_milestone192_distribution.s"
 .PHONY : help
 
 
