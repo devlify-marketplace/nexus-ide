@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnexus_marketplace_static.a CMakeFiles/nexus_marketplace_static.dir/src/marketplace_manager.cpp.o CMakeFiles/nexus_marketplace_static.dir/src/marketplace_search_engine.cpp.o CMakeFiles/nexus_marketplace_static.dir/src/marketplace_security_analytics.cpp.o CMakeFiles/nexus_marketplace_static.dir/src/theme_language_manager.cpp.o
+/usr/bin/ranlib libnexus_marketplace_static.a

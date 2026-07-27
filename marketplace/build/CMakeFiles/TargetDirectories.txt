@@ -1,0 +1,4 @@
+/home/sadeeeq/Desktop/nexus ide/marketplace/build/CMakeFiles/nexus_marketplace_static.dir
+/home/sadeeeq/Desktop/nexus ide/marketplace/build/CMakeFiles/test_milestone193_marketplace.dir
+/home/sadeeeq/Desktop/nexus ide/marketplace/build/CMakeFiles/edit_cache.dir
+/home/sadeeeq/Desktop/nexus ide/marketplace/build/CMakeFiles/rebuild_cache.dir
