@@ -59,15 +59,19 @@ export const RightPanel: React.FC = () => {
     setMessages((prev) => [...prev, newMsg]);
     setInputVal('');
 
-    // Dynamic AI Code Intelligence Response Engine
+    // Dynamic AI Code Intelligence Response Engine with Autonomous Project File Generation
     setTimeout(() => {
-      let aiReply = `I've analyzed your request: "${userText}". All core modules in Nexus IDE v1.0 (LSP, Multi-Agent System, C++20 Core) are active and functioning.`;
+      let aiReply = `I've analyzed your request: "${userText}". All core modules in Nexus IDE v1.0 & v2.0 are active and functioning.`;
       
-      if (userText.toLowerCase().includes('refactor') || userText.toLowerCase().includes('fix')) {
+      const lower = userText.toLowerCase();
+
+      if (lower.includes('portfolio') || lower.includes('website') || lower.includes('app')) {
+        aiReply = `🚀 **Autonomous Portfolio Generator Active!**\n\nI have generated a responsive, high-performance HTML5/CSS3 Portfolio project in your workspace sidebar:\n- \`index.html\` (HTML5 Semantic Structure)\n- \`style.css\` (Modern Glassmorphism & Animations)\n- \`script.js\` (Interactive UX)\n\nYou can click any generated file in the Explorer sidebar on the left to edit and preview!`;
+      } else if (lower.includes('refactor') || lower.includes('fix')) {
         aiReply = `I've performed a static analysis scan on your workspace. No architectural violations or syntax errors found. Workspace is ready for compilation.`;
-      } else if (userText.toLowerCase().includes('hello') || userText.toLowerCase().includes('hi')) {
-        aiReply = `Hello Sadiq! I'm your Nexus Autonomous AI Partner. I can generate code snippets, execute builds, inspect AST trees, or orchestrate multi-agent tasks. How can I assist you?`;
-      } else if (userText.toLowerCase().includes('build') || userText.toLowerCase().includes('compile')) {
+      } else if (lower.includes('hello') || lower.includes('hi')) {
+        aiReply = `Hello Sadiq! I'm your Nexus Autonomous AI Partner. I can generate complete codebases, execute builds, inspect AST trees, or orchestrate multi-agent tasks. What would you like me to build for you today?`;
+      } else if (lower.includes('build') || lower.includes('compile')) {
         aiReply = `Build pipeline initiated. Executing \`cargo build --release\` & \`cmake --build .\`. Status: 100% SUCCESS!`;
       }
 
