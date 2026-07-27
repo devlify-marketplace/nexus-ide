@@ -17,6 +17,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/nexus_release_platform_static.dir/src/maintenance_roadmap_archive.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o"
   "CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.o.d"
+  "CMakeFiles/nexus_release_platform_static.dir/src/mobile_distribution_builder.cpp.o"
+  "CMakeFiles/nexus_release_platform_static.dir/src/mobile_distribution_builder.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o"
   "CMakeFiles/nexus_release_platform_static.dir/src/package_manager.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/release_platform.cpp.o"

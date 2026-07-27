@@ -207,6 +207,19 @@ test_distributables/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_distributables.dir/build.make CMakeFiles/test_distributables.dir/build
 .PHONY : test_distributables/fast
 
+#=============================================================================
+# Target rules for targets named test_mobile_distributables
+
+# Build rule for target.
+test_mobile_distributables: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_mobile_distributables
+.PHONY : test_mobile_distributables
+
+# fast build rule for target.
+test_mobile_distributables/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mobile_distributables.dir/build.make CMakeFiles/test_mobile_distributables.dir/build
+.PHONY : test_mobile_distributables/fast
+
 src/auto_update_manager.o: src/auto_update_manager.cpp.o
 .PHONY : src/auto_update_manager.o
 
@@ -422,6 +435,30 @@ src/manifest_validator.s: src/manifest_validator.cpp.s
 src/manifest_validator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/manifest_validator.cpp.s
 .PHONY : src/manifest_validator.cpp.s
+
+src/mobile_distribution_builder.o: src/mobile_distribution_builder.cpp.o
+.PHONY : src/mobile_distribution_builder.o
+
+# target to build an object file
+src/mobile_distribution_builder.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/mobile_distribution_builder.cpp.o
+.PHONY : src/mobile_distribution_builder.cpp.o
+
+src/mobile_distribution_builder.i: src/mobile_distribution_builder.cpp.i
+.PHONY : src/mobile_distribution_builder.i
+
+# target to preprocess a source file
+src/mobile_distribution_builder.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/mobile_distribution_builder.cpp.i
+.PHONY : src/mobile_distribution_builder.cpp.i
+
+src/mobile_distribution_builder.s: src/mobile_distribution_builder.cpp.s
+.PHONY : src/mobile_distribution_builder.s
+
+# target to generate assembly for a file
+src/mobile_distribution_builder.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/mobile_distribution_builder.cpp.s
+.PHONY : src/mobile_distribution_builder.cpp.s
 
 src/package_manager.o: src/package_manager.cpp.o
 .PHONY : src/package_manager.o
@@ -687,6 +724,30 @@ tests/test_milestone200_release.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone200_release.dir/build.make CMakeFiles/test_milestone200_release.dir/tests/test_milestone200_release.cpp.s
 .PHONY : tests/test_milestone200_release.cpp.s
 
+tests/test_mobile_distributables.o: tests/test_mobile_distributables.cpp.o
+.PHONY : tests/test_mobile_distributables.o
+
+# target to build an object file
+tests/test_mobile_distributables.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mobile_distributables.dir/build.make CMakeFiles/test_mobile_distributables.dir/tests/test_mobile_distributables.cpp.o
+.PHONY : tests/test_mobile_distributables.cpp.o
+
+tests/test_mobile_distributables.i: tests/test_mobile_distributables.cpp.i
+.PHONY : tests/test_mobile_distributables.i
+
+# target to preprocess a source file
+tests/test_mobile_distributables.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mobile_distributables.dir/build.make CMakeFiles/test_mobile_distributables.dir/tests/test_mobile_distributables.cpp.i
+.PHONY : tests/test_mobile_distributables.cpp.i
+
+tests/test_mobile_distributables.s: tests/test_mobile_distributables.cpp.s
+.PHONY : tests/test_mobile_distributables.s
+
+# target to generate assembly for a file
+tests/test_mobile_distributables.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_mobile_distributables.dir/build.make CMakeFiles/test_mobile_distributables.dir/tests/test_mobile_distributables.cpp.s
+.PHONY : tests/test_mobile_distributables.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -702,6 +763,7 @@ help:
 	@echo "... test_milestone195_rc1"
 	@echo "... test_milestone199_gm"
 	@echo "... test_milestone200_release"
+	@echo "... test_mobile_distributables"
 	@echo "... src/auto_update_manager.o"
 	@echo "... src/auto_update_manager.i"
 	@echo "... src/auto_update_manager.s"
@@ -729,6 +791,9 @@ help:
 	@echo "... src/manifest_validator.o"
 	@echo "... src/manifest_validator.i"
 	@echo "... src/manifest_validator.s"
+	@echo "... src/mobile_distribution_builder.o"
+	@echo "... src/mobile_distribution_builder.i"
+	@echo "... src/mobile_distribution_builder.s"
 	@echo "... src/package_manager.o"
 	@echo "... src/package_manager.i"
 	@echo "... src/package_manager.s"
@@ -762,6 +827,9 @@ help:
 	@echo "... tests/test_milestone200_release.o"
 	@echo "... tests/test_milestone200_release.i"
 	@echo "... tests/test_milestone200_release.s"
+	@echo "... tests/test_mobile_distributables.o"
+	@echo "... tests/test_mobile_distributables.i"
+	@echo "... tests/test_mobile_distributables.s"
 .PHONY : help
 
 

@@ -35,5 +35,10 @@ target_link_libraries(test_milestone200_release PRIVATE nexus_release_platform_s
 add_executable(test_distributables tests/test_distributables.cpp)
 target_link_libraries(test_distributables PRIVATE nexus_release_platform_static)
 
+# Mobile Production Release Target
+add_executable(test_mobile_distributables tests/test_mobile_distributables.cpp)
+target_link_libraries(test_mobile_distributables PRIVATE nexus_release_platform_static)
+
+
 
 
