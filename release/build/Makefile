@@ -168,6 +168,19 @@ test_milestone195_rc1/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone195_rc1.dir/build.make CMakeFiles/test_milestone195_rc1.dir/build
 .PHONY : test_milestone195_rc1/fast
 
+#=============================================================================
+# Target rules for targets named test_milestone199_gm
+
+# Build rule for target.
+test_milestone199_gm: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_milestone199_gm
+.PHONY : test_milestone199_gm
+
+# fast build rule for target.
+test_milestone199_gm/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone199_gm.dir/build.make CMakeFiles/test_milestone199_gm.dir/build
+.PHONY : test_milestone199_gm/fast
+
 src/auto_update_manager.o: src/auto_update_manager.cpp.o
 .PHONY : src/auto_update_manager.o
 
@@ -239,6 +252,54 @@ src/certification/release_validators.s: src/certification/release_validators.cpp
 src/certification/release_validators.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.s
 .PHONY : src/certification/release_validators.cpp.s
+
+src/deployment_distribution_certification.o: src/deployment_distribution_certification.cpp.o
+.PHONY : src/deployment_distribution_certification.o
+
+# target to build an object file
+src/deployment_distribution_certification.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/deployment_distribution_certification.cpp.o
+.PHONY : src/deployment_distribution_certification.cpp.o
+
+src/deployment_distribution_certification.i: src/deployment_distribution_certification.cpp.i
+.PHONY : src/deployment_distribution_certification.i
+
+# target to preprocess a source file
+src/deployment_distribution_certification.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/deployment_distribution_certification.cpp.i
+.PHONY : src/deployment_distribution_certification.cpp.i
+
+src/deployment_distribution_certification.s: src/deployment_distribution_certification.cpp.s
+.PHONY : src/deployment_distribution_certification.s
+
+# target to generate assembly for a file
+src/deployment_distribution_certification.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/deployment_distribution_certification.cpp.s
+.PHONY : src/deployment_distribution_certification.cpp.s
+
+src/gold_master_manager.o: src/gold_master_manager.cpp.o
+.PHONY : src/gold_master_manager.o
+
+# target to build an object file
+src/gold_master_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/gold_master_manager.cpp.o
+.PHONY : src/gold_master_manager.cpp.o
+
+src/gold_master_manager.i: src/gold_master_manager.cpp.i
+.PHONY : src/gold_master_manager.i
+
+# target to preprocess a source file
+src/gold_master_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/gold_master_manager.cpp.i
+.PHONY : src/gold_master_manager.cpp.i
+
+src/gold_master_manager.s: src/gold_master_manager.cpp.s
+.PHONY : src/gold_master_manager.s
+
+# target to generate assembly for a file
+src/gold_master_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/gold_master_manager.cpp.s
+.PHONY : src/gold_master_manager.cpp.s
 
 src/installer_manager.o: src/installer_manager.cpp.o
 .PHONY : src/installer_manager.o
@@ -456,6 +517,30 @@ tests/test_milestone195_rc1.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone195_rc1.dir/build.make CMakeFiles/test_milestone195_rc1.dir/tests/test_milestone195_rc1.cpp.s
 .PHONY : tests/test_milestone195_rc1.cpp.s
 
+tests/test_milestone199_gm.o: tests/test_milestone199_gm.cpp.o
+.PHONY : tests/test_milestone199_gm.o
+
+# target to build an object file
+tests/test_milestone199_gm.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone199_gm.dir/build.make CMakeFiles/test_milestone199_gm.dir/tests/test_milestone199_gm.cpp.o
+.PHONY : tests/test_milestone199_gm.cpp.o
+
+tests/test_milestone199_gm.i: tests/test_milestone199_gm.cpp.i
+.PHONY : tests/test_milestone199_gm.i
+
+# target to preprocess a source file
+tests/test_milestone199_gm.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone199_gm.dir/build.make CMakeFiles/test_milestone199_gm.dir/tests/test_milestone199_gm.cpp.i
+.PHONY : tests/test_milestone199_gm.cpp.i
+
+tests/test_milestone199_gm.s: tests/test_milestone199_gm.cpp.s
+.PHONY : tests/test_milestone199_gm.s
+
+# target to generate assembly for a file
+tests/test_milestone199_gm.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone199_gm.dir/build.make CMakeFiles/test_milestone199_gm.dir/tests/test_milestone199_gm.cpp.s
+.PHONY : tests/test_milestone199_gm.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -468,6 +553,7 @@ help:
 	@echo "... test_milestone191_packaging"
 	@echo "... test_milestone192_distribution"
 	@echo "... test_milestone195_rc1"
+	@echo "... test_milestone199_gm"
 	@echo "... src/auto_update_manager.o"
 	@echo "... src/auto_update_manager.i"
 	@echo "... src/auto_update_manager.s"
@@ -477,6 +563,12 @@ help:
 	@echo "... src/certification/release_validators.o"
 	@echo "... src/certification/release_validators.i"
 	@echo "... src/certification/release_validators.s"
+	@echo "... src/deployment_distribution_certification.o"
+	@echo "... src/deployment_distribution_certification.i"
+	@echo "... src/deployment_distribution_certification.s"
+	@echo "... src/gold_master_manager.o"
+	@echo "... src/gold_master_manager.i"
+	@echo "... src/gold_master_manager.s"
 	@echo "... src/installer_manager.o"
 	@echo "... src/installer_manager.i"
 	@echo "... src/installer_manager.s"
@@ -504,6 +596,9 @@ help:
 	@echo "... tests/test_milestone195_rc1.o"
 	@echo "... tests/test_milestone195_rc1.i"
 	@echo "... tests/test_milestone195_rc1.s"
+	@echo "... tests/test_milestone199_gm.o"
+	@echo "... tests/test_milestone199_gm.i"
+	@echo "... tests/test_milestone199_gm.s"
 .PHONY : help
 
 
