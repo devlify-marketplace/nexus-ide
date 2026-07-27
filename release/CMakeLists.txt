@@ -31,4 +31,9 @@ target_link_libraries(test_milestone199_gm PRIVATE nexus_release_platform_static
 add_executable(test_milestone200_release tests/test_milestone200_release.cpp)
 target_link_libraries(test_milestone200_release PRIVATE nexus_release_platform_static)
 
+# Production Installers Release Target
+add_executable(test_distributables tests/test_distributables.cpp)
+target_link_libraries(test_distributables PRIVATE nexus_release_platform_static)
+
+
 

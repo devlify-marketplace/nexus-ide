@@ -4,5 +4,6 @@
 /home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles/test_milestone195_rc1.dir
 /home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles/test_milestone199_gm.dir
 /home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles/test_milestone200_release.dir
+/home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles/test_distributables.dir
 /home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles/edit_cache.dir
 /home/sadeeeq/Desktop/nexus ide/release/build/CMakeFiles/rebuild_cache.dir

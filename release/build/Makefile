@@ -194,6 +194,19 @@ test_milestone200_release/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_milestone200_release.dir/build.make CMakeFiles/test_milestone200_release.dir/build
 .PHONY : test_milestone200_release/fast
 
+#=============================================================================
+# Target rules for targets named test_distributables
+
+# Build rule for target.
+test_distributables: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_distributables
+.PHONY : test_distributables
+
+# fast build rule for target.
+test_distributables/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_distributables.dir/build.make CMakeFiles/test_distributables.dir/build
+.PHONY : test_distributables/fast
+
 src/auto_update_manager.o: src/auto_update_manager.cpp.o
 .PHONY : src/auto_update_manager.o
 
@@ -289,6 +302,30 @@ src/deployment_distribution_certification.s: src/deployment_distribution_certifi
 src/deployment_distribution_certification.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/deployment_distribution_certification.cpp.s
 .PHONY : src/deployment_distribution_certification.cpp.s
+
+src/distribution_builder.o: src/distribution_builder.cpp.o
+.PHONY : src/distribution_builder.o
+
+# target to build an object file
+src/distribution_builder.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/distribution_builder.cpp.o
+.PHONY : src/distribution_builder.cpp.o
+
+src/distribution_builder.i: src/distribution_builder.cpp.i
+.PHONY : src/distribution_builder.i
+
+# target to preprocess a source file
+src/distribution_builder.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/distribution_builder.cpp.i
+.PHONY : src/distribution_builder.cpp.i
+
+src/distribution_builder.s: src/distribution_builder.cpp.s
+.PHONY : src/distribution_builder.s
+
+# target to generate assembly for a file
+src/distribution_builder.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/distribution_builder.cpp.s
+.PHONY : src/distribution_builder.cpp.s
 
 src/gold_master_manager.o: src/gold_master_manager.cpp.o
 .PHONY : src/gold_master_manager.o
@@ -506,6 +543,30 @@ src/version_publisher_lts.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nexus_release_platform_static.dir/build.make CMakeFiles/nexus_release_platform_static.dir/src/version_publisher_lts.cpp.s
 .PHONY : src/version_publisher_lts.cpp.s
 
+tests/test_distributables.o: tests/test_distributables.cpp.o
+.PHONY : tests/test_distributables.o
+
+# target to build an object file
+tests/test_distributables.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_distributables.dir/build.make CMakeFiles/test_distributables.dir/tests/test_distributables.cpp.o
+.PHONY : tests/test_distributables.cpp.o
+
+tests/test_distributables.i: tests/test_distributables.cpp.i
+.PHONY : tests/test_distributables.i
+
+# target to preprocess a source file
+tests/test_distributables.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_distributables.dir/build.make CMakeFiles/test_distributables.dir/tests/test_distributables.cpp.i
+.PHONY : tests/test_distributables.cpp.i
+
+tests/test_distributables.s: tests/test_distributables.cpp.s
+.PHONY : tests/test_distributables.s
+
+# target to generate assembly for a file
+tests/test_distributables.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_distributables.dir/build.make CMakeFiles/test_distributables.dir/tests/test_distributables.cpp.s
+.PHONY : tests/test_distributables.cpp.s
+
 tests/test_milestone191_packaging.o: tests/test_milestone191_packaging.cpp.o
 .PHONY : tests/test_milestone191_packaging.o
 
@@ -635,6 +696,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... nexus_release_platform_static"
+	@echo "... test_distributables"
 	@echo "... test_milestone191_packaging"
 	@echo "... test_milestone192_distribution"
 	@echo "... test_milestone195_rc1"
@@ -652,6 +714,9 @@ help:
 	@echo "... src/deployment_distribution_certification.o"
 	@echo "... src/deployment_distribution_certification.i"
 	@echo "... src/deployment_distribution_certification.s"
+	@echo "... src/distribution_builder.o"
+	@echo "... src/distribution_builder.i"
+	@echo "... src/distribution_builder.s"
 	@echo "... src/gold_master_manager.o"
 	@echo "... src/gold_master_manager.i"
 	@echo "... src/gold_master_manager.s"
@@ -679,6 +744,9 @@ help:
 	@echo "... src/version_publisher_lts.o"
 	@echo "... src/version_publisher_lts.i"
 	@echo "... src/version_publisher_lts.s"
+	@echo "... tests/test_distributables.o"
+	@echo "... tests/test_distributables.i"
+	@echo "... tests/test_distributables.s"
 	@echo "... tests/test_milestone191_packaging.o"
 	@echo "... tests/test_milestone191_packaging.i"
 	@echo "... tests/test_milestone191_packaging.s"

@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/nexus_release_platform_static.dir/src/certification/release_validators.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/deployment_distribution_certification.cpp.o"
   "CMakeFiles/nexus_release_platform_static.dir/src/deployment_distribution_certification.cpp.o.d"
+  "CMakeFiles/nexus_release_platform_static.dir/src/distribution_builder.cpp.o"
+  "CMakeFiles/nexus_release_platform_static.dir/src/distribution_builder.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/gold_master_manager.cpp.o"
   "CMakeFiles/nexus_release_platform_static.dir/src/gold_master_manager.cpp.o.d"
   "CMakeFiles/nexus_release_platform_static.dir/src/installer_manager.cpp.o"
