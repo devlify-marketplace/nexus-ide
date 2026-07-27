@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnexus_quality_static.a CMakeFiles/nexus_quality_static.dir/src/perf_memory_optimizer.cpp.o CMakeFiles/nexus_quality_static.dir/src/quality_assurance_manager.cpp.o CMakeFiles/nexus_quality_static.dir/src/thread_security_benchmark.cpp.o
+/usr/bin/ranlib libnexus_quality_static.a

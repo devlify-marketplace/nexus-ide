@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/test_milestone196_qa.dir/link.d CMakeFiles/test_milestone196_qa.dir/tests/test_milestone196_qa.cpp.o -o test_milestone196_qa  libnexus_quality_static.a

@@ -1,0 +1,4 @@
+/home/sadeeeq/Desktop/nexus ide/quality/build/CMakeFiles/nexus_quality_static.dir
+/home/sadeeeq/Desktop/nexus ide/quality/build/CMakeFiles/test_milestone196_qa.dir
+/home/sadeeeq/Desktop/nexus ide/quality/build/CMakeFiles/edit_cache.dir
+/home/sadeeeq/Desktop/nexus ide/quality/build/CMakeFiles/rebuild_cache.dir
